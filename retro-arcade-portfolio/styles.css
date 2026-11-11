@@ -1270,21 +1270,6 @@ body {
   display: block;
 }
 
-/* CRT Scanlines Overlay */
-.scanlines-overlay {
-  display: none;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
-  background-size: 100% 4px, 6px 100%;
-  z-index: 15;
-}
-
-.scanlines-enabled .scanlines-overlay {
-  display: block;
-}
-
 /* Preloader Animation */
 .player-preloader {
   position: absolute;
@@ -1495,4 +1480,379 @@ body {
 
 .footer-links a:hover {
   color: var(--neon-cyan);
+}
+
+/* ================= RATING TOAST ================= */
+.rating-toast {
+  display: inline-block;
+  font-family: var(--font-retro);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--neon-green);
+  margin-left: 10px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.rating-toast.show {
+  opacity: 1;
+  animation: toast-fade 2s ease forwards;
+}
+
+@keyframes toast-fade {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+/* Tablets & small desktops */
+@media (max-width: 1024px) {
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-game-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-screen-preview {
+    display: none;
+  }
+
+  .languages-grid-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .retro-ticker-wrap {
+    height: 28px;
+  }
+
+  .retro-ticker-inner {
+    font-size: 10px;
+  }
+
+  .site-header {
+    padding: 10px 12px;
+  }
+
+  .header-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .brand-section {
+    justify-content: center;
+  }
+
+  .brand-title {
+    font-size: 16px;
+  }
+
+  .brand-tagline {
+    font-size: 10px;
+  }
+
+  .nav-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 3px;
+  }
+
+  .nav-tab-btn {
+    font-size: 10px;
+    padding: 6px 8px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  .header-right-actions {
+    justify-content: center;
+  }
+
+  /* Languages Banner */
+  .languages-banner-wrap {
+    padding: 8px 12px;
+  }
+
+  .languages-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .languages-banner-list {
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lang-pill {
+    padding: 4px 8px;
+  }
+
+  .lang-pill-name {
+    font-size: 10px;
+  }
+
+  .lang-pill-engine {
+    display: none;
+  }
+
+  /* Main Content */
+  .main-wrapper {
+    padding: 12px;
+  }
+
+  /* Hero */
+  .hero-game-card {
+    padding: 16px;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-badge-tag {
+    top: 8px;
+    right: 10px;
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+
+  .hero-meta-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .hero-title {
+    font-size: 22px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .retro-play-btn {
+    font-size: 13px;
+    padding: 10px 20px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .retro-btn-outline {
+    font-size: 12px;
+    padding: 9px 16px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .hero-screen-preview {
+    display: none;
+  }
+
+  /* Filter Bar */
+  .filter-bar-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .filter-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .retro-select {
+    width: 100%;
+    font-size: 11px;
+  }
+
+  .retro-search-input {
+    width: 100%;
+  }
+
+  /* Games Grid */
+  .games-grid-container {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Analytics */
+  .analytics-header-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .analytics-actions {
+    justify-content: center;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .kpi-value {
+    font-size: 20px;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .terminal-log-content {
+    height: 140px;
+    font-size: 10px;
+  }
+
+  .python-export-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Game Player Modal */
+  .modal-dialog {
+    width: 98%;
+    max-height: 95vh;
+    border-radius: 6px;
+  }
+
+  .modal-header {
+    padding: 10px 14px;
+  }
+
+  .modal-title {
+    font-size: 13px;
+  }
+
+  .modal-body {
+    padding: 12px;
+  }
+
+  .flash-player-topbar {
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .flash-player-title {
+    font-size: 10px;
+  }
+
+  .flash-player-controls {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .player-ctrl-btn {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .player-screen-wrapper {
+    height: 300px;
+  }
+
+  .player-hud-bar {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+
+  .player-details-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .player-info-card {
+    padding: 12px;
+  }
+
+  .player-rating-bar {
+    flex-wrap: wrap;
+  }
+
+  /* Research Cards */
+  .analysis-card {
+    padding: 16px;
+  }
+
+  .analysis-card-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .analysis-stat-callout {
+    text-align: left;
+  }
+
+  .analysis-title {
+    font-size: 17px;
+  }
+
+  .analysis-card-footer {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 16px 12px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+  .nav-tab-btn {
+    font-size: 9px;
+    padding: 5px 6px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 18px;
+  }
+
+  .player-screen-wrapper {
+    height: 240px;
+  }
+
+  .brand-logo-badge {
+    font-size: 18px;
+    padding: 4px 8px;
+  }
 }

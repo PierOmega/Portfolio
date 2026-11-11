@@ -43,7 +43,17 @@ const App = {
       this.games = [];
     }
 
-    // 2. Analyses: Load from data/analyses.json (Code is the source of truth)
+    // 2. Merge persisted play counts & ratings from localStorage
+    const savedStats = JSON.parse(localStorage.getItem('ARCADE_GAME_STATS') || '{}');
+    this.games.forEach(g => {
+      if (savedStats[g.id]) {
+        g.plays = savedStats[g.id].plays || g.plays || 0;
+        g.rating = savedStats[g.id].rating || g.rating || 5.0;
+        g.ratingCount = savedStats[g.id].ratingCount || g.ratingCount || 0;
+      }
+    });
+
+    // 3. Analyses: Load from data/analyses.json (Code is the source of truth)
     try {
       const resp = await fetch('data/analyses.json?t=' + Date.now());
       if (resp.ok) {
@@ -55,12 +65,12 @@ const App = {
     }
   },
 
-  saveGamesLocal() {
-    localStorage.setItem('ARCADE_GAMES_CATALOG', JSON.stringify(this.games));
-  },
-
-  saveAnalysesLocal() {
-    localStorage.setItem('ARCADE_ANALYSES_CATALOG', JSON.stringify(this.analyses));
+  saveGameStats() {
+    const stats = {};
+    this.games.forEach(g => {
+      stats[g.id] = { plays: g.plays || 0, rating: g.rating || 5.0, ratingCount: g.ratingCount || 0 };
+    });
+    localStorage.setItem('ARCADE_GAME_STATS', JSON.stringify(stats));
   },
 
   initSound() {
@@ -175,15 +185,6 @@ const App = {
     const btnFullscreen = document.getElementById('player-btn-fullscreen');
     if (btnFullscreen) {
       btnFullscreen.addEventListener('click', () => this.togglePlayerFullscreen());
-    }
-
-    const btnScanlines = document.getElementById('player-btn-scanlines');
-    if (btnScanlines) {
-      btnScanlines.addEventListener('click', () => {
-        const screen = document.getElementById('player-screen-wrap');
-        screen.classList.toggle('scanlines-enabled');
-        this.playTone(400, 'square', 0.04);
-      });
     }
 
     const btnRestart = document.getElementById('player-btn-restart');
@@ -650,12 +651,31 @@ const App = {
   rateCurrentGame(stars) {
     if (!this.currentGame) return;
     this.playTone(750, 'triangle', 0.1);
-    this.currentGame.ratingCount = (this.currentGame.ratingCount || 1) + 1;
+    this.currentGame.ratingCount = (this.currentGame.ratingCount || 0) + 1;
     this.currentGame.rating = Number((((this.currentGame.rating * (this.currentGame.ratingCount - 1)) + stars) / this.currentGame.ratingCount).toFixed(2));
     this.updateStarsUI(stars);
-    this.saveGamesLocal();
+    this.saveGameStats();
     this.renderGameGrid();
-    alert(`Thank you! You rated "${this.currentGame.title}" ${stars} Stars.`);
+    this.renderFeaturedGame();
+
+    // Visual confirmation (no browser alert)
+    const ratingBar = document.querySelector('.player-rating-bar');
+    if (ratingBar) {
+      let toast = ratingBar.querySelector('.rating-toast');
+      if (!toast) {
+        toast = document.createElement('span');
+        toast.className = 'rating-toast';
+        ratingBar.appendChild(toast);
+      }
+      toast.textContent = `✓ Rated ${stars} star${stars > 1 ? 's' : ''}!`;
+      toast.classList.remove('show');
+      void toast.offsetWidth;
+      toast.classList.add('show');
+    }
+
+    // Update hero stats badge & plays counter
+    const playsCounter = document.getElementById('player-plays-counter');
+    if (playsCounter) playsCounter.innerText = `${(this.currentGame.plays || 0).toLocaleString()} plays`;
   },
 
   updateStarsUI(activeCount) {
@@ -670,8 +690,12 @@ const App = {
     const game = this.games.find(g => g.id === gameId);
     if (game) {
       game.plays = (game.plays || 0) + 1;
-      this.saveGamesLocal();
+      this.saveGameStats();
       this.renderGameGrid();
+      this.renderFeaturedGame();
+      // Update plays counter in player modal
+      const playsCounter = document.getElementById('player-plays-counter');
+      if (playsCounter) playsCounter.innerText = `${game.plays.toLocaleString()} plays`;
     }
   },
 
@@ -738,14 +762,13 @@ const App = {
 
   addGame(newGame) {
     this.games.unshift(newGame);
-    this.saveGamesLocal();
+    this.saveGameStats();
     this.renderGameGrid();
     this.renderLanguagesBanner();
   },
 
   addAnalysis(newArticle) {
     this.analyses.unshift(newArticle);
-    this.saveAnalysesLocal();
     this.renderAnalysesGrid();
   },
 

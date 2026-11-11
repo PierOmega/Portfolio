@@ -115,7 +115,6 @@
           <p>Real-time telemetry ingested from browser game sessions. Analyze player retention, engine FPS pacing, and language performance.</p>
         </div>
         <div class="analytics-actions">
-          <button class="retro-play-btn" onclick="Telemetry.downloadCSV()" style="font-size:12px; padding: 8px 16px;">📥 EXPORT CSV</button>
           <button class="retro-btn-outline" onclick="Telemetry.downloadJSON()" style="font-size:12px; padding: 7px 14px;">📥 EXPORT JSON</button>
         </div>
       </div>
@@ -260,14 +259,12 @@
           <div class="flash-player-topbar">
             <span class="flash-player-title">⚡ FLASH / WEBASSEMBLY RUNTIME [EMULATED]</span>
             <div class="flash-player-controls">
-              <button class="player-ctrl-btn" id="player-btn-scanlines">📺 CRT SCANLINES</button>
               <button class="player-ctrl-btn" id="player-btn-restart">🔄 RESTART</button>
               <button class="player-ctrl-btn" id="player-btn-fullscreen">⛶ FULLSCREEN</button>
             </div>
           </div>
 
           <div class="player-screen-wrapper" id="player-screen-wrap">
-            <div class="scanlines-overlay"></div>
             
             <!-- Preloader Simulation -->
             <div class="player-preloader" id="player-preloader">
