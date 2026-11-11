@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.env
+
+# Database (optional - if generated fresh on startup)
+# telemetry.db
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

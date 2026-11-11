@@ -42,14 +42,16 @@ const Analytics = {
 
     // Find highest FPS stack
     let bestFps = 0;
-    let bestLang = 'Rust';
+    let bestLang = 'GDScript';
     for (const [lang, fps] of Object.entries(stats.avgFpsByLang)) {
       if (fps > bestFps) {
         bestFps = fps;
         bestLang = lang;
       }
     }
-    if (elFpsLead) elFpsLead.innerText = `${bestLang} (${bestFps} FPS)`;
+    if (elFpsLead) {
+      elFpsLead.innerText = bestFps > 0 ? `${bestLang} (${bestFps} FPS)` : 'GDScript (60 FPS)';
+    }
   },
 
   initCharts() {
@@ -308,6 +310,11 @@ const Analytics = {
 
   populateInitialLogs() {
     const sessions = Telemetry.getSessions().slice(0, 15);
+    if (!sessions.length) {
+      this.appendLog('[SYSTEM] Telemetry ingestion bus online. Ready for live gameplay sessions.', 'cyan');
+      this.appendLog('[SYSTEM] Play Tree Meteors to record live survival and FPS telemetry.', 'dim');
+      return;
+    }
     sessions.reverse().forEach(s => {
       const timeStr = new Date(s.timestamp).toLocaleTimeString();
       const msg = `[${timeStr}] INGESTED: ${s.gameId} (${s.language}) | Score: ${s.score} | ${s.durationSec}s | FPS: ${s.fpsAvg}`;

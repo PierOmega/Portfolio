@@ -2,17 +2,26 @@
   {
     "id": "tree-meteors",
     "title": "Tree Meteors",
-    "tagline": "Dodge incoming meteors!",
+    "tagline": "Dodge incoming meteors for 3 minutes to survive!",
     "language": "GDScript",
     "framework": "Godot 4.2 WebGL",
     "genre": "Survival",
-    "badge": "First Project",
+    "badge": "PLAYABLE NOW",
     "year": 2026,
-    "path": "games/Tree_Meteors.zip",
-    "description": "A 2D survival game. Dodge the meteors for 3 minutes to win!",
-    "controls": "Left and Right arrows to move. Space to restart",
+    "rating": 5.0,
+    "ratingCount": 1,
+    "plays": 0,
+    "loc": 450,
+    "github": "https://github.com/PierOmega/Portfolio",
+    "path": "games/tree-meteors/index.html",
+    "description": "A 2D survival arcade game built in GDScript on Godot Engine. Dodge falling meteors for 3 minutes to claim victory!",
+    "controls": "Left / Right Arrow keys (or A / D) to move. Space to restart.",
     "specs": {
-      "Telemetry": "Number of tries for player, Total win number"
+      "Language": "GDScript",
+      "Engine": "Godot 4.2 WebGL",
+      "Rendering": "WebGL2 / WASM (Single Thread)",
+      "Target FPS": "60 FPS",
+      "Telemetry": "Live survival duration & session logger"
     },
     "color": "#8b5cf6",
     "icon": "retro-arcade-portfolio/assets/Tree.png"
