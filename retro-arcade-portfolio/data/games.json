@@ -163,7 +163,7 @@
     "genre": "Survival",
     "badge": "First Project",
     "year": 2026,
-    "path": "games/Tree_Meteors",
+    "path": "games/Tree_Meteors.zip",
     "description": "A 2D survival game. Dodge the meteors for 3 minutes to win!",
     "controls": "Left and Right arrows to move. Space to restart",
     "specs": {
