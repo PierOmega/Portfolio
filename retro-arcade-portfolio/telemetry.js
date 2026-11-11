@@ -1,0 +1,227 @@
+/**
+ * Arcade Telemetry Hub
+ * Handles game session events, persistence, export, and API synchronization
+ */
+const Telemetry = {
+  STORAGE_KEY: 'ARCADE_TELEMETRY_SESSIONS',
+  listeners: [],
+  sessions: [],
+
+  async init() {
+    // 1. Try to load from localStorage
+    const saved = localStorage.getItem(this.STORAGE_KEY);
+    if (saved) {
+      try {
+        this.sessions = JSON.parse(saved);
+      } catch (e) {
+        console.error('Failed to parse cached telemetry:', e);
+      }
+    }
+
+    // 2. If empty, load sample seed dataset
+    if (!this.sessions || this.sessions.length === 0) {
+      try {
+        const resp = await fetch('data/sample_telemetry.json');
+        if (resp.ok) {
+          this.sessions = await resp.json();
+          this.saveLocal();
+        }
+      } catch (e) {
+        console.warn('Could not load sample_telemetry.json:', e);
+      }
+    }
+
+    // 3. Listen to incoming messages from game iframes
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (!data || data.type !== 'ARCADE_TELEMETRY_EVENT') return;
+
+      if (data.event === 'SESSION_START') {
+        this.emit('session_start', data);
+      } else if (data.event === 'SESSION_END') {
+        this.recordSession(data);
+      }
+    });
+
+    console.log(`[Telemetry] Initialized with ${this.sessions.length} recorded sessions.`);
+  },
+
+  recordSession(payload) {
+    const session = {
+      sessionId: 'sess_' + Date.now().toString(36) + Math.random().toString(36).substr(2, 4),
+      gameId: payload.gameId || 'custom-game',
+      language: payload.language || 'Unknown',
+      framework: payload.framework || 'HTML5',
+      timestamp: payload.timestamp || new Date().toISOString(),
+      durationSec: payload.durationSec || 1,
+      score: payload.score || 0,
+      fpsAvg: payload.fpsAvg || 60.0,
+      fpsMin: payload.fpsMin || 55.0,
+      deathReason: payload.deathReason || 'Session Finished',
+      browser: this.detectBrowser(),
+      device: this.detectDevice()
+    };
+
+    // Prepend to sessions
+    this.sessions.unshift(session);
+    this.saveLocal();
+
+    // Increment play count on game if present in app state
+    if (window.App && typeof window.App.incrementPlayCount === 'function') {
+      window.App.incrementPlayCount(session.gameId);
+    }
+
+    // Try sending to backend server if online
+    this.syncToServer(session);
+
+    // Notify listeners (live feed, charts, etc.)
+    this.emit('session_recorded', session);
+  },
+
+  async syncToServer(session) {
+    try {
+      await fetch('/api/telemetry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(session)
+      });
+    } catch (e) {
+      // Backend not running or static mode - fine, saved in localStorage
+    }
+  },
+
+  saveLocal() {
+    try {
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.sessions));
+    } catch (e) {
+      console.warn('LocalStorage quota reached, pruning older records');
+      if (this.sessions.length > 2000) {
+        this.sessions = this.sessions.slice(0, 2000);
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.sessions));
+      }
+    }
+  },
+
+  getSessions() {
+    return this.sessions;
+  },
+
+  getStats() {
+    const totalSessions = this.sessions.length;
+    let totalSeconds = 0;
+    const langCounts = {};
+    const langFps = {};
+
+    for (const s of this.sessions) {
+      totalSeconds += (s.durationSec || 0);
+      const l = s.language || 'Unknown';
+      langCounts[l] = (langCounts[l] || 0) + 1;
+
+      if (!langFps[l]) langFps[l] = [];
+      if (s.fpsAvg) langFps[l].push(s.fpsAvg);
+    }
+
+    let topLang = 'None';
+    let maxPlays = 0;
+    for (const [l, count] of Object.entries(langCounts)) {
+      if (count > maxPlays) {
+        maxPlays = count;
+        topLang = l;
+      }
+    }
+
+    const avgFpsByLang = {};
+    for (const [l, fpsList] of Object.entries(langFps)) {
+      const avg = fpsList.reduce((a, b) => a + b, 0) / fpsList.length;
+      avgFpsByLang[l] = Math.round(avg * 10) / 10;
+    }
+
+    return {
+      totalSessions,
+      totalHours: Math.round((totalSeconds / 3600) * 10) / 10,
+      avgDurationSec: totalSessions > 0 ? Math.round(totalSeconds / totalSessions) : 0,
+      topLanguage: topLang,
+      languageBreakdown: langCounts,
+      avgFpsByLang
+    };
+  },
+
+  exportCSV() {
+    if (!this.sessions.length) return '';
+    const headers = ['sessionId', 'gameId', 'language', 'framework', 'timestamp', 'durationSec', 'score', 'fpsAvg', 'fpsMin', 'deathReason', 'browser', 'device'];
+    const rows = this.sessions.map(s => [
+      s.sessionId,
+      s.gameId,
+      s.language,
+      s.framework,
+      s.timestamp,
+      s.durationSec,
+      s.score,
+      s.fpsAvg,
+      s.fpsMin,
+      `"${(s.deathReason || '').replace(/"/g, '""')}"`,
+      s.browser,
+      s.device
+    ].join(','));
+    return [headers.join(','), ...rows].join('\n');
+  },
+
+  downloadCSV() {
+    const csv = this.exportCSV();
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `arcade_telemetry_${Date.now()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  },
+
+  downloadJSON() {
+    const json = JSON.stringify(this.sessions, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `arcade_telemetry_${Date.now()}.json`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  },
+
+  resetData() {
+    localStorage.removeItem(this.STORAGE_KEY);
+    this.sessions = [];
+    this.init();
+    this.emit('reset', {});
+  },
+
+  on(eventName, callback) {
+    this.listeners.push({ eventName, callback });
+  },
+
+  emit(eventName, data) {
+    for (const l of this.listeners) {
+      if (l.eventName === eventName) {
+        try { l.callback(data); } catch(e) { console.error(e); }
+      }
+    }
+  },
+
+  detectBrowser() {
+    const ua = navigator.userAgent;
+    if (ua.includes('Firefox')) return 'Firefox';
+    if (ua.includes('Edg')) return 'Edge';
+    if (ua.includes('Chrome')) return 'Chrome';
+    if (ua.includes('Safari')) return 'Safari';
+    return 'Browser';
+  },
+
+  detectDevice() {
+    const width = window.innerWidth;
+    if (width < 768) return 'Mobile';
+    if (width < 1024) return 'Tablet';
+    return 'Desktop';
+  }
+};

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBER-VAULT // Flash Arcade & Telemetry Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js for Interactive Telemetry Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Top Retro Marquee Ticker -->
+  <div class="retro-ticker-wrap">
+    <div class="retro-ticker-inner">
+      🕹️ OVER 42,000 SESSIONS LOGGED // TOP LANGUAGE: RUST (WASM) // REAL-TIME TELEMETRY HOOK ACTIVE // PLAY TO CONTRIBUTE TO THE DATASET // NEW RESEARCH PUBLISHED: RUST WASM VS JS CANVAS FRAME PACING 🕹️
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="brand-logo-badge">⚡</div>
+        <div>
+          <h1 class="brand-title">CYBER<span>VAULT</span></h1>
+          <div class="brand-tagline">Flash Game Portal & Developer Telemetry Lab</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button class="nav-tab-btn active" data-tab="games">🕹️ GAMES VAULT</button>
+        <button class="nav-tab-btn" data-tab="analytics">📊 DATA & LAB</button>
+        <button class="nav-tab-btn" data-tab="analyses">📝 PUBLISHED RESEARCH</button>
+        <button class="nav-tab-btn" data-tab="languages">⚡ LANGUAGES SHOWCASE</button>
+      </nav>
+
+      <div class="header-right-actions">
+        <button id="btn-open-upload" class="btn-upload-nav">➕ UPLOAD GAME</button>
+        <button id="sound-toggle-btn" class="btn-sound-toggle">🔊 SFX: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Programming Languages Quick-Filter Banner -->
+  <div class="languages-banner-wrap">
+    <div class="languages-banner-inner">
+      <span class="languages-banner-label">LANGUAGES SHOWCASE:</span>
+      <div class="languages-banner-list" id="languages-banner-list">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Views -->
+  <main class="main-wrapper">
+
+    <!-- ================= VIEW 1: GAMES VAULT ================= -->
+    <section id="view-games" class="view-tab-content active">
+      <!-- Featured Game Hero -->
+      <div id="featured-hero-container">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Filter / Search Toolbar -->
+      <div class="filter-bar-wrap">
+        <div class="filter-group">
+          <span class="filter-label">FILTER BY:</span>
+          <select id="filter-language" class="retro-select">
+            <option value="all">All Languages</option>
+            <option value="Rust">Rust (WASM)</option>
+            <option value="Python">Python (Pygame-CE)</option>
+            <option value="TypeScript">TypeScript (Canvas 2D)</option>
+            <option value="C++">C++ (Raylib WASM)</option>
+            <option value="Go">Go (Ebitengine)</option>
+            <option value="GDScript">GDScript (Godot Web)</option>
+          </select>
+
+          <select id="filter-genre" class="retro-select">
+            <option value="all">All Genres</option>
+            <option value="Arcade">Arcade / Survival</option>
+            <option value="Puzzle">Puzzle / Cognitive</option>
+            <option value="Shooter">Retro Shooter</option>
+            <option value="Raycasting">3D / Raycasting</option>
+            <option value="Roguelike">Roguelike</option>
+          </select>
+
+          <select id="sort-games" class="retro-select">
+            <option value="popular">Most Popular Plays</option>
+            <option value="rating">Top Rated</option>
+            <option value="loc">Highest Code Complexity</option>
+            <option value="newest">Newest Release</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <input type="text" id="search-games" class="retro-search-input" placeholder="🔍 Search games or engines...">
+          <span id="games-count-label" class="games-count-tag">6 TITLES</span>
+        </div>
+      </div>
+
+      <!-- Games Grid -->
+      <div class="games-grid-container" id="games-grid">
+        <!-- Cards rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: DATA & TELEMETRY LAB ================= -->
+    <section id="view-analytics" class="view-tab-content">
+      <div class="analytics-header-banner">
+        <div class="analytics-banner-title">
+          <h2>📊 ARCADE DATA & TELEMETRY LAB</h2>
+          <p>Real-time telemetry ingested from browser game sessions. Analyze player retention, engine FPS pacing, and language performance.</p>
+        </div>
+        <div class="analytics-actions">
+          <button class="retro-play-btn" onclick="Telemetry.downloadCSV()" style="font-size:12px; padding: 8px 16px;">📥 EXPORT CSV</button>
+          <button class="retro-btn-outline" onclick="Telemetry.downloadJSON()" style="font-size:12px; padding: 7px 14px;">📥 EXPORT JSON</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--kpi-color: var(--neon-cyan)">
+          <div class="kpi-title">Total Sessions Ingested</div>
+          <div class="kpi-value" id="stat-total-plays">1,250</div>
+          <div class="kpi-sub">Across 6 game architectures</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--neon-amber)">
+          <div class="kpi-title">Total Player Time</div>
+          <div class="kpi-value" id="stat-total-hours">48.2 hrs</div>
+          <div class="kpi-sub">Aggregate gameplay logged</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--neon-magenta)">
+          <div class="kpi-title">Average Session</div>
+          <div class="kpi-value" id="stat-avg-duration">142s</div>
+          <div class="kpi-sub">Mean survival & puzzle duration</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--neon-orange)">
+          <div class="kpi-title">Most Played Language</div>
+          <div class="kpi-value" id="stat-top-language">Rust</div>
+          <div class="kpi-sub">Leading play frequency</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--neon-green)">
+          <div class="kpi-title">Frame Pacing Leader</div>
+          <div class="kpi-value" id="stat-lead-fps">Rust (60.0 FPS)</div>
+          <div class="kpi-sub">Zero GC micro-stutter rate</div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid">
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Session Distribution by Language</span>
+            <span class="chart-panel-tag">POPULARITY</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-language-breakdown"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Performance Benchmark (Avg FPS by Stack)</span>
+            <span class="chart-panel-tag">FPS STABILITY</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-fps-benchmark"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Player Survival & Retention Curve</span>
+            <span class="chart-panel-tag">RETENTION</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-retention"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Score Distribution Histogram</span>
+            <span class="chart-panel-tag">DIFFICULTY</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-score-dist"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Stream Terminal -->
+      <div class="terminal-panel">
+        <div class="terminal-header">
+          <span class="terminal-title">● LIVE TELEMETRY STREAM // INGESTION BUS</span>
+          <span style="font-size:11px; color:#64748b; font-family:var(--font-retro);">STATUS: STREAMING</span>
+        </div>
+        <div class="terminal-log-content" id="telemetry-terminal-log">
+          <!-- Live session logs appended here -->
+        </div>
+      </div>
+
+      <!-- Python Pandas Quick Copy -->
+      <div class="python-export-banner">
+        <div class="python-export-text">
+          <strong>🐍 Ready to run local Python / Pandas Analysis?</strong>
+          <p>Export your telemetry data and run correlation models, retention analysis, and heatmaps in Jupyter or Python.</p>
+        </div>
+        <button class="retro-play-btn" onclick="Analytics.copyPandasSnippet()" style="font-size: 12px; padding: 10px 18px;">
+          📋 COPY PYTHON / PANDAS SCRIPT
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: PUBLISHED RESEARCH ================= -->
+    <section id="view-analyses" class="view-tab-content">
+      <div class="analyses-header-bar">
+        <div class="analyses-header-title">
+          <h2>📝 PUBLISHED TELEMETRY PAPERS & DEV LOGS</h2>
+          <p>Deep-dive research articles derived from gameplay session telemetry and engine benchmarking.</p>
+        </div>
+        <button id="btn-open-publish" class="retro-play-btn" style="font-size: 12px; padding: 10px 20px;">
+          ✍️ PUBLISH NEW ANALYSIS
+        </button>
+      </div>
+
+      <div class="analyses-cards-list" id="analyses-cards-list">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: LANGUAGES SHOWCASE ================= -->
+    <section id="view-languages" class="view-tab-content">
+      <div class="analyses-header-bar">
+        <div class="analyses-header-title">
+          <h2>⚡ PROGRAMMING LANGUAGES SHOWCASE</h2>
+          <p>Explore the diverse programming languages and engines used to build the titles in this portal.</p>
+        </div>
+      </div>
+
+      <div class="languages-grid-showcase" id="languages-grid-showcase">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FLASH GAME PLAYER MODAL ================= -->
+  <div id="modal-game-player" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog" style="max-width: 960px;">
+      <div class="modal-header">
+        <span class="modal-title" id="player-game-title">CYBER DODGE 2084</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Flash Window Bezel -->
+        <div class="flash-player-window">
+          <div class="flash-player-topbar">
+            <span class="flash-player-title">⚡ FLASH / WEBASSEMBLY RUNTIME [EMULATED]</span>
+            <div class="flash-player-controls">
+              <button class="player-ctrl-btn" id="player-btn-scanlines">📺 CRT SCANLINES</button>
+              <button class="player-ctrl-btn" id="player-btn-restart">🔄 RESTART</button>
+              <button class="player-ctrl-btn" id="player-btn-fullscreen">⛶ FULLSCREEN</button>
+            </div>
+          </div>
+
+          <div class="player-screen-wrapper" id="player-screen-wrap">
+            <div class="scanlines-overlay"></div>
+            
+            <!-- Preloader Simulation -->
+            <div class="player-preloader" id="player-preloader">
+              <div class="preloader-title">LOADING ASSETS & COMPILING RUNTIME...</div>
+              <div class="preloader-bar-wrap">
+                <div class="preloader-bar-fill" id="preloader-bar"></div>
+              </div>
+            </div>
+
+            <!-- Game Iframe -->
+            <iframe id="game-iframe" src="about:blank" allow="fullscreen; autoplay"></iframe>
+          </div>
+
+          <!-- Bottom Telemetry HUD Bar -->
+          <div class="player-hud-bar">
+            <div>SESSION TIME: <span id="player-hud-timer" style="color:var(--neon-cyan)">00:00</span></div>
+            <div>STATUS: <span style="color:var(--neon-green)">TELEMETRY ACTIVE (POSTMESSAGE BUS)</span></div>
+            <div id="player-plays-counter">18,450 plays</div>
+          </div>
+        </div>
+
+        <!-- Details Below Player -->
+        <div class="player-details-grid">
+          <div class="player-info-card">
+            <div class="player-info-title">ABOUT THIS GAME</div>
+            <div id="player-game-lang-tag" style="color: var(--neon-cyan); font-family: var(--font-retro); font-size: 12px; margin-bottom: 8px;"></div>
+            <p id="player-game-desc" style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px;"></p>
+            
+            <div class="player-info-title" style="margin-top: 14px;">CONTROLS & INSTRUCTIONS</div>
+            <p id="player-game-controls" style="font-size: 13px; color: var(--text-muted); line-height: 1.5;"></p>
+
+            <div class="player-rating-bar">
+              <span style="font-size: 12px; color: var(--text-muted); margin-right: 8px;">RATE GAME:</span>
+              <span class="player-star" data-val="1">★</span>
+              <span class="player-star" data-val="2">★</span>
+              <span class="player-star" data-val="3">★</span>
+              <span class="player-star" data-val="4">★</span>
+              <span class="player-star" data-val="5">★</span>
+            </div>
+          </div>
+
+          <div class="player-info-card">
+            <div class="player-info-title">ENGINE & TECHNICAL SPECS</div>
+            <div id="player-tech-specs">
+              <!-- Rendered specs -->
+            </div>
+            <div style="margin-top: 16px;">
+              <a id="player-github-link" href="#" target="_blank" class="retro-btn-outline" style="display:block; text-align:center; font-size:12px;">
+                📦 INSPECT SOURCE REPOSITORY
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: UPLOAD NEW GAME ================= -->
+  <div id="modal-upload-game" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title">➕ UPLOAD / REGISTER NEW GAME</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="upload-game-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Game Title</label>
+              <input type="text" id="new-game-title" class="form-input" placeholder="e.g. Neon Horizon" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Programming Language</label>
+              <select id="new-game-language" class="form-select">
+                <option value="Python">Python</option>
+                <option value="Rust">Rust</option>
+                <option value="TypeScript">TypeScript / JavaScript</option>
+                <option value="C++">C++</option>
+                <option value="Go">Go</option>
+                <option value="GDScript">GDScript (Godot)</option>
+                <option value="Lua">Lua (LÖVE2D / PICO-8)</option>
+                <option value="C#">C#</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Framework / Engine</label>
+              <input type="text" id="new-game-framework" class="form-input" placeholder="e.g. Pygame-CE, Bevy, Raylib, Phaser" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Genre</label>
+              <select id="new-game-genre" class="form-select">
+                <option value="Arcade">Arcade / Action</option>
+                <option value="Puzzle">Puzzle / Cognitive</option>
+                <option value="Shooter">Retro Shooter</option>
+                <option value="Raycasting">3D / Raycasting</option>
+                <option value="Roguelike">Roguelike / Strategy</option>
+                <option value="Platformer">Platformer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Playable File Path or Web URL</label>
+            <input type="text" id="new-game-path" class="form-input" placeholder="e.g. games/my-game/index.html or https://itch.io/embed/..." value="games/cyber-dodge/index.html" required>
+            <span style="font-size:11px; color:#64748b;">Place your HTML5 game folder in /games/[your-game]/index.html or provide an embed URL.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">GitHub Source Code Repository</label>
+            <input type="url" id="new-game-github" class="form-input" placeholder="https://github.com/your-username/your-game">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Game Description & Portfolio Context</label>
+            <textarea id="new-game-desc" class="form-textarea" rows="3" placeholder="Explain what concepts you explored in this language (e.g. memory management, ECS architecture, canvas rendering)..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Controls / Instructions</label>
+            <input type="text" id="new-game-controls" class="form-input" placeholder="e.g. [WASD] to move, [Space] to fire blasters">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Showcase Badge</label>
+            <input type="text" id="new-game-badge" class="form-input" placeholder="e.g. EXPERIMENTAL, SPEED DEMO, NEW RELEASE" value="NEW RELEASE">
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+            <button type="button" class="retro-btn-outline modal-close">CANCEL</button>
+            <button type="submit" class="retro-play-btn">SUBMIT & ADD TO VAULT</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PUBLISH NEW ANALYSIS ================= -->
+  <div id="modal-publish-analysis" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title">✍️ PUBLISH NEW TELEMETRY ANALYSIS</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="publish-analysis-form">
+          <div class="form-group">
+            <label class="form-label">Research Paper Title</label>
+            <input type="text" id="new-analysis-title" class="form-input" placeholder="e.g. Memory Pressure & Frame Pacing in WebAssembly vs V8" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Subtitle</label>
+              <input type="text" id="new-analysis-subtitle" class="form-input" placeholder="e.g. An empirical study of 1,200 sessions">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Featured Language</label>
+              <select id="new-analysis-language" class="form-select">
+                <option value="Rust">Rust</option>
+                <option value="Python">Python</option>
+                <option value="TypeScript">TypeScript / JavaScript</option>
+                <option value="C++">C++</option>
+                <option value="Go">Go</option>
+                <option value="GDScript">GDScript</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Hero Metric Highlight</label>
+              <input type="text" id="new-analysis-stat" class="form-input" placeholder="e.g. 99.8% 60 FPS">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hero Metric Label</label>
+              <input type="text" id="new-analysis-stat-label" class="form-input" placeholder="e.g. Frame Rate Stability">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <input type="text" id="new-analysis-category" class="form-input" placeholder="e.g. Systems & Performance, UX & Difficulty, Web Architecture" value="Systems & Telemetry">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Abstract / Executive Summary</label>
+            <textarea id="new-analysis-abstract" class="form-textarea" rows="3" placeholder="Provide an overview of the analysis, data collected, and core findings..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Findings & Observations</label>
+            <textarea id="new-analysis-body" class="form-textarea" rows="4" placeholder="Detail your telemetry methodology, statistical observations, and architecture takeaways..."></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+            <button type="button" class="retro-btn-outline modal-close">CANCEL</button>
+            <button type="submit" class="retro-play-btn">PUBLISH ARTICLE</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: READ ANALYSIS ARTICLE ================= -->
+  <div id="modal-read-analysis" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog" style="max-width: 860px;">
+      <div class="modal-header">
+        <span class="modal-title">📖 RESEARCH LAB REPORT</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h2 id="reader-title" style="font-size: 24px; color: #ffffff; margin-bottom: 6px;"></h2>
+        <div id="reader-subtitle" style="font-size: 14px; color: var(--neon-cyan); margin-bottom: 8px;"></div>
+        <div id="reader-meta" style="font-size: 12px; color: var(--text-dim); margin-bottom: 20px;"></div>
+
+        <!-- Hero Stat Highlight Callout -->
+        <div style="background:#0b111e; border:1px solid var(--neon-magenta); border-radius:6px; padding:16px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:11px; font-family:var(--font-retro); color:var(--text-muted);">PRIMARY TELEMETRY FINDING</div>
+            <div id="reader-hero-stat-label" style="font-size:13px; color:#ffffff;"></div>
+          </div>
+          <div id="reader-hero-stat" style="font-family:var(--font-retro); font-size:28px; font-weight:900; color:var(--neon-magenta)"></div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-family:var(--font-retro); font-size:12px; color:var(--neon-cyan); margin-bottom:8px;">ABSTRACT</h4>
+          <p id="reader-abstract" style="color:var(--text-muted); font-size:14px; line-height:1.7; background:#070b13; padding:14px; border-radius:4px; border-left:3px solid var(--neon-cyan);"></p>
+        </div>
+
+        <div id="reader-metrics-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:24px;">
+          <!-- Metrics pills -->
+        </div>
+
+        <div id="reader-sections">
+          <!-- Article sections rendered here -->
+        </div>
+
+        <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:14px; margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+          <div id="reader-tags" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+          <button class="retro-btn-outline modal-close" style="font-size:12px; padding:6px 14px;">CLOSE REPORT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div>CYBERVAULT // Developed as a Multi-Language Flash Arcade & Player Telemetry Lab</div>
+    <div class="footer-links">
+      <a href="#games" onclick="App.switchTab('games')">Arcade Vault</a>
+      <a href="#lab" onclick="App.switchTab('analytics')">Telemetry Lab</a>
+      <a href="#research" onclick="App.switchTab('analyses')">Published Research</a>
+      <a href="#languages" onclick="App.switchTab('languages')">Languages Showcase</a>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="telemetry.js"></script>
+  <script src="analytics.js"></script>
+  <script src="upload.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // Initialize analytics after DOM loads
+    document.addEventListener('DOMContentLoaded', () => {
+      Telemetry.init().then(() => {
+        Analytics.init();
+        UploadManager.init();
+      });
+    });
+  </script>
+</body>
+</html>

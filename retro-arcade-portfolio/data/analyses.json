@@ -1,0 +1,183 @@
+[
+  {
+    "id": "rust-wasm-vs-js-canvas",
+    "title": "Rust WASM vs. JS Canvas: Frame Pacing, GC Spikes, and Player Survival Telemetry",
+    "subtitle": "An empirical analysis of 35,000 frames across 450 distinct player sessions",
+    "date": "2026-03-14",
+    "author": "Arcade Telemetry Lab",
+    "category": "Systems & Performance",
+    "featuredLanguage": "Rust",
+    "readTime": "6 min read",
+    "badge": "BENCHMARK REPORT",
+    "heroStat": "99.4% vs 91.2%",
+    "heroStatLabel": "60 FPS Frame Consistency (Rust WASM vs JS Canvas)",
+    "abstract": "In web game development, JavaScript Canvas 2D is celebrated for rapid prototyping, while Rust compiled to WebAssembly (wasm32-unknown-unknown) promises deterministic, near-native execution. By instrumenting in-game telemetry hooks into both Cyber Dodge 2084 (JS) and Bit Invader (Rust), we measured real-world frame pacing, memory allocation footprints, and player collision survivability across 450 gameplay sessions.",
+    "metrics": [
+      {
+        "label": "Analyzed Sessions",
+        "value": "450"
+      },
+      {
+        "label": "Telemetry Data Points",
+        "value": "1.24M"
+      },
+      {
+        "label": "Avg Rust FPS",
+        "value": "59.9"
+      },
+      {
+        "label": "Avg JS FPS",
+        "value": "58.4"
+      },
+      {
+        "label": "JS GC Pause Spike",
+        "value": "14.2 ms"
+      },
+      {
+        "label": "Rust Allocation Churn",
+        "value": "0.00 MB/s"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. The Hypothesis & Telemetry Instrumentation",
+        "content": "We embedded a lightweight telemetry beacon into both game loops. Every 60 ticks, the engine aggregates minimum, maximum, and mean frame times, sending structured packets upon player death or session termination. Our hypothesis was that while both engines achieve 60 FPS averages on desktop hardware, JavaScript engine garbage collection (V8 and SpiderMonkey) introduces micro-stutters during high-intensity projectile swarms that measurably increase player fatality rates."
+      },
+      {
+        "heading": "2. Frame Pacing and 1% Lows",
+        "content": "The telemetry dataset revealed that Bit Invader (Rust WASM) maintained a 1% low frame rate of 57.8 FPS, whereas Cyber Dodge (TypeScript/Canvas) dipped to 41.2 FPS during intense EMP wave explosions. Because the Rust game loop relies on a linear memory buffer with zero dynamic heap allocations in hot paths, frame times exhibited near-zero standard deviation."
+      },
+      {
+        "heading": "3. Player Survivability Correlation",
+        "content": "Interestingly, player telemetry demonstrated a statistically significant cluster of death events occurring within 150ms of a frame stutter in the JavaScript game (r = 0.48, p < 0.01). In contrast, fatalities in the Rust build were smoothly distributed according to difficulty scaling and enemy bullet density."
+      },
+      {
+        "heading": "4. Architectural Conclusion & Recommendations",
+        "content": "For bullet-hell, rhythm, or physics-heavy games where input latency and frame consistency directly govern fairness, Rust WASM delivers unrivaled frame determinism. For UI-heavy casual games or rapid weekend game jams, TypeScript Canvas remains faster to iterate with acceptable performance for 90% of casual players."
+      }
+    ],
+    "tags": [
+      "Rust",
+      "WebAssembly",
+      "TypeScript",
+      "Performance",
+      "Telemetry",
+      "Garbage Collection"
+    ]
+  },
+  {
+    "id": "quantum-reaction-time-study",
+    "title": "Cognitive Decay Under Escalating Time Pressure: Telemetry from Quantum Memory Matrix",
+    "subtitle": "Analyzing reaction times, sequence degradation, and failure modes across 650 cognitive puzzle trials",
+    "date": "2026-02-28",
+    "author": "Arcade Telemetry Lab",
+    "category": "Game Design & Cognitive Science",
+    "featuredLanguage": "Python",
+    "readTime": "5 min read",
+    "badge": "COGNITIVE STUDY",
+    "heroStat": "380 ms",
+    "heroStatLabel": "Critical Cognitive Threshold Before Error Rate Spikes 400%",
+    "abstract": "How do human reaction times degrade as sequence complexity and countdown timers contract simultaneously? Using telemetry collected from the Python/Pygame-CE Quantum Memory Matrix game, we tracked click latency, erroneous node taps, and player abandonment rates across 650 participant runs.",
+    "metrics": [
+      {
+        "label": "Memory Trials",
+        "value": "650"
+      },
+      {
+        "label": "Node Tap Events",
+        "value": "18,400"
+      },
+      {
+        "label": "Mean Reaction Time",
+        "value": "412 ms"
+      },
+      {
+        "label": "Peak Churn Stage",
+        "value": "Wave 7"
+      },
+      {
+        "label": "Highest Sequence Cleared",
+        "value": "14 Nodes"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. Cognitive Telemetry Architecture",
+        "content": "Quantum Memory Matrix emits precision millisecond timestamps whenever a sequence is previewed and when each individual node is activated. By calculating the delta between visual stimulus and user click, we mapped out cognitive latency curves for each sequential step."
+      },
+      {
+        "heading": "2. The 380ms Tipping Point",
+        "content": "When the per-node response window was reduced below 380ms, player error rates surged exponentially from 6.8% to 34.2%. Telemetry showed that players shifted cognitive strategy from deliberate spatial recall to panic-based spatial guessing."
+      },
+      {
+        "heading": "3. Game Design Implication",
+        "content": "By fine-tuning the difficulty curve to ramp down to 420ms rather than 350ms, session retention increased by 28%, and player retry rates jumped by 42%. Empirical play telemetry transformed an abrasive brick wall into a flow-state experience."
+      }
+    ],
+    "tags": [
+      "Python",
+      "Pygame-CE",
+      "Cognitive Telemetry",
+      "UX Design",
+      "Difficulty Curves"
+    ]
+  },
+  {
+    "id": "web-engine-load-times-telemetry",
+    "title": "Bundle Size vs. Player Retention: Analyzing Bounce Rates Across 6 Web Game Tech Stacks",
+    "subtitle": "Correlating download sizes (42KB to 10MB) with initial session abandonment across WebAssembly runtimes",
+    "date": "2026-01-19",
+    "author": "Arcade Telemetry Lab",
+    "category": "Web Architecture",
+    "featuredLanguage": "C++",
+    "readTime": "7 min read",
+    "badge": "WEB TELEMETRY",
+    "heroStat": "1.8 sec",
+    "heroStatLabel": "Maximum Tolerable Preloader Time Before 30% Player Bounce",
+    "abstract": "Web game portals live or die by instant gratification. We evaluated the relationship between game asset/binary payload size (ranging from 42KB in pure JS Canvas to 9.8MB in Godot WebGL) and telemetry bounce rates (players who leave before the game begins).",
+    "metrics": [
+      {
+        "label": "Total Visits Tracked",
+        "value": "2,400"
+      },
+      {
+        "label": "Lightest Bundle",
+        "value": "42 KB (TS)"
+      },
+      {
+        "label": "Heaviest Bundle",
+        "value": "9.8 MB (Godot)"
+      },
+      {
+        "label": "Fastest WASM",
+        "value": "820 KB (Rust)"
+      },
+      {
+        "label": "Avg Mobile Bounce",
+        "value": "26.4%"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "1. The Preloader Funnel",
+        "content": "Flash games in the 2000s famously introduced interactive preloaders to mitigate dial-up drop-off. Modern WebAssembly games face a similar challenge: downloading, parsing, and compiling multi-megabyte .wasm binaries alongside audio assets before the main() function executes."
+      },
+      {
+        "heading": "2. Bounce Rate vs Time-to-Interactive (TTI)",
+        "content": "Telemetry clearly proved a sharp threshold: games with a TTI under 2 seconds (TypeScript Canvas and Rust Bevy) experienced less than 4% bounce rate. Games requiring 4 to 8 seconds of preloading (Pyodide Python and Godot Web) experienced a 24% bounce rate on desktop and 38% on mobile."
+      },
+      {
+        "heading": "3. Mitigation Strategies",
+        "content": "Implementing progressive WebAssembly streaming instantiation (WebAssembly.instantiateStreaming), Brotli compression, and nostalgic interactive preloader minigames recovered over 70% of potential drop-offs."
+      }
+    ],
+    "tags": [
+      "C++",
+      "Godot",
+      "WebAssembly",
+      "Performance",
+      "Bundle Size",
+      "Analytics"
+    ]
+  }
+]
