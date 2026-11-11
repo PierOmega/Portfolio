@@ -75,6 +75,19 @@ const App = {
     }
   },
 
+  renderIcon(icon, alt = '', className = '') {
+    if (!icon) return '';
+    let src = String(icon).trim();
+    if (src.startsWith('retro-arcade-portfolio/')) {
+      src = src.replace('retro-arcade-portfolio/', '');
+    }
+    const isImage = /\.(png|jpe?g|svg|webp|gif|ico)(\?.*)?$/i.test(src) || src.includes('/') || src.startsWith('data:image');
+    if (isImage) {
+      return `<img src="${src}" alt="${alt}" class="${className}" />`;
+    }
+    return icon;
+  },
+
   playTone(freq = 440, type = 'sine', dur = 0.08, gain = 0.08) {
     if (!this.soundEnabled) return;
     try {
@@ -264,7 +277,7 @@ const App = {
         <div class="hero-content">
           <div class="hero-meta-top">
             <span class="hero-lang-badge" style="background: ${featured.color}22; border-color: ${featured.color}; color: ${featured.color}">
-              ${featured.icon} ${featured.language} • ${featured.framework}
+              ${this.renderIcon(featured.icon, featured.title, 'inline-icon-img')} ${featured.language} • ${featured.framework}
             </span>
             <span class="hero-stats-badge">⭐ ${featured.rating || 5.0} (${featured.ratingCount || 1} reviews) • 🕹️ ${(featured.plays || 0).toLocaleString()} plays</span>
           </div>
@@ -281,7 +294,7 @@ const App = {
         </div>
         <div class="hero-screen-preview">
           <div class="hero-screen-inner" style="border-color: ${featured.color}">
-            <div class="hero-screen-icon">${featured.icon}</div>
+            <div class="hero-screen-icon">${this.renderIcon(featured.icon, featured.title, 'hero-icon-img')}</div>
             <div class="hero-screen-specs">
               <div>TARGET: ${(featured.specs && featured.specs['Target FPS']) || '60 FPS'}</div>
               <div>LOC: ${featured.loc || 450} LINES</div>
@@ -346,7 +359,7 @@ const App = {
     grid.innerHTML = filtered.map(game => `
       <div class="game-card" data-game-id="${game.id}">
         <div class="game-card-screen" style="--accent-color: ${game.color}">
-          <div class="game-card-icon">${game.icon}</div>
+          <div class="game-card-icon">${this.renderIcon(game.icon, game.title, 'game-card-icon-img')}</div>
           <span class="game-card-badge">${game.badge}</span>
           <div class="game-card-overlay-btn">
             <button class="quick-play-btn">▶ PLAY</button>
