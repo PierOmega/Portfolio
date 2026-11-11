@@ -251,15 +251,18 @@ const App = {
     if (!banner) return;
 
     const languages = [
+      { name: 'GDScript', icon: '🤖', engine: 'Godot Web', color: '#a855f7' },
+      { name: 'Python', icon: '🐍', engine: 'Pygame-CE / WASM', color: '#ff007f' },
       { name: 'Rust', icon: '🦀', engine: 'Bevy / WASM', color: '#f97316' },
-      { name: 'Python', icon: '🐍', engine: 'Pygame-CE / Pyodide', color: '#ff007f' },
       { name: 'TypeScript', icon: '⚡', engine: 'Canvas / WebGL', color: '#00ffcc' },
       { name: 'C++', icon: '⚙️', engine: 'Raylib / Emscripten', color: '#3b82f6' },
-      { name: 'Go', icon: '🐹', engine: 'Ebitengine', color: '#06b6d4' },
-      { name: 'GDScript', icon: '🤖', engine: 'Godot Web', color: '#a855f7' }
+      { name: 'Go', icon: '🐹', engine: 'Ebitengine', color: '#06b6d4' }
     ];
 
-    banner.innerHTML = languages.map(l => `
+    // Only show languages that have active games in the vault
+    const activeLanguages = languages.filter(l => this.games.some(g => g.language.toLowerCase() === l.name.toLowerCase()));
+
+    banner.innerHTML = activeLanguages.map(l => `
       <div class="lang-pill" data-lang="${l.name}" style="--lang-color: ${l.color}">
         <span class="lang-pill-icon">${l.icon}</span>
         <div class="lang-pill-info">
@@ -514,7 +517,10 @@ const App = {
       }
     ];
 
-    showcaseContainer.innerHTML = langs.map(l => `
+    // Only show languages that have active games
+    const activeLangs = langs.filter(l => this.games.some(g => g.language.toLowerCase() === l.name.toLowerCase()));
+
+    showcaseContainer.innerHTML = activeLangs.map(l => `
       <div class="lang-showcase-card" style="--accent-lang: ${l.color}">
         <div class="lang-showcase-header">
           <span class="lang-showcase-icon">${l.icon}</span>

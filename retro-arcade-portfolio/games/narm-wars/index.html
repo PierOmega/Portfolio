@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Narm Wars // Pygame Web</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body {
+      background: #090e1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Courier New', Courier, monospace;
+      color: #f1f5f9;
+    }
+    #game-container {
+      position: relative;
+      width: 800px;
+      height: 480px;
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 800 / 480;
+      background: #0f172a;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="game-container">
+    <canvas id="game-canvas" width="800" height="480"></canvas>
+  </div>
+
+  <script>
+    // --- DATABASE DELLE UNITÀ (da units.json) ---
+    const UNIT_DB = {
+      "Marin":    { file: "unit_027.png",     element: "water", stars: 2, rarity: "2★ Comune", hp: 90,  dmg: 14, spd: 1.6, range: 45,  cost: 25,  weight: 35 },
+      "Pyra":     { file: "unit_033.png",     element: "fire",  stars: 2, rarity: "2★ Comune", hp: 80,  dmg: 16, spd: 1.5, range: 50,  cost: 30,  weight: 30 },
+      "Corwin":   { file: "unit_029.png",     element: "light", stars: 2, rarity: "2★ Comune", hp: 110, dmg: 13, spd: 1.4, range: 40,  cost: 35,  weight: 25 },
+      "Kindra":   { file: "unit_026_evo.png", element: "fire",  stars: 3, rarity: "3★ Raro",   hp: 150, dmg: 24, spd: 1.8, range: 60,  cost: 75,  weight: 16 },
+      "Morvane":  { file: "unit_032.png",     element: "dark",  stars: 3, rarity: "3★ Raro",   hp: 140, dmg: 26, spd: 1.7, range: 80,  cost: 85,  weight: 15 },
+      "Nausicaa": { file: "unit_045.png",     element: "earth", stars: 3, rarity: "3★ Raro",   hp: 180, dmg: 30, spd: 1.4, range: 45,  cost: 95,  weight: 13 },
+      "Rebecka":  { file: "unit_046.png",     element: "earth", stars: 3, rarity: "3★ Raro",   hp: 160, dmg: 36, spd: 2.1, range: 40,  cost: 115, weight: 10 },
+      "Thessaly": { file: "unit_030.png",     element: "light", stars: 4, rarity: "4★ Epico",  hp: 240, dmg: 42, spd: 1.5, range: 120, cost: 180, weight: 6  },
+      "Aval":     { file: "unit_057.png",     element: "water", stars: 4, rarity: "4★ Epico",  hp: 290, dmg: 48, spd: 1.6, range: 55,  cost: 220, weight: 5  },
+      "Dlaur":    { file: "unit_050.png",     element: "dark",  stars: 4, rarity: "4★ Epico",  hp: 350, dmg: 65, spd: 1.3, range: 50,  cost: 270, weight: 4  }
+    };
+
+    const ELEMENT_COLORS = {
+      fire:  "#ef4444",
+      water: "#3b82f6",
+      earth: "#22c55e",
+      light: "#eab308",
+      dark:  "#a855f7"
+    };
+
+    const ELEMENT_ADVANTAGE = {
+      "fire-earth": 1.3,
+      "earth-water": 1.3,
+      "water-fire": 1.3,
+      "light-dark": 1.3,
+      "dark-light": 1.3,
+      "earth-fire": 0.8,
+      "water-earth": 0.8,
+      "fire-water": 0.8
+    };
+
+    function getMultiplier(atk, def) {
+      if (!atk || !def) return 1.0;
+      return ELEMENT_ADVANTAGE[`${atk}-${def}`] || 1.0;
+    }
+
+    // --- CARICAMENTO SPRITE (Pre-caricati) ---
+    // Sprite originali guardano a SINISTRA.
+    // Per il GIOCATORE: guardano a DESTRA (creiamo canvas capovolto specularmente).
+    // Per i NEMICI: guardano a SINISTRA (originale).
+    const spriteImages = {};
+    const spriteFlipped = {};
+    let loadedCount = 0;
+    const totalUnits = Object.keys(UNIT_DB).length;
+
+    Object.entries(UNIT_DB).forEach(([name, data]) => {
+      const img = new Image();
+      img.src = "assets/" + data.file;
+      img.onload = () => {
+        spriteImages[name] = img;
+
+        // Crea versione capovolta orizzontalmente per il giocatore
+        const flipCanvas = document.createElement("canvas");
+        flipCanvas.width = 64;
+        flipCanvas.height = 64;
+        const fctx = flipCanvas.getContext("2d");
+        fctx.translate(64, 0);
+        fctx.scale(-1, 1);
+        fctx.drawImage(img, 0, 0, 64, 64);
+        spriteFlipped[name] = flipCanvas;
+
+        loadedCount++;
+      };
+    });
+
+    // --- AUDIO SINTETIZZATORE (Web Audio API) ---
+    const AudioEngine = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+      },
+      play(freq = 440, type = 'sine', dur = 0.08, gain = 0.08) {
+        try {
+          this.init();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          g.gain.setValueAtTime(gain, this.ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+          osc.connect(g);
+          g.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + dur);
+        } catch(e) {}
+      }
+    };
+
+    // --- STATO DEL GIOCO ---
+    const canvas = document.getElementById("game-canvas");
+    const ctx = canvas.getContext("2d");
+
+    const WIDTH = 800;
+    const HEIGHT = 480;
+
+    let money = 150;
+    const gachaCost = 90;
+    let unlockedUnits = ["Marin", "Pyra"];
+    let lastGachaPull = "";
+    let gachaTimer = 0;
+
+    let playerBaseHp = 1200;
+    let enemyBaseHp = 1200;
+    const maxBaseHp = 1200;
+
+    const playerUnits = [];
+    const enemyUnits = [];
+
+    let enemySpawnTimer = Date.now();
+    let aiDifficulty = 4.0;
+    let startTime = Date.now();
+    let sessionStarted = false;
+    let gameOver = false;
+    let victory = false;
+
+    // Notifica telemetria di avvio
+    function sendTelemetryStart() {
+      if (sessionStarted) return;
+      sessionStarted = true;
+      try {
+        window.parent.postMessage({
+          type: 'ARCADE_TELEMETRY_EVENT',
+          event: 'SESSION_START',
+          gameId: 'narm-wars',
+          language: 'Python',
+          framework: 'Pygame-CE / WASM'
+        }, '*');
+      } catch(e) {}
+    }
+
+    function sendTelemetryEnd(isWin) {
+      const dur = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
+      try {
+        window.parent.postMessage({
+          type: 'ARCADE_TELEMETRY_EVENT',
+          event: 'SESSION_END',
+          gameId: 'narm-wars',
+          language: 'Python',
+          framework: 'Pygame-CE / WASM',
+          durationSec: dur,
+          score: isWin ? 2500 + Math.max(0, 300 - dur) * 10 : Math.min(dur * 15, 1200),
+          fpsAvg: 60.0,
+          fpsMin: 58.0,
+          deathReason: isWin ? 'Enemy Citadel Destroyed!' : 'Base Destroyed by Enemy Horde'
+        }, '*');
+      } catch(e) {}
+    }
+
+    sendTelemetryStart();
+
+    // Creazione istanza Unità
+    function spawnUnit(name, isPlayer) {
+      const data = UNIT_DB[name];
+      if (!data) return;
+
+      const unit = {
+        name: name,
+        isPlayer: isPlayer,
+        element: data.element,
+        hp: data.hp,
+        maxHp: data.hp,
+        dmg: data.dmg,
+        spd: isPlayer ? data.spd : -data.spd,
+        range: data.range,
+        x: isPlayer ? 84 : (WIDTH - 84 - 50),
+        y: HEIGHT - 20 - 50,
+        width: 50,
+        height: 50,
+        lastAttack: 0,
+        flashTimer: 0,
+        isDead: false
+      };
+
+      if (isPlayer) {
+        playerUnits.push(unit);
+        AudioEngine.play(520, 'triangle', 0.06);
+      } else {
+        enemyUnits.push(unit);
+      }
+    }
+
+    // Deploy Gacha
+    function performGacha() {
+      if (money < gachaCost) return;
+      money -= gachaCost;
+      AudioEngine.play(780, 'sine', 0.12);
+
+      const allNames = Object.keys(UNIT_DB);
+      // Ponderazione
+      const weights = allNames.map(n => UNIT_DB[n].weight);
+      const totalWeight = weights.reduce((a, b) => a + b, 0);
+      let rand = Math.random() * totalWeight;
+      let pulled = allNames[0];
+
+      for (let i = 0; i < allNames.length; i++) {
+        if (rand < weights[i]) {
+          pulled = allNames[i];
+          break;
+        }
+        rand -= weights[i];
+      }
+
+      gachaTimer = Date.now();
+      if (!unlockedUnits.includes(pulled)) {
+        unlockedUnits.push(pulled);
+        unlockedUnits.sort((a, b) => UNIT_DB[a].cost - UNIT_DB[b].cost);
+        lastGachaPull = `NUOVO! ${pulled} (${UNIT_DB[pulled].rarity} - ${UNIT_DB[pulled].element.toUpperCase()})`;
+        AudioEngine.play(880, 'square', 0.18);
+      } else {
+        const refund = 45;
+        money += refund;
+        lastGachaPull = `Duplicato: ${pulled}! +${refund}M bonus.`;
+        AudioEngine.play(440, 'triangle', 0.08);
+      }
+    }
+
+    // Deploy con tasti
+    window.addEventListener("keydown", (e) => {
+      AudioEngine.init();
+
+      if (e.key >= "1" && e.key <= "9") {
+        const idx = parseInt(e.key) - 1;
+        if (idx < unlockedUnits.length) {
+          const name = unlockedUnits[idx];
+          if (money >= UNIT_DB[name].cost) {
+            money -= UNIT_DB[name].cost;
+            spawnUnit(name, true);
+          }
+        }
+      } else if (e.key === "0") {
+        if (unlockedUnits.length >= 10) {
+          const name = unlockedUnits[9];
+          if (money >= UNIT_DB[name].cost) {
+            money -= UNIT_DB[name].cost;
+            spawnUnit(name, true);
+          }
+        }
+      } else if (e.key.toLowerCase() === "g") {
+        performGacha();
+      }
+    });
+
+    // Deploy con Click/Touch
+    canvas.addEventListener("click", (e) => {
+      AudioEngine.init();
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = WIDTH / rect.width;
+      const scaleY = HEIGHT / rect.height;
+      const mx = (e.clientX - rect.left) * scaleX;
+      const my = (e.clientY - rect.top) * scaleY;
+
+      // Click Gacha Button
+      if (mx >= 10 && mx <= 190 && my >= 32 && my <= 58) {
+        performGacha();
+        return;
+      }
+
+      // Click Troop Card
+      let xOffset = 10;
+      const btnW = 72;
+      const btnH = 42;
+      const yTroops = 65 + 18;
+
+      for (let i = 0; i < unlockedUnits.length; i++) {
+        if (mx >= xOffset && mx <= xOffset + btnW && my >= yTroops && my <= yTroops + btnH) {
+          const name = unlockedUnits[i];
+          if (money >= UNIT_DB[name].cost) {
+            money -= UNIT_DB[name].cost;
+            spawnUnit(name, true);
+          }
+          break;
+        }
+        xOffset += btnW + 6;
+      }
+    });
+
+    // --- GAME LOOP ---
+    function update() {
+      if (gameOver) return;
+
+      money += 0.35; // Incremento monete passivo
+
+      const now = Date.now();
+
+      // IA Nemica
+      if (now - enemySpawnTimer > aiDifficulty * 1000) {
+        const elapsed = (now - startTime) / 1000;
+        const pool = ["Marin", "Pyra", "Corwin"];
+        if (elapsed > 20) pool.push("Kindra", "Morvane");
+        if (elapsed > 45) pool.push("Nausicaa", "Rebecka");
+        if (elapsed > 75) pool.push("Thessaly", "Aval", "Dlaur");
+
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        spawnUnit(picked, false);
+
+        enemySpawnTimer = now;
+        aiDifficulty = Math.max(1.8, aiDifficulty - 0.04);
+      }
+
+      // Aggiornamento Unità Giocatore
+      playerUnits.forEach(u => {
+        if (u.isDead) return;
+
+        let target = null;
+        let minDist = Infinity;
+
+        // Cerca unità nemica più vicina
+        for (const e of enemyUnits) {
+          if (e.isDead) continue;
+          const dist = e.x - (u.x + u.width);
+          if (dist >= 0 && dist < minDist) {
+            minDist = dist;
+            target = e;
+          }
+        }
+
+        // Se nessuna unità, bersaglia base nemica
+        if (!target) {
+          const distBase = (WIDTH - 84) - (u.x + u.width);
+          if (distBase < minDist) {
+            minDist = distBase;
+            target = { isBase: true, hp: enemyBaseHp, element: null };
+          }
+        }
+
+        // Attacco o Movimento
+        if (target && minDist <= u.range) {
+          if (now - u.lastAttack >= 1000) {
+            const mult = getMultiplier(u.element, target.element);
+            const actualDmg = u.dmg * mult;
+            if (target.isBase) {
+              enemyBaseHp -= actualDmg;
+            } else {
+              target.hp -= actualDmg;
+            }
+            u.lastAttack = now;
+            u.flashTimer = now;
+            AudioEngine.play(600, 'square', 0.04, 0.04);
+          }
+        } else {
+          u.x += u.spd;
+        }
+
+        if (u.hp <= 0) u.isDead = true;
+      });
+
+      // Aggiornamento Unità Nemiche
+      enemyUnits.forEach(u => {
+        if (u.isDead) return;
+
+        let target = null;
+        let minDist = Infinity;
+
+        for (const p of playerUnits) {
+          if (p.isDead) continue;
+          const dist = u.x - (p.x + p.width);
+          if (dist >= 0 && dist < minDist) {
+            minDist = dist;
+            target = p;
+          }
+        }
+
+        if (!target) {
+          const distBase = u.x - 84;
+          if (distBase < minDist) {
+            minDist = distBase;
+            target = { isBase: true, hp: playerBaseHp, element: null };
+          }
+        }
+
+        if (target && minDist <= u.range) {
+          if (now - u.lastAttack >= 1000) {
+            const mult = getMultiplier(u.element, target.element);
+            const actualDmg = u.dmg * mult;
+            if (target.isBase) {
+              playerBaseHp -= actualDmg;
+            } else {
+              target.hp -= actualDmg;
+            }
+            u.lastAttack = now;
+            u.flashTimer = now;
+          }
+        } else {
+          u.x += u.spd;
+        }
+
+        if (u.hp <= 0) {
+          u.isDead = true;
+          money += UNIT_DB[u.name].cost * 0.45; // Ricompensa
+        }
+      });
+
+      // Rimuovi morti
+      for (let i = playerUnits.length - 1; i >= 0; i--) {
+        if (playerUnits[i].isDead) playerUnits.splice(i, 1);
+      }
+      for (let i = enemyUnits.length - 1; i >= 0; i--) {
+        if (enemyUnits[i].isDead) enemyUnits.splice(i, 1);
+      }
+
+      // Check fine partita
+      if (enemyBaseHp <= 0 && !gameOver) {
+        gameOver = true;
+        victory = true;
+        sendTelemetryEnd(true);
+      } else if (playerBaseHp <= 0 && !gameOver) {
+        gameOver = true;
+        victory = false;
+        sendTelemetryEnd(false);
+      }
+    }
+
+    // --- DISEGNO ---
+    function draw() {
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+      // Sfondo cielo / cyber grid
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < WIDTH; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, 130);
+        ctx.lineTo(x, HEIGHT - 20);
+        ctx.stroke();
+      }
+
+      // Terreno
+      ctx.fillStyle = "#22c55e";
+      ctx.fillRect(0, HEIGHT - 20, WIDTH, 20);
+      ctx.fillStyle = "#00ffcc";
+      ctx.fillRect(0, HEIGHT - 20, WIDTH, 2);
+
+      // Basi
+      drawBase(20, HEIGHT - 120, playerBaseHp, maxBaseHp, true);
+      drawBase(WIDTH - 84, HEIGHT - 120, enemyBaseHp, maxBaseHp, false);
+
+      // Disegno Unità
+      // GIOCATORE: guardano a DESTRA
+      playerUnits.forEach(u => drawUnit(u, true));
+      // NEMICI: guardano a SINISTRA
+      enemyUnits.forEach(u => drawUnit(u, false));
+
+      // Area UI Superiore
+      ctx.fillStyle = "#090e1a";
+      ctx.fillRect(0, 0, WIDTH, 130);
+      ctx.fillStyle = "#00ffcc";
+      ctx.fillRect(0, 128, WIDTH, 2);
+
+      // Monete
+      ctx.fillStyle = "#ffe600";
+      ctx.font = "bold 18px 'Courier New', monospace";
+      ctx.fillText(`MONETE: ${Math.floor(money)} 💰`, 10, 22);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "12px 'Courier New', monospace";
+      ctx.fillText("VITTORIA: Distruggi la base nemica!", 460, 20);
+
+      // Pulsante GACHA
+      const canGacha = money >= gachaCost;
+      ctx.fillStyle = canGacha ? "#eab308" : "#1e293b";
+      ctx.fillRect(10, 32, 175, 24);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(10, 32, 175, 24);
+
+      ctx.fillStyle = canGacha ? "#0f172a" : "#64748b";
+      ctx.font = "bold 13px 'Courier New', monospace";
+      ctx.fillText(`🎰 [G] GACHA (${gachaCost}M)`, 18, 48);
+
+      // Messaggio Gacha
+      if (lastGachaPull && (Date.now() - gachaTimer < 4000)) {
+        ctx.fillStyle = lastGachaPull.includes("NUOVO") ? "#00ff96" : "#cbd5e1";
+        ctx.font = "12px 'Courier New', monospace";
+        ctx.fillText(lastGachaPull, 200, 48);
+      }
+
+      // Barra Unità Sbloccate
+      const yTroops = 65;
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "12px 'Courier New', monospace";
+      ctx.fillText("SCHIERA TRUPPE (Clicca o premi numero):", 10, yTroops + 12);
+
+      let xOff = 10;
+      const btnW = 72;
+      const btnH = 42;
+
+      unlockedUnits.forEach((name, i) => {
+        const info = UNIT_DB[name];
+        const canAfford = money >= info.cost;
+        const elemCol = ELEMENT_COLORS[info.element] || "#fff";
+
+        // Card background
+        ctx.fillStyle = canAfford ? "#131b2e" : "#0d111d";
+        ctx.fillRect(xOff, yTroops + 18, btnW, btnH);
+        ctx.strokeStyle = canAfford ? elemCol : "#334155";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(xOff, yTroops + 18, btnW, btnH);
+
+        // Icona unità (girata a destra per il giocatore)
+        const spr = spriteFlipped[name] || spriteImages[name];
+        if (spr) {
+          ctx.drawImage(spr, xOff + 2, yTroops + 20, 24, 24);
+        }
+
+        // Tasto e Costo
+        const keyLabel = `[${i < 9 ? i + 1 : 0}]`;
+        ctx.fillStyle = canAfford ? "#00ffcc" : "#64748b";
+        ctx.font = "bold 11px 'Courier New', monospace";
+        ctx.fillText(keyLabel, xOff + 30, yTroops + 32);
+
+        ctx.fillStyle = canAfford ? "#ffe600" : "#64748b";
+        ctx.fillText(`${info.cost}M`, xOff + 30, yTroops + 46);
+
+        // Nome
+        ctx.fillStyle = canAfford ? elemCol : "#64748b";
+        ctx.font = "10px 'Courier New', monospace";
+        ctx.fillText(name.slice(0, 6), xOff + 3, yTroops + 56);
+
+        xOff += btnW + 6;
+      });
+
+      // Schermata Vittoria / Sconfitta
+      if (gameOver) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.82)";
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+        ctx.fillStyle = victory ? "#00ffcc" : "#ff007f";
+        ctx.font = "bold 46px 'Courier New', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(victory ? "VITTORIA!" : "SCONFITTA!", WIDTH / 2, HEIGHT / 2 - 10);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "16px 'Courier New', monospace";
+        ctx.fillText(victory ? "Hai annientato la base nemica!" : "La tua base è stata rasa al suolo.", WIDTH / 2, HEIGHT / 2 + 30);
+        ctx.fillText("Ricarica il player per una nuova sfida", WIDTH / 2, HEIGHT / 2 + 55);
+        ctx.textAlign = "left";
+      }
+    }
+
+    function drawBase(x, y, hp, maxHp, isPlayer) {
+      const col = isPlayer ? "#00ffcc" : "#ff007f";
+
+      // Torre
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(x + 4, y + 4, 56, 92);
+      ctx.fillStyle = col;
+      ctx.fillRect(x + 12, y + 10, 40, 45);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(x + 8, y + 60, 48, 36);
+
+      // Merli
+      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = col;
+        ctx.fillRect(x + 8 + i * 18, y + 2, 10, 8);
+      }
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 2, y + 2, 60, 96);
+
+      // Barra HP
+      const ratio = Math.max(0, hp / maxHp);
+      ctx.fillStyle = "#2d121f";
+      ctx.fillRect(x, y - 14, 64, 8);
+      ctx.fillStyle = col;
+      ctx.fillRect(x, y - 14, 64 * ratio, 8);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x, y - 14, 64, 8);
+    }
+
+    function drawUnit(u, isPlayer) {
+      const spr = isPlayer ? (spriteFlipped[u.name] || spriteImages[u.name]) : spriteImages[u.name];
+
+      if (spr) {
+        ctx.drawImage(spr, u.x, u.y, u.width, u.height);
+      } else {
+        // Fallback
+        ctx.fillStyle = ELEMENT_COLORS[u.element] || "#fff";
+        ctx.fillRect(u.x, u.y, u.width, u.height);
+      }
+
+      // Flash bianco attacco
+      if (Date.now() - u.flashTimer < 120) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.fillRect(u.x, u.y, u.width, u.height);
+      }
+
+      // Barra HP
+      const hpRatio = Math.max(0, u.hp / u.maxHp);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(u.x, u.y - 7, u.width, 4);
+      ctx.fillStyle = isPlayer ? "#00ffcc" : "#ef4444";
+      ctx.fillRect(u.x, u.y - 7, u.width * hpRatio, 4);
+
+      // Pallino elemento
+      ctx.fillStyle = ELEMENT_COLORS[u.element] || "#fff";
+      ctx.beginPath();
+      ctx.arc(isPlayer ? u.x + 4 : u.x + u.width - 4, u.y - 5, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>

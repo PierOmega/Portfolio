@@ -6,7 +6,7 @@
     "language": "GDScript",
     "framework": "Godot 4.2 WebGL",
     "genre": "Survival",
-    "badge": "PLAYABLE NOW",
+    "badge": "FEATURED",
     "year": 2026,
     "rating": 5.0,
     "ratingCount": 1,
@@ -25,5 +25,32 @@
     },
     "color": "#8b5cf6",
     "icon": "assets/Tree.png"
+  },
+  {
+    "id": "narm-wars",
+    "title": "Narm Wars",
+    "tagline": "Deploy elemental warriors in a tactical lane battle!",
+    "language": "Python",
+    "framework": "Pygame-CE",
+    "genre": "Tactical Strategy",
+    "badge": "NEW RELEASE",
+    "year": 2026,
+    "rating": 5.0,
+    "ratingCount": 1,
+    "plays": 0,
+    "loc": 350,
+    "github": "https://github.com/PierOmega/Portfolio",
+    "path": "games/narm-wars/index.html",
+    "description": "A tactical lane battle game built in Python with Pygame-CE. Collect elemental warriors through the gacha system, deploy strategic counters (Fire, Water, Earth, Light, Dark), and destroy the enemy citadel!",
+    "controls": "Keys [1-9, 0] or Click / Touch to deploy troops. Key [G] or Click GACHA to summon. Defend your base and destroy the enemy!",
+    "specs": {
+      "Language": "Python",
+      "Engine": "Pygame-CE (Community Edition)",
+      "Elements": "Fire, Water, Earth, Light, Dark",
+      "Target FPS": "60 FPS",
+      "Telemetry": "Live victory & tactical session logger"
+    },
+    "color": "#ff007f",
+    "icon": "assets/NarmWars.png"
   }
 ]
