@@ -179,28 +179,43 @@ UNIT_DB = {
     }
 }
 
+# Roster divisi per fazione:
+# Giocatore: Corwin (29), Morvane (32), Pyra (33), Nausicaa (45), Aval (57)
+PLAYER_UNITS = ["Pyra", "Corwin", "Morvane", "Nausicaa", "Aval"]
+# Nemico: Kindra (26_evo), Marin (27), Thessaly (30), Rebecka (46), Dlaur (50)
+ENEMY_UNITS = ["Marin", "Kindra", "Rebecka", "Thessaly", "Dlaur"]
+
 # --- CARICAMENTO SPRITE DELLE UNITÀ ---
-# Le unità originali guardano a sinistra.
-# Per il giocatore: girate a destra (flip_h = True).
-# Per i nemici: guardano a sinistra (flip_h = False).
+# Le unità del giocatore guardano a DESTRA (flip_h = True).
+# Le unità dei nemici guardano a SINISTRA (originale).
 UNIT_SPRITES = {"player": {}, "enemy": {}}
 SPRITE_SIZE = (50, 50)
 
-for name, info in UNIT_DB.items():
+for name in PLAYER_UNITS:
+    info = UNIT_DB[name]
     img_path = os.path.join(ASSETS_DIR, info["file"])
     if os.path.exists(img_path):
         raw_surf = pygame.image.load(img_path).convert_alpha()
         scaled_surf = pygame.transform.scale(raw_surf, SPRITE_SIZE)
     else:
-        # Fallback procedurale nel caso il file non sia trovato
         scaled_surf = pygame.Surface(SPRITE_SIZE, pygame.SRCALPHA)
         color = ELEMENT_COLORS.get(info["element"], (200, 200, 200))
         pygame.draw.circle(scaled_surf, color, (SPRITE_SIZE[0]//2, SPRITE_SIZE[1]//2), SPRITE_SIZE[0]//2 - 2)
-
-    # Nemico: guarda a SINISTRA (originale)
-    UNIT_SPRITES["enemy"][name] = scaled_surf
-    # Giocatore: guarda a DESTRA (ribaltato orizzontalmente)
+    # Giocatore: guarda a DESTRA
     UNIT_SPRITES["player"][name] = pygame.transform.flip(scaled_surf, True, False)
+
+for name in ENEMY_UNITS:
+    info = UNIT_DB[name]
+    img_path = os.path.join(ASSETS_DIR, info["file"])
+    if os.path.exists(img_path):
+        raw_surf = pygame.image.load(img_path).convert_alpha()
+        scaled_surf = pygame.transform.scale(raw_surf, SPRITE_SIZE)
+    else:
+        scaled_surf = pygame.Surface(SPRITE_SIZE, pygame.SRCALPHA)
+        color = ELEMENT_COLORS.get(info["element"], (200, 200, 200))
+        pygame.draw.circle(scaled_surf, color, (SPRITE_SIZE[0]//2, SPRITE_SIZE[1]//2), SPRITE_SIZE[0]//2 - 2)
+    # Nemico: guarda a SINISTRA
+    UNIT_SPRITES["enemy"][name] = scaled_surf
 
 # Sprite Basi
 def create_base_sprite(color, is_player):
@@ -356,8 +371,8 @@ def main():
 
     money = 150
     gacha_cost = 90
-    # Iniziamo con 2 unità base di elementi diversi
-    unlocked_units = ["Marin", "Pyra"]
+    # Iniziamo con 2 unità del giocatore (Pyra e Corwin)
+    unlocked_units = ["Pyra", "Corwin"]
     last_gacha_pull = ""
     gacha_msg_timer = 0
 
@@ -405,10 +420,10 @@ def main():
                             money -= cost
                             player_units.append(Unit(u_name, True))
 
-                # GACHA pull tramite tasto G
+                # GACHA pull tramite tasto G (solo unità del giocatore)
                 if event.key == pygame.K_g and money >= gacha_cost:
                     money -= gacha_cost
-                    choices = list(UNIT_DB.keys())
+                    choices = PLAYER_UNITS
                     weights = [UNIT_DB[u]["weight"] for u in choices]
                     pulled = random.choices(choices, weights=weights, k=1)[0]
                     gacha_msg_timer = time.time()
@@ -427,7 +442,7 @@ def main():
         gacha_btn_rect = pygame.Rect(10, 32, 175, 24)
         if clicked and gacha_btn_rect.collidepoint(mouse_pos) and money >= gacha_cost:
             money -= gacha_cost
-            choices = list(UNIT_DB.keys())
+            choices = PLAYER_UNITS
             weights = [UNIT_DB[u]["weight"] for u in choices]
             pulled = random.choices(choices, weights=weights, k=1)[0]
             gacha_msg_timer = time.time()
@@ -442,15 +457,14 @@ def main():
                 money += refund
                 last_gacha_pull = f"Duplicato: {pulled}! +{refund} Monete bonus."
 
-        # AI Nemica
+        # AI Nemica (solo unità dei nemici)
         now = time.time()
         if now - enemy_spawn_timer > AI_DIFFICULTY:
             elapsed = now - start_time
-            # Pool nemici aumenta nel tempo
-            pool = ["Marin", "Pyra", "Corwin"]
-            if elapsed > 20: pool.extend(["Kindra", "Morvane"])
-            if elapsed > 45: pool.extend(["Nausicaa", "Rebecka"])
-            if elapsed > 75: pool.extend(["Thessaly", "Aval", "Dlaur"])
+            pool = ["Marin", "Kindra"]
+            if elapsed > 20: pool.append("Rebecka")
+            if elapsed > 50: pool.append("Thessaly")
+            if elapsed > 80: pool.append("Dlaur")
 
             enemy_units.append(Unit(random.choice(pool), False))
             enemy_spawn_timer = now
