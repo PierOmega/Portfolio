@@ -28,14 +28,16 @@ ELEMENT_COLORS = {
 
 # Vantaggi elementali: (attaccante, difensore) -> moltiplicatore danno
 ELEMENT_ADVANTAGE = {
-    ("fire", "earth"): 1.3,
     ("earth", "water"): 1.3,
     ("water", "fire"): 1.3,
+    ("fire", "light"): 1.3,
     ("light", "dark"): 1.3,
-    ("dark", "light"): 1.3,
-    ("earth", "fire"): 0.8,
+    ("dark", "earth"): 1.3,
+    ("dark", "light"): 0.8,
+    ("earth", "dark"): 0.8,
     ("water", "earth"): 0.8,
-    ("fire", "water"): 0.8
+    ("fire", "water"): 0.8,
+    ("light", "fire"): 0.8
 }
 
 def get_damage_multiplier(atk_elem, def_elem):
