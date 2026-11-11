@@ -163,6 +163,23 @@ const App = {
       });
     }
 
+    // About Me Modal trigger
+    const btnAbout = document.getElementById('about-btn');
+    if (btnAbout) {
+      btnAbout.addEventListener('click', () => {
+        this.openModal('modal-about-me');
+        this.playTone(550, 'triangle', 0.06);
+      });
+    }
+
+    const brandLogo = document.getElementById('brand-logo-btn');
+    if (brandLogo) {
+      brandLogo.addEventListener('click', () => {
+        this.openModal('modal-about-me');
+        this.playTone(550, 'triangle', 0.06);
+      });
+    }
+
     // Modal Close buttons
     document.querySelectorAll('.modal-close, .modal-backdrop').forEach(el => {
       el.addEventListener('click', (e) => {
@@ -780,6 +797,8 @@ const App = {
       this.switchTab('analyses');
     } else if (hash === '#languages') {
       this.switchTab('languages');
+    } else if (hash === '#about' || hash === '#profile') {
+      this.openModal('modal-about-me');
     }
   }
 };
