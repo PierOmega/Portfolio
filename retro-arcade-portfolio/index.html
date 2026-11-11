@@ -37,7 +37,6 @@
       </nav>
 
       <div class="header-right-actions">
-        <button id="btn-open-upload" class="btn-upload-nav">➕ UPLOAD GAME</button>
         <button id="sound-toggle-btn" class="btn-sound-toggle">🔊 SFX: ON</button>
       </div>
     </div>
@@ -123,28 +122,28 @@
       <div class="kpi-grid">
         <div class="kpi-card" style="--kpi-color: var(--neon-cyan)">
           <div class="kpi-title">Total Sessions Ingested</div>
-          <div class="kpi-value" id="stat-total-plays">1,250</div>
-          <div class="kpi-sub">Across 6 game architectures</div>
+          <div class="kpi-value" id="stat-total-plays">0</div>
+          <div class="kpi-sub">Live telemetry sessions recorded</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--neon-amber)">
           <div class="kpi-title">Total Player Time</div>
-          <div class="kpi-value" id="stat-total-hours">48.2 hrs</div>
+          <div class="kpi-value" id="stat-total-hours">0.0 hrs</div>
           <div class="kpi-sub">Aggregate gameplay logged</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--neon-magenta)">
           <div class="kpi-title">Average Session</div>
-          <div class="kpi-value" id="stat-avg-duration">142s</div>
-          <div class="kpi-sub">Mean survival & puzzle duration</div>
+          <div class="kpi-value" id="stat-avg-duration">0s</div>
+          <div class="kpi-sub">Mean survival duration</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--neon-orange)">
           <div class="kpi-title">Most Played Language</div>
-          <div class="kpi-value" id="stat-top-language">Rust</div>
+          <div class="kpi-value" id="stat-top-language">GDScript</div>
           <div class="kpi-sub">Leading play frequency</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--neon-green)">
           <div class="kpi-title">Frame Pacing Leader</div>
-          <div class="kpi-value" id="stat-lead-fps">Rust (60.0 FPS)</div>
-          <div class="kpi-sub">Zero GC micro-stutter rate</div>
+          <div class="kpi-value" id="stat-lead-fps">GDScript (60 FPS)</div>
+          <div class="kpi-sub">Frame rate stability</div>
         </div>
       </div>
 
@@ -221,9 +220,6 @@
           <h2>📝 PUBLISHED TELEMETRY PAPERS & DEV LOGS</h2>
           <p>Deep-dive research articles derived from gameplay session telemetry and engine benchmarking.</p>
         </div>
-        <button id="btn-open-publish" class="retro-play-btn" style="font-size: 12px; padding: 10px 20px;">
-          ✍️ PUBLISH NEW ANALYSIS
-        </button>
       </div>
 
       <div class="analyses-cards-list" id="analyses-cards-list">
@@ -252,7 +248,7 @@
     <div class="modal-backdrop"></div>
     <div class="modal-dialog" style="max-width: 960px;">
       <div class="modal-header">
-        <span class="modal-title" id="player-game-title">CYBER DODGE 2084</span>
+        <span class="modal-title" id="player-game-title">TREE METEORS</span>
         <button class="modal-close">&times;</button>
       </div>
       <div class="modal-body">
@@ -287,7 +283,7 @@
           <div class="player-hud-bar">
             <div>SESSION TIME: <span id="player-hud-timer" style="color:var(--neon-cyan)">00:00</span></div>
             <div>STATUS: <span style="color:var(--neon-green)">TELEMETRY ACTIVE (POSTMESSAGE BUS)</span></div>
-            <div id="player-plays-counter">18,450 plays</div>
+            <div id="player-plays-counter">0 plays</div>
           </div>
         </div>
 
@@ -324,157 +320,6 @@
           </div>
         </div>
 
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: UPLOAD NEW GAME ================= -->
-  <div id="modal-upload-game" class="modal">
-    <div class="modal-backdrop"></div>
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <span class="modal-title">➕ UPLOAD / REGISTER NEW GAME</span>
-        <button class="modal-close">&times;</button>
-      </div>
-      <div class="modal-body">
-        <form id="upload-game-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Game Title</label>
-              <input type="text" id="new-game-title" class="form-input" placeholder="e.g. Neon Horizon" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Programming Language</label>
-              <select id="new-game-language" class="form-select">
-                <option value="Python">Python</option>
-                <option value="Rust">Rust</option>
-                <option value="TypeScript">TypeScript / JavaScript</option>
-                <option value="C++">C++</option>
-                <option value="Go">Go</option>
-                <option value="GDScript">GDScript (Godot)</option>
-                <option value="Lua">Lua (LÖVE2D / PICO-8)</option>
-                <option value="C#">C#</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Framework / Engine</label>
-              <input type="text" id="new-game-framework" class="form-input" placeholder="e.g. Pygame-CE, Bevy, Raylib, Phaser" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Genre</label>
-              <select id="new-game-genre" class="form-select">
-                <option value="Arcade">Arcade / Action</option>
-                <option value="Puzzle">Puzzle / Cognitive</option>
-                <option value="Shooter">Retro Shooter</option>
-                <option value="Raycasting">3D / Raycasting</option>
-                <option value="Roguelike">Roguelike / Strategy</option>
-                <option value="Platformer">Platformer</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Playable File Path or Web URL</label>
-            <input type="text" id="new-game-path" class="form-input" placeholder="e.g. games/my-game/index.html or https://itch.io/embed/..." value="games/cyber-dodge/index.html" required>
-            <span style="font-size:11px; color:#64748b;">Place your HTML5 game folder in /games/[your-game]/index.html or provide an embed URL.</span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">GitHub Source Code Repository</label>
-            <input type="url" id="new-game-github" class="form-input" placeholder="https://github.com/your-username/your-game">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Game Description & Portfolio Context</label>
-            <textarea id="new-game-desc" class="form-textarea" rows="3" placeholder="Explain what concepts you explored in this language (e.g. memory management, ECS architecture, canvas rendering)..." required></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Controls / Instructions</label>
-            <input type="text" id="new-game-controls" class="form-input" placeholder="e.g. [WASD] to move, [Space] to fire blasters">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Showcase Badge</label>
-            <input type="text" id="new-game-badge" class="form-input" placeholder="e.g. EXPERIMENTAL, SPEED DEMO, NEW RELEASE" value="NEW RELEASE">
-          </div>
-
-          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
-            <button type="button" class="retro-btn-outline modal-close">CANCEL</button>
-            <button type="submit" class="retro-play-btn">SUBMIT & ADD TO VAULT</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: PUBLISH NEW ANALYSIS ================= -->
-  <div id="modal-publish-analysis" class="modal">
-    <div class="modal-backdrop"></div>
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <span class="modal-title">✍️ PUBLISH NEW TELEMETRY ANALYSIS</span>
-        <button class="modal-close">&times;</button>
-      </div>
-      <div class="modal-body">
-        <form id="publish-analysis-form">
-          <div class="form-group">
-            <label class="form-label">Research Paper Title</label>
-            <input type="text" id="new-analysis-title" class="form-input" placeholder="e.g. Memory Pressure & Frame Pacing in WebAssembly vs V8" required>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Subtitle</label>
-              <input type="text" id="new-analysis-subtitle" class="form-input" placeholder="e.g. An empirical study of 1,200 sessions">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Featured Language</label>
-              <select id="new-analysis-language" class="form-select">
-                <option value="Rust">Rust</option>
-                <option value="Python">Python</option>
-                <option value="TypeScript">TypeScript / JavaScript</option>
-                <option value="C++">C++</option>
-                <option value="Go">Go</option>
-                <option value="GDScript">GDScript</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Hero Metric Highlight</label>
-              <input type="text" id="new-analysis-stat" class="form-input" placeholder="e.g. 99.8% 60 FPS">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Hero Metric Label</label>
-              <input type="text" id="new-analysis-stat-label" class="form-input" placeholder="e.g. Frame Rate Stability">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Category</label>
-            <input type="text" id="new-analysis-category" class="form-input" placeholder="e.g. Systems & Performance, UX & Difficulty, Web Architecture" value="Systems & Telemetry">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Abstract / Executive Summary</label>
-            <textarea id="new-analysis-abstract" class="form-textarea" rows="3" placeholder="Provide an overview of the analysis, data collected, and core findings..." required></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Findings & Observations</label>
-            <textarea id="new-analysis-body" class="form-textarea" rows="4" placeholder="Detail your telemetry methodology, statistical observations, and architecture takeaways..."></textarea>
-          </div>
-
-          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
-            <button type="button" class="retro-btn-outline modal-close">CANCEL</button>
-            <button type="submit" class="retro-play-btn">PUBLISH ARTICLE</button>
-          </div>
-        </form>
       </div>
     </div>
   </div>
@@ -536,7 +381,6 @@
   <!-- Core Scripts -->
   <script src="telemetry.js"></script>
   <script src="analytics.js"></script>
-  <script src="upload.js"></script>
   <script src="app.js"></script>
 
   <script>
@@ -544,7 +388,6 @@
     document.addEventListener('DOMContentLoaded', () => {
       Telemetry.init().then(() => {
         Analytics.init();
-        UploadManager.init();
       });
     });
   </script>

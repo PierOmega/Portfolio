@@ -4,10 +4,19 @@
  */
 const Telemetry = {
   STORAGE_KEY: 'ARCADE_TELEMETRY_SESSIONS',
+  RESET_KEY: 'ARCADE_TELEMETRY_RESET_V2',
   listeners: [],
   sessions: [],
 
   async init() {
+    // 0. Clean reset old placeholder cache if needed
+    if (localStorage.getItem(this.RESET_KEY) !== 'true') {
+      localStorage.removeItem(this.STORAGE_KEY);
+      localStorage.removeItem('ARCADE_GAMES_CATALOG');
+      localStorage.removeItem('ARCADE_ANALYSES_CATALOG');
+      localStorage.setItem(this.RESET_KEY, 'true');
+    }
+
     // 1. Try to load from localStorage
     const saved = localStorage.getItem(this.STORAGE_KEY);
     if (saved) {
@@ -15,23 +24,13 @@ const Telemetry = {
         this.sessions = JSON.parse(saved);
       } catch (e) {
         console.error('Failed to parse cached telemetry:', e);
+        this.sessions = [];
       }
+    } else {
+      this.sessions = [];
     }
 
-    // 2. If empty, load sample seed dataset
-    if (!this.sessions || this.sessions.length === 0) {
-      try {
-        const resp = await fetch('data/sample_telemetry.json');
-        if (resp.ok) {
-          this.sessions = await resp.json();
-          this.saveLocal();
-        }
-      } catch (e) {
-        console.warn('Could not load sample_telemetry.json:', e);
-      }
-    }
-
-    // 3. Listen to incoming messages from game iframes
+    // 2. Listen to incoming messages from game iframes
     window.addEventListener('message', (event) => {
       const data = event.data;
       if (!data || data.type !== 'ARCADE_TELEMETRY_EVENT') return;
@@ -43,7 +42,7 @@ const Telemetry = {
       }
     });
 
-    console.log(`[Telemetry] Initialized with ${this.sessions.length} recorded sessions.`);
+    console.log(`[Telemetry] Initialized with ${this.sessions.length} live sessions.`);
   },
 
   recordSession(payload) {

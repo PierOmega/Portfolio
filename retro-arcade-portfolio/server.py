@@ -19,6 +19,10 @@ from starlette.responses import JSONResponse, Response, FileResponse
 from starlette.staticfiles import StaticFiles
 import uvicorn
 import pandas as pd
+import mimetypes
+
+mimetypes.add_type('application/wasm', '.wasm')
+mimetypes.add_type('application/octet-stream', '.pck')
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
@@ -44,27 +48,6 @@ def init_db():
         )
     ''')
     conn.commit()
-    
-    # Check if empty, seed from sample_telemetry.json
-    cursor.execute('SELECT COUNT(*) FROM sessions')
-    count = cursor.fetchone()[0]
-    sample_file = os.path.join(DATA_DIR, 'sample_telemetry.json')
-    if count == 0 and os.path.exists(sample_file):
-        try:
-            with open(sample_file, 'r', encoding='utf-8') as f:
-                records = json.load(f)
-                for r in records:
-                    cursor.execute('''
-                        INSERT OR IGNORE INTO sessions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    ''', (
-                        r.get('sessionId'), r.get('gameId'), r.get('language'), r.get('framework'),
-                        r.get('timestamp'), r.get('durationSec'), r.get('score'), r.get('fpsAvg'),
-                        r.get('fpsMin'), r.get('deathReason'), r.get('browser'), r.get('device')
-                    ))
-            conn.commit()
-            print(f"[DB] Seeded {len(records)} sample telemetry sessions.")
-        except Exception as e:
-            print(f"[DB] Error seeding data: {e}")
     conn.close()
 
 # Initialize DB on load
@@ -104,13 +87,24 @@ async def get_stats(request):
         conn.close()
 
         if df.empty:
-            return JSONResponse({'totalSessions': 0})
+            return JSONResponse({
+                'totalSessions': 0,
+                'totalHours': 0.0,
+                'avgDurationSec': 0,
+                'topLanguage': 'None',
+                'languageBreakdown': {},
+                'avgFpsByLang': {}
+            })
+
+        lang_counts = df['language'].value_counts()
+        top_lang = lang_counts.index[0] if len(lang_counts) > 0 else 'None'
 
         stats = {
             'totalSessions': int(len(df)),
             'totalHours': round(float(df['durationSec'].sum() / 3600), 1),
             'avgDurationSec': int(df['durationSec'].mean()),
-            'languageBreakdown': df['language'].value_counts().to_dict(),
+            'topLanguage': str(top_lang),
+            'languageBreakdown': lang_counts.to_dict(),
             'avgFpsByLang': df.groupby('language')['fpsAvg'].mean().round(1).to_dict()
         }
         return JSONResponse(stats)
