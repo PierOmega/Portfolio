@@ -201,8 +201,7 @@ for name in PLAYER_UNITS:
         scaled_surf = pygame.Surface(SPRITE_SIZE, pygame.SRCALPHA)
         color = ELEMENT_COLORS.get(info["element"], (200, 200, 200))
         pygame.draw.circle(scaled_surf, color, (SPRITE_SIZE[0]//2, SPRITE_SIZE[1]//2), SPRITE_SIZE[0]//2 - 2)
-    # Giocatore: guarda a DESTRA
-    UNIT_SPRITES["player"][name] = pygame.transform.flip(scaled_surf, True, False)
+
 
 for name in ENEMY_UNITS:
     info = UNIT_DB[name]
