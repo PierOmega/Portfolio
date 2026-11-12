@@ -3,7 +3,7 @@
     "id": "narm-wars-elemental-balance",
     "title": "Pentagonal Elemental Advantage & Gacha Balancing in Narm Wars",
     "subtitle": "Simulating damage scaling, party synergy, and RNG pull curves in tactical lane battles",
-    "badge": "NEW LOG",
+    "badge": "NARM WARS STUDY",
     "featuredLanguage": "Python / Web",
     "date": "Nov 12, 2026",
     "readTime": "6 min read",
@@ -32,69 +32,5 @@
       }
     ],
     "tags": ["NarmWars", "GameBalance", "Gacha", "ElementalSystem", "Pygame"]
-  },
-  {
-    "id": "engine-showcase-comparison",
-    "title": "Engine Architecture: HTML5 Canvas vs Flutter/Dart vs Pygame-CE",
-    "subtitle": "Evaluating execution speed, bundle size, and mobile web ergonomics for retro arcade portals",
-    "badge": "DEV REPORT",
-    "featuredLanguage": "Architecture",
-    "date": "Nov 11, 2026",
-    "readTime": "8 min read",
-    "author": "PierGames Research Lab",
-    "heroStat": "0 kB",
-    "heroStatLabel": "Zero External Dependencies",
-    "abstract": "We evaluate three major multi-platform game distribution technologies: native HTML5 Canvas/JavaScript, Flutter with CanvasKit WASM, and Python via Pygame-CE. Our benchmark focuses on load time, mobile responsiveness, and input latency.",
-    "metrics": [
-      { "label": "HTML5 Load Time", "value": "< 120ms" },
-      { "label": "Flutter WASM Size", "value": "~18 MB" },
-      { "label": "Canvas Frame Pacing", "value": "60.0 FPS" },
-      { "label": "Mobile Touch Latency", "value": "8.4 ms" }
-    ],
-    "sections": [
-      {
-        "heading": "1. Browser Runtime Overhead",
-        "content": "Pure HTML5 Canvas combined with modern ECMAScript provides near-instantaneous startup times, negligible memory consumption, and zero external engine download overhead. In contrast, Flutter Web requires bootstrapping the Skia/CanvasKit WebAssembly binary and Dart runtime, causing noticeable spin-up delays on cellular mobile connections."
-      },
-      {
-        "heading": "2. Python/Pygame-CE in Desktop vs Browser",
-        "content": "Pygame-CE provides exceptional developer ergonomics for rapid prototyping and local desktop game development. However, running Pygame in the browser via Pyodide or pygbag introduces heavy WASM payloads. The dual-target architecture (Pygame-CE for desktop + pure Canvas for web) offers the best of both worlds."
-      },
-      {
-        "heading": "3. Conclusion for Portfolio & YouTube Audience",
-        "content": "For a public-facing portfolio receiving traffic from YouTube, lightweight HTML5/CSS/JS is the undisputed victor for the core interactive experience, while Python remains the ideal engine for desktop tools and offline telemetry processing."
-      }
-    ],
-    "tags": ["Flutter", "Dart", "HTML5", "Python", "Pygame", "WebAssembly"]
-  },
-  {
-    "id": "telemetry-pipeline-architecture",
-    "title": "Player Session Telemetry & Statistical Analysis via Python",
-    "subtitle": "Designing a non-blocking postMessage event bus for real-time player analytics",
-    "badge": "TELEMETRY",
-    "featuredLanguage": "Python / TS",
-    "date": "Nov 10, 2026",
-    "readTime": "5 min read",
-    "author": "Pier",
-    "heroStat": "100%",
-    "heroStatLabel": "Client-Side Privacy",
-    "abstract": "How PierGames instruments playable games using the window.postMessage API to stream session metrics into an in-memory and localStorage store, ready for local Pandas analysis via analyze_telemetry.py.",
-    "metrics": [
-      { "label": "Telemetry Overhead", "value": "< 0.05ms" },
-      { "label": "Local Storage Model", "value": "JSON Store" },
-      { "label": "Analytics Engine", "value": "Pandas / NumPy" },
-      { "label": "Visual Dashboard", "value": "Chart.js" }
-    ],
-    "sections": [
-      {
-        "heading": "1. Sandboxed Event Communication",
-        "content": "Games running inside iframe containers broadcast standardized ARCADE_TELEMETRY_EVENT messages containing session start, frame rate samples, duration, score, and termination reasons. The host portal ingests these events asynchronously without interfering with the game render loop."
-      },
-      {
-        "heading": "2. Offline Scientific Analysis with Pandas",
-        "content": "By leveraging analyze_telemetry.py, developers and data enthusiasts can inspect death triggers, average duration per language, and calculate low-1% FPS metrics to optimize game feel across different browsers."
-      }
-    ],
-    "tags": ["Telemetry", "Python", "Pandas", "ChartJS", "DataScience"]
   }
 ]

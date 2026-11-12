@@ -10,7 +10,6 @@ const App = {
   currentHeroIndex: 0,
   activeHeroFilter: 'all',
   heroSearchQuery: '',
-  expeditionParty: [],
   activeLibSubtab: 'characters',
   activeTab: 'games',
   activeLangFilter: 'all',
@@ -93,15 +92,6 @@ const App = {
     } catch (e) {
       console.warn('Failed to load weapons.json:', e);
       this.weapons = [];
-    }
-
-    // 6. Expedition party from localStorage
-    try {
-      this.expeditionParty = JSON.parse(localStorage.getItem('NARM_EXPEDITION_PARTY') || '[]');
-      // Filter out any invalid items
-      this.expeditionParty = this.expeditionParty.filter(id => this.characters.some(c => c.id === id));
-    } catch (e) {
-      this.expeditionParty = [];
     }
   },
 
@@ -900,29 +890,7 @@ const App = {
       pageNext.addEventListener('click', () => this.nextHero());
     }
 
-    // 5. Party Tray actions
-    const clearPartyBtn = document.getElementById('hd-clear-party-btn');
-    if (clearPartyBtn) {
-      clearPartyBtn.addEventListener('click', () => {
-        if (!this.expeditionParty.length) return;
-        this.expeditionParty = [];
-        localStorage.setItem('NARM_EXPEDITION_PARTY', JSON.stringify([]));
-        this.renderHeroDiary();
-        this.renderPartyTray();
-        this.playTone(380, 'sine', 0.08);
-      });
-    }
-
-    const playPartyBtn = document.getElementById('hd-play-party-btn');
-    if (playPartyBtn) {
-      playPartyBtn.addEventListener('click', () => {
-        this.switchTab('games');
-        this.openGamePlayer('narm-wars');
-        this.playTone(720, 'square', 0.1);
-      });
-    }
-
-    // 6. Keyboard arrows for Hero Diary page turns
+    // 5. Keyboard arrows for Hero Diary page turns
     window.addEventListener('keydown', (e) => {
       if (this.activeTab === 'analyses' && this.activeLibSubtab === 'characters') {
         if (e.key === 'ArrowLeft') {
@@ -936,7 +904,6 @@ const App = {
     // Initial render
     this.renderHeroRibbon();
     this.renderHeroDiary();
-    this.renderPartyTray();
   },
 
   getFilteredHeroes() {
@@ -1019,17 +986,16 @@ const App = {
 
     const currentHero = heroes[this.currentHeroIndex] || heroes[0];
 
-    track.innerHTML = heroes.map((h, idx) => {
+    track.innerHTML = heroes.map((h) => {
       const theme = this.getElementTheme(h.element);
       const isActive = currentHero && h.id === currentHero.id;
-      const inParty = this.expeditionParty.includes(h.id);
       return `
         <div class="hd-ribbon-card ${isActive ? 'active' : ''}" 
              data-hero-id="${h.id}" 
              style="--ribbon-elem: ${theme.color}; --ribbon-glow: ${theme.glow}">
           <img src="${h.spriteUrl}" alt="${h.name}" class="hd-ribbon-thumb" />
           <div class="hd-ribbon-info">
-            <span class="hd-ribbon-name">${h.name} ${inParty ? '⭐' : ''}</span>
+            <span class="hd-ribbon-name">${h.name}</span>
             <span class="hd-ribbon-elem">${h.element}</span>
             <span class="hd-ribbon-stars">${'★'.repeat(h.stars)}</span>
           </div>
@@ -1080,18 +1046,14 @@ const App = {
     const defRatio = Math.min(1.0, (hero.baseStats.defense || 150) / 250);
     const spdRatio = Math.min(1.0, (hero.baseStats.speed || 150) / 250);
 
-    const inParty = this.expeditionParty.includes(hero.id);
     const currentWeapon = hero.equippedWeapon || hero.defaultWeapon || 'Spada di Legno';
 
-    // Generate 5 slot boxes for the template's bottom right PARTY _/5 indicator
-    const slotBoxesHtml = [0, 1, 2, 3, 4].map(idx => {
-      const partyHeroId = this.expeditionParty[idx];
-      if (partyHeroId) {
-        const member = this.characters.find(c => c.id === partyHeroId);
-        const memTheme = member ? this.getElementTheme(member.element) : theme;
-        return `<div class="hd-field-slot-box active" style="--slot-color: ${memTheme.color};"></div>`;
+    // 5 Stars: precisely filling the outlines on the template
+    const starSlotsHtml = [0, 1, 2, 3, 4].map(i => {
+      if (i < hero.stars) {
+        return `<span class="hd-star-slot filled"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="#ffe600" stroke="#ffb700" stroke-width="0.8"/></svg></span>`;
       }
-      return `<div class="hd-field-slot-box"></div>`;
+      return `<span class="hd-star-slot empty"></span>`;
     }).join('');
 
     overlay.innerHTML = `
@@ -1106,9 +1068,9 @@ const App = {
       <!-- Name -->
       <div class="hd-field-name" title="${hero.fullName}">${hero.name}</div>
 
-      <!-- Star Rating -->
+      <!-- Star Rating (Fills the template outline precisely) -->
       <div class="hd-field-stars">
-        ${'★'.repeat(hero.stars)}<span style="opacity:0.25;">${'★'.repeat(Math.max(0, 5 - hero.stars))}</span>
+        ${starSlotsHtml}
       </div>
 
       <!-- Role -->
@@ -1127,44 +1089,29 @@ const App = {
       <div class="hd-field-stat-bar hd-bar-spd" style="width: calc(46.5% * ${spdRatio});"></div>
       <div class="hd-field-stat-val hd-val-spd">${hero.baseStats.speed}</div>
 
-      <!-- Lore -->
+      <!-- Lore / Description (Aligned with the 4 template ruled lines) -->
       <div class="hd-field-lore" title="${hero.lore}">
         ${hero.lore}
       </div>
 
-      <!-- Burst Skill -->
-      <div class="hd-field-burst-name" title="${hero.burst.description || hero.burst.name}">
+      <!-- Burst Skill: Values sitting directly on the line under NAME, DMG x, GAUGE -->
+      <div class="hd-field-burst-name" title="${hero.burst.name}">
         ${hero.burst.name}
       </div>
-      <div class="hd-field-burst-dmg">x${hero.burst.damageMultiplier}</div>
-      <div class="hd-field-burst-gauge">${hero.burst.gaugeCost}G</div>
+      <div class="hd-field-burst-dmg" title="Damage Multiplier">${hero.burst.damageMultiplier}</div>
+      <div class="hd-field-burst-gauge" title="Gauge Cost">${hero.burst.gaugeCost}</div>
+
+      <!-- Burst Description sitting on the line below -->
+      <div class="hd-field-burst-desc" title="${hero.burst.description || ''}">
+        ${hero.burst.description || ''}
+      </div>
 
       <!-- Equipped Weapon -->
       <div class="hd-field-weapon-name" id="hd-current-weapon-name" title="${currentWeapon}">
         ${currentWeapon}
       </div>
       <div class="hd-field-weapon-btn hd-interactive" id="hd-btn-cycle-weapon" title="Click to Change Weapon"></div>
-
-      <!-- Party Action Button -->
-      <div class="hd-field-party-btn hd-interactive ${inParty ? 'in-party' : 'not-in-party'}" id="hd-btn-party-action">
-        ${inParty ? '✓ IN PARTY [REMOVE -]' : '+ ADD TO PARTY'}
-      </div>
-
-      <!-- Party Status Indicator -->
-      <div class="hd-field-party-count">PARTY ${this.expeditionParty.length}/5</div>
-      <div class="hd-field-party-slots">
-        ${slotBoxesHtml}
-      </div>
     `;
-
-    // Bind interactive elements inside sheet
-    const partyBtn = document.getElementById('hd-btn-party-action');
-    if (partyBtn) {
-      partyBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.toggleParty(hero.id);
-      });
-    }
 
     const weaponBtn = document.getElementById('hd-btn-cycle-weapon');
     if (weaponBtn) {
@@ -1172,65 +1119,6 @@ const App = {
         e.stopPropagation();
         this.cycleWeapon(hero.id);
       });
-    }
-  },
-
-  renderPartyTray() {
-    const counterText = document.getElementById('hd-party-counter-text');
-    if (counterText) {
-      counterText.innerText = `ASSEMBLED TEAM (${this.expeditionParty.length} / 5)`;
-    }
-
-    const grid = document.getElementById('hd-party-slots-grid');
-    if (!grid) return;
-
-    let totalHp = 0;
-    let totalAtk = 0;
-    const elementsPresent = new Set();
-
-    grid.innerHTML = [0, 1, 2, 3, 4].map(idx => {
-      const heroId = this.expeditionParty[idx];
-      if (heroId) {
-        const hero = this.characters.find(c => c.id === heroId);
-        if (hero) {
-          totalHp += hero.baseStats.hp || 0;
-          totalAtk += hero.baseStats.attack || 0;
-          elementsPresent.add(hero.element);
-          const theme = this.getElementTheme(hero.element);
-          return `
-            <div class="hd-party-slot-card filled" style="--slot-elem-color: ${theme.color}">
-              <button class="hd-party-slot-remove" data-remove-id="${hero.id}" title="Remove ${hero.name}">×</button>
-              <img src="${hero.spriteUrl}" alt="${hero.name}" class="hd-party-slot-sprite" />
-              <span class="hd-party-slot-name">${hero.name}</span>
-              <span class="hd-party-slot-elem">${hero.element}</span>
-            </div>
-          `;
-        }
-      }
-      return `
-        <div class="hd-party-slot-card">
-          <span class="hd-party-slot-empty-label">[ + EMPTY SLOT ]<br><span style="font-size:9px; color:#334155;">Slot ${idx + 1}</span></span>
-        </div>
-      `;
-    }).join('');
-
-    // Bind remove buttons
-    grid.querySelectorAll('.hd-party-slot-remove').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const removeId = btn.dataset.removeId;
-        this.toggleParty(removeId);
-      });
-    });
-
-    // Update stats summary
-    const summary = document.getElementById('hd-party-stats-summary');
-    if (summary) {
-      summary.innerHTML = `
-        <div>TOTAL HP: <strong>${totalHp.toLocaleString()}</strong></div>
-        <div>TOTAL ATK: <strong>${totalAtk.toLocaleString()}</strong></div>
-        <div>ELEMENTS COVERED: <strong>${elementsPresent.size} / 5</strong> (${Array.from(elementsPresent).join(', ') || 'None'})</div>
-      `;
     }
   },
 
@@ -1267,28 +1155,6 @@ const App = {
     this.renderHeroRibbon();
     this.renderHeroDiary();
     this.playTone(600, 'sine', 0.04);
-  },
-
-  toggleParty(heroId) {
-    const idx = this.expeditionParty.indexOf(heroId);
-    if (idx !== -1) {
-      // Remove from party
-      this.expeditionParty.splice(idx, 1);
-      this.playTone(420, 'sine', 0.08);
-    } else {
-      // Add to party
-      if (this.expeditionParty.length >= 5) {
-        alert('Your expedition party is full! (Maximum 5 heroes). Remove one first.');
-        return;
-      }
-      this.expeditionParty.push(heroId);
-      this.playTone(740, 'triangle', 0.1);
-    }
-
-    localStorage.setItem('NARM_EXPEDITION_PARTY', JSON.stringify(this.expeditionParty));
-    this.renderHeroRibbon();
-    this.renderHeroDiary();
-    this.renderPartyTray();
   },
 
   cycleWeapon(heroId) {
@@ -1333,21 +1199,6 @@ const App = {
       attackerSelect.addEventListener('change', updateCalc);
       defenderSelect.addEventListener('change', updateCalc);
       updateCalc();
-    }
-
-    // 3. Copy python extractor code button
-    const copyBtn = document.getElementById('btn-copy-extractor-code');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        const codeElem = document.getElementById('code-extractor-content');
-        if (codeElem) {
-          navigator.clipboard.writeText(codeElem.innerText).then(() => {
-            copyBtn.innerText = '✓ COPIED!';
-            setTimeout(() => { copyBtn.innerText = '📋 COPY CODE'; }, 2000);
-            this.playTone(700, 'sine', 0.05);
-          });
-        }
-      });
     }
   },
 
