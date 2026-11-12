@@ -98,7 +98,6 @@
     // Per il GIOCATORE: guardano a DESTRA (creiamo canvas capovolto specularmente).
     // Per i NEMICI: guardano a SINISTRA (originale).
     const spriteImages = {};
-    const spriteFlipped = {};
     let loadedCount = 0;
     const totalUnits = Object.keys(UNIT_DB).length;
 
@@ -107,16 +106,6 @@
       img.src = "assets/" + data.file;
       img.onload = () => {
         spriteImages[name] = img;
-
-        // Crea versione capovolta orizzontalmente per il giocatore
-        const flipCanvas = document.createElement("canvas");
-        flipCanvas.width = 64;
-        flipCanvas.height = 64;
-        const fctx = flipCanvas.getContext("2d");
-        fctx.translate(64, 0);
-        fctx.scale(-1, 1);
-        fctx.drawImage(img, 0, 0, 64, 64);
-        spriteFlipped[name] = flipCanvas;
 
         loadedCount++;
       };
@@ -560,12 +549,6 @@
         ctx.strokeStyle = canAfford ? elemCol : "#334155";
         ctx.lineWidth = 1.5;
         ctx.strokeRect(xOff, yTroops + 18, btnW, btnH);
-
-        // Icona unità (girata a destra per il giocatore)
-        const spr = spriteFlipped[name] || spriteImages[name];
-        if (spr) {
-          ctx.drawImage(spr, xOff + 2, yTroops + 20, 24, 24);
-        }
 
         // Tasto e Costo
         const keyLabel = `[${i < 9 ? i + 1 : 0}]`;
