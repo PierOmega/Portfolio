@@ -1,0 +1,252 @@
+[
+  {
+    "id": "unit_033",
+    "displayNo": "033",
+    "name": "Pyra",
+    "fullName": "Pyra",
+    "element": "FIRE",
+    "stars": 2,
+    "role": "HEALER",
+    "faction": "player",
+    "spriteUrl": "games/narm-wars/assets/unit_033.png",
+    "baseStats": {
+      "hp": 1000,
+      "attack": 130,
+      "defense": 140,
+      "speed": 160
+    },
+    "lore": "Guaritrice che usa le braci del proprio spirito per rimarginare le ferite altrui.",
+    "burst": {
+      "name": "Brace Curativa",
+      "description": "Le braci del suo spirito curano le ferite degli alleati.",
+      "damageMultiplier": 1,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Spada di Legno"
+  },
+  {
+    "id": "unit_029",
+    "displayNo": "029",
+    "name": "Corwin",
+    "fullName": "Corwin",
+    "element": "LIGHT",
+    "stars": 2,
+    "role": "SUPPORT",
+    "faction": "player",
+    "spriteUrl": "games/narm-wars/assets/unit_029.png",
+    "baseStats": {
+      "hp": 1050,
+      "attack": 150,
+      "defense": 170,
+      "speed": 190
+    },
+    "lore": "Scudiero del tempio che ha imparato a proiettare barriere di luce per i suoi compagni.",
+    "burst": {
+      "name": "Scudo di Luce",
+      "description": "Erige una barriera luminosa che riduce il danno subito dal party.",
+      "damageMultiplier": 1.3,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Amuleto del Vento"
+  },
+  {
+    "id": "unit_032",
+    "displayNo": "032",
+    "name": "Morvane",
+    "fullName": "Morvane",
+    "element": "DARK",
+    "stars": 3,
+    "role": "SUPPORT",
+    "faction": "player",
+    "spriteUrl": "games/narm-wars/assets/unit_032.png",
+    "baseStats": {
+      "hp": 1200,
+      "attack": 180,
+      "defense": 170,
+      "speed": 200
+    },
+    "lore": "Strega che stringe patti d'ombra per rafforzare temporaneamente i propri alleati. Sorella di Vesk.",
+    "burst": {
+      "name": "Patto d'Ombra",
+      "description": "Stringe un patto oscuro che aumenta l'attacco degli alleati in cambio di HP.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Elmo della Terra"
+  },
+  {
+    "id": "unit_045",
+    "displayNo": "045",
+    "name": "Nausicaa",
+    "fullName": "Nausicaa",
+    "element": "EARTH",
+    "stars": 3,
+    "role": "ATTACKER",
+    "faction": "player",
+    "spriteUrl": "games/narm-wars/assets/unit_045.png",
+    "baseStats": {
+      "hp": 1300,
+      "attack": 200,
+      "defense": 140,
+      "speed": 160
+    },
+    "lore": "Viene da un altro mondo, ha una brandina per dormire e attaccare i nemici",
+    "burst": {
+      "name": "Sogni d'oro",
+      "description": "Colpisce con forza ed infligge lo stato sonno al nemico.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 50
+    },
+    "defaultWeapon": "Fionda di Cuoio"
+  },
+  {
+    "id": "unit_057",
+    "displayNo": "057",
+    "name": "Aval",
+    "fullName": "Aval",
+    "element": "WATER",
+    "stars": 4,
+    "role": "ATTACKER",
+    "faction": "player",
+    "spriteUrl": "games/narm-wars/assets/unit_057.png",
+    "baseStats": {
+      "hp": 1700,
+      "attack": 190,
+      "defense": 170,
+      "speed": 170
+    },
+    "lore": "Regina delle valange, investe tutti i nemici come una tormenta innevata.",
+    "burst": {
+      "name": "Valanga infinita",
+      "description": "Attacca tutti i nemici infliggendo grossi danni.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 60
+    },
+    "defaultWeapon": "Stivali Leggeri"
+  },
+  {
+    "id": "unit_027",
+    "displayNo": "027",
+    "name": "Marin",
+    "fullName": "Marin",
+    "element": "WATER",
+    "stars": 2,
+    "role": "SUPPORT",
+    "faction": "enemy",
+    "spriteUrl": "games/narm-wars/assets/unit_027.png",
+    "baseStats": {
+      "hp": 1100,
+      "attack": 140,
+      "defense": 170,
+      "speed": 170
+    },
+    "lore": "Una marinaia amata dal mare, capace di proteggere l'equipaggio con le sue maree.",
+    "burst": {
+      "name": "Marea Protettiva",
+      "description": "Innalza una marea che avvolge gli alleati, aumentandone la difesa.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Scudo di Ferro"
+  },
+  {
+    "id": "unit_026_evo",
+    "displayNo": "026_evo",
+    "name": "Kindra",
+    "fullName": "Kindra Incandescente",
+    "element": "FIRE",
+    "stars": 3,
+    "role": "SUPPORT",
+    "faction": "enemy",
+    "spriteUrl": "games/narm-wars/assets/unit_026_evo.png",
+    "baseStats": {
+      "hp": 1300,
+      "attack": 180,
+      "defense": 160,
+      "speed": 180
+    },
+    "lore": "Un giovane sciamano che ha manifestato tutto il suo spirito ardente.",
+    "burst": {
+      "name": "Vampata Coraggiosa",
+      "description": "Una vampata di calore che infonde coraggio, aumentando di molto l'attacco degli alleati.",
+      "damageMultiplier": 1.4,
+      "gaugeCost": 50
+    },
+    "defaultWeapon": "Balestra da Guerra"
+  },
+  {
+    "id": "unit_046",
+    "displayNo": "046",
+    "name": "Rebecka",
+    "fullName": "Rebecka",
+    "element": "EARTH",
+    "stars": 3,
+    "role": "ATTACKER",
+    "faction": "enemy",
+    "spriteUrl": "games/narm-wars/assets/unit_046.png",
+    "baseStats": {
+      "hp": 1250,
+      "attack": 270,
+      "defense": 150,
+      "speed": 210
+    },
+    "lore": "Combattente boschiva che ha addestrato i suoi pugni fino a farli diventare duri come radici pietrificate.",
+    "burst": {
+      "name": "Pugno di Radice",
+      "description": "Scatena una raffica di colpi rinforzati da radici di pietra.",
+      "damageMultiplier": 2.3,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Corazza dei Veterani"
+  },
+  {
+    "id": "unit_030",
+    "displayNo": "030",
+    "name": "Thessaly",
+    "fullName": "Thessaly",
+    "element": "LIGHT",
+    "stars": 4,
+    "role": "SUPPORT",
+    "faction": "enemy",
+    "spriteUrl": "games/narm-wars/assets/unit_030.png",
+    "baseStats": {
+      "hp": 1500,
+      "attack": 200,
+      "defense": 210,
+      "speed": 210
+    },
+    "lore": "Somma sacerdotessa il cui canto sacro risveglia il pieno potenziale degli alleati.",
+    "burst": {
+      "name": "Coro Celeste",
+      "description": "Un coro celestiale che aumenta attacco e velocità di tutti gli alleati.",
+      "damageMultiplier": 1.7,
+      "gaugeCost": 50
+    },
+    "defaultWeapon": "Anello Vitale"
+  },
+  {
+    "id": "unit_050",
+    "displayNo": "050",
+    "name": "Dlaur",
+    "fullName": "Dlaur",
+    "element": "DARK",
+    "stars": 4,
+    "role": "ATTACKER",
+    "faction": "enemy",
+    "spriteUrl": "games/narm-wars/assets/unit_050.png",
+    "baseStats": {
+      "hp": 1750,
+      "attack": 300,
+      "defense": 170,
+      "speed": 120
+    },
+    "lore": "Un vampiro risvegliatosi da poco, pronto a dominare il mondo.",
+    "burst": {
+      "name": "Falciata del vampiro",
+      "description": "Attacca tutti gli avversari e diminuisce il loro attacco.",
+      "damageMultiplier": 1.5,
+      "gaugeCost": 75
+    },
+    "defaultWeapon": "Armatura Massiccia"
+  }
+]

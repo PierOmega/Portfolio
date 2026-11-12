@@ -36,7 +36,7 @@
       <nav class="nav-tabs">
         <button class="nav-tab-btn active" data-tab="games">🕹️ GAMES VAULT</button>
         <button class="nav-tab-btn" data-tab="analytics">📊 DATA & LAB</button>
-        <button class="nav-tab-btn" data-tab="analyses">📝 PUBLISHED RESEARCH</button>
+        <button class="nav-tab-btn" data-tab="analyses">📚 ARCADE LIBRARY</button>
         <button class="nav-tab-btn" data-tab="languages">⚡ LANGUAGES SHOWCASE</button>
       </nav>
 
@@ -199,17 +199,212 @@
       </div>
     </section>
 
-    <!-- ================= VIEW 3: PUBLISHED RESEARCH ================= -->
+    <!-- ================= VIEW 3: ARCADE LIBRARY & COMPENDIUM ================= -->
     <section id="view-analyses" class="view-tab-content">
-      <div class="analyses-header-bar">
+      <div class="analyses-header-bar library-header-bar">
         <div class="analyses-header-title">
-          <h2>📝 PUBLISHED TELEMETRY PAPERS & DEV LOGS</h2>
-          <p>Deep-dive research articles derived from gameplay session telemetry and engine benchmarking.</p>
+          <h2>📚 ARCADE LIBRARY & COMPENDIUM</h2>
+          <p>Interactive character archives, developer utilities, and published research papers.</p>
+        </div>
+
+        <!-- Library Sub-Navigation Pills -->
+        <div class="library-subnav-pills" id="library-subnav-pills">
+          <button class="lib-subnav-btn active" data-subtab="characters">📖 CHARACTERS OF NARM</button>
+          <button class="lib-subnav-btn" data-subtab="utilities">🛠️ UTILITY PROGRAMS</button>
+          <button class="lib-subnav-btn" data-subtab="research">📝 RESEARCH & DEV LOGS</button>
         </div>
       </div>
 
-      <div class="analyses-cards-list" id="analyses-cards-list">
-        <!-- Rendered by app.js -->
+      <!-- SUBTAB 1: CHARACTERS OF NARM (HERO DIARY) -->
+      <div id="lib-subtab-characters" class="lib-subtab-pane active">
+        <!-- YouTube Welcome & Lore Banner -->
+        <div class="hero-diary-banner">
+          <div class="hero-diary-banner-text">
+            <span class="hd-badge">✨ YOUTUBE SPECIAL FEATURE</span>
+            <h3>THE HERO DIARY // CHARACTERS OF NARM</h3>
+            <p>Welcome adventurers from YouTube! Explore the complete lore, statistics, burst techniques, and elemental affinities of the 10 heroes of Narm Wars. Form your 5-character expedition party below!</p>
+          </div>
+          <div class="hero-diary-banner-meta">
+            <div class="hd-stat-pill"><strong>10</strong> HEROES ARCHIVED</div>
+            <div class="hd-stat-pill"><strong>5</strong> ELEMENTS</div>
+            <a href="https://www.youtube.com/@PierTube-pt" target="_blank" rel="noopener" class="hd-yt-btn">▶ WATCH ON YOUTUBE</a>
+          </div>
+        </div>
+
+        <!-- Hero Filters & Search -->
+        <div class="hero-diary-controls">
+          <div class="hd-filters-scroll" id="hd-element-filters">
+            <button class="hd-filter-btn active" data-filter="all">ALL (10)</button>
+            <button class="hd-filter-btn" data-filter="FIRE">🔥 FIRE (2)</button>
+            <button class="hd-filter-btn" data-filter="WATER">💧 WATER (2)</button>
+            <button class="hd-filter-btn" data-filter="EARTH">🌿 EARTH (2)</button>
+            <button class="hd-filter-btn" data-filter="LIGHT">✨ LIGHT (2)</button>
+            <button class="hd-filter-btn" data-filter="DARK">🌑 DARK (2)</button>
+            <button class="hd-filter-btn" data-filter="player">🛡️ PLAYER (5)</button>
+            <button class="hd-filter-btn" data-filter="enemy">⚔️ ENEMY (5)</button>
+          </div>
+          <div class="hd-search-box">
+            <input type="text" id="hd-search-input" placeholder="Search hero or role..." autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Hero Carousel Ribbon -->
+        <div class="hd-ribbon-container">
+          <button class="hd-ribbon-arrow prev" id="hd-ribbon-prev" title="Scroll Left">‹</button>
+          <div class="hd-ribbon-track" id="hd-hero-ribbon">
+            <!-- Rendered by app.js -->
+          </div>
+          <button class="hd-ribbon-arrow next" id="hd-ribbon-next" title="Scroll Right">›</button>
+        </div>
+
+        <!-- The Interactive Binder Book Stage -->
+        <div class="hero-diary-stage">
+          <button class="hd-page-nav-btn prev" id="hd-page-prev" title="Previous Hero (Left Arrow)">
+            <span>◄ PREV HERO</span>
+          </button>
+
+          <!-- The Authentic Binder Sheet -->
+          <div class="hero-diary-sheet-wrapper">
+            <div class="hero-diary-sheet" id="hero-diary-sheet">
+              <!-- Dynamic Overlay Layer -->
+              <div class="hd-overlay-layer" id="hd-sheet-overlay">
+                <!-- Rendered dynamically by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <button class="hd-page-nav-btn next" id="hd-page-next" title="Next Hero (Right Arrow)">
+            <span>NEXT HERO ►</span>
+          </button>
+        </div>
+
+        <!-- Active Party Expedition Tray -->
+        <div class="hd-party-tray-container">
+          <div class="hd-party-tray-header">
+            <div class="hd-party-tray-title">
+              <span class="hd-party-tag">⚔️ EXPEDITION PARTY</span>
+              <h4 id="hd-party-counter-text">ASSEMBLED TEAM (0 / 5)</h4>
+            </div>
+            <div class="hd-party-tray-actions">
+              <button class="hd-tray-btn" id="hd-clear-party-btn">🗑️ CLEAR PARTY</button>
+              <button class="hd-tray-btn primary" id="hd-play-party-btn">🕹️ DEPLOY IN NARM WARS →</button>
+            </div>
+          </div>
+          <div class="hd-party-slots-grid" id="hd-party-slots-grid">
+            <!-- 5 Slots rendered by app.js -->
+          </div>
+          <div class="hd-party-stats-summary" id="hd-party-stats-summary">
+            <!-- Total HP, ATK, Elements represented -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2: UTILITY PROGRAMS & CALCULATORS -->
+      <div id="lib-subtab-utilities" class="lib-subtab-pane">
+        <div class="utilities-grid">
+          <!-- Utility 1: Elemental Synergy Simulator -->
+          <div class="utility-card">
+            <div class="utility-card-header">
+              <span class="utility-badge">CALCULATOR</span>
+              <h3>⚔️ Narm Wars Pentagonal Elemental Matrix</h3>
+            </div>
+            <p class="utility-desc">Simulate damage multipliers between attacker and defender elements based on the Narm Wars pentagonal balance system.</p>
+            <div class="synergy-calc-box">
+              <div class="synergy-calc-controls">
+                <div class="calc-field">
+                  <label>ATTACKER ELEMENT:</label>
+                  <select id="calc-attacker-elem" class="calc-select">
+                    <option value="EARTH">🌿 Earth</option>
+                    <option value="WATER">💧 Water</option>
+                    <option value="FIRE" selected>🔥 Fire</option>
+                    <option value="LIGHT">✨ Light</option>
+                    <option value="DARK">🌑 Dark</option>
+                  </select>
+                </div>
+                <div class="calc-vs">VS</div>
+                <div class="calc-field">
+                  <label>DEFENDER ELEMENT:</label>
+                  <select id="calc-defender-elem" class="calc-select">
+                    <option value="EARTH">🌿 Earth</option>
+                    <option value="WATER">💧 Water</option>
+                    <option value="FIRE">🔥 Fire</option>
+                    <option value="LIGHT" selected>✨ Light</option>
+                    <option value="DARK">🌑 Dark</option>
+                  </select>
+                </div>
+              </div>
+              <div class="synergy-calc-result" id="synergy-calc-result">
+                <!-- Dynamically updated -->
+              </div>
+              <div class="pentagon-rule-hint">
+                <strong>Cycle Rule:</strong> Earth ➔ Water ➔ Fire ➔ Light ➔ Dark ➔ Earth (Strong: +30% [1.3x] | Weak: -20% [0.8x])
+              </div>
+            </div>
+          </div>
+
+          <!-- Utility 2: Python Telemetry & Dataset Extractor -->
+          <div class="utility-card">
+            <div class="utility-card-header">
+              <span class="utility-badge python">PYTHON SCRIPT</span>
+              <h3>🐍 Arcade Telemetry Extractor (analyze_telemetry.py)</h3>
+            </div>
+            <p class="utility-desc">Extract, aggregate, and inspect raw gameplay session telemetry locally without relying on external web services. Uses Pandas, NumPy, and SQLite.</p>
+            <div class="code-viewer-box">
+              <div class="code-viewer-topbar">
+                <span>analyze_telemetry.py // Local Data Lab</span>
+                <button class="code-copy-btn" id="btn-copy-extractor-code">📋 COPY CODE</button>
+              </div>
+              <pre class="code-snippet"><code id="code-extractor-content"># Run in terminal: python analyze_telemetry.py
+import pandas as pd
+import json, sqlite3
+
+# 1. Load telemetry sessions
+df = pd.read_json('data/sample_telemetry.json')
+
+# 2. Performance benchmark by programming language
+report = df.groupby('language').agg(
+    Plays=('sessionId', 'count'),
+    Avg_Duration_s=('durationSec', 'mean'),
+    Avg_FPS=('fpsAvg', 'mean'),
+    Low_1Pct_FPS=('fpsMin', lambda x: x.quantile(0.01))
+).sort_values(by='Plays', ascending=False)
+
+print(report.to_string())</code></pre>
+            </div>
+            <div class="utility-footer-action">
+              <span class="terminal-command-hint">⚡ Command: <code>python analyze_telemetry.py</code> in project root</span>
+            </div>
+          </div>
+
+          <!-- Utility 3: Data Architecture Spec -->
+          <div class="utility-card full-width">
+            <div class="utility-card-header">
+              <span class="utility-badge spec">SPECS & ARCHITECTURE</span>
+              <h3>📦 Game Data Engine: Bridging Godot, Pygame-CE & Web Canvas</h3>
+            </div>
+            <div class="tech-spec-grid">
+              <div class="spec-col">
+                <h4>JSON Data Pipeline</h4>
+                <p>Unit definitions (<code>units.json</code>) and weapon catalogs (<code>weapons.json</code>) are shared universally across the Godot mobile port, the desktop Pygame-CE tactical battle, and the pure Canvas web player.</p>
+              </div>
+              <div class="spec-col">
+                <h4>Offline-First Storage</h4>
+                <p>Play counts, ratings, and custom 5-hero expedition party compositions persist in the user's browser via <code>localStorage</code>, with zero cookie overhead or external trackers.</p>
+              </div>
+              <div class="spec-col">
+                <h4>Language Evaluation</h4>
+                <p>HTML5 Canvas powers zero-latency browser play, while Python provides desktop performance and data science capabilities. Flutter/Dart remains the target for dedicated mobile app builds.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3: PUBLISHED RESEARCH & DEV LOGS -->
+      <div id="lib-subtab-research" class="lib-subtab-pane">
+        <div class="analyses-cards-list" id="analyses-cards-list">
+          <!-- Rendered by app.js from data/analyses.json -->
+        </div>
       </div>
     </section>
 
@@ -424,7 +619,8 @@
     <div class="footer-links">
       <a href="#games" onclick="App.switchTab('games')">Arcade Vault</a>
       <a href="#lab" onclick="App.switchTab('analytics')">Telemetry Lab</a>
-      <a href="#research" onclick="App.switchTab('analyses')">Published Research</a>
+      <a href="#library" onclick="App.switchTab('analyses')">Arcade Library</a>
+      <a href="#characters" onclick="App.switchTab('analyses'); if(App.switchLibSubtab) App.switchLibSubtab('characters')">Characters of Narm</a>
       <a href="#languages" onclick="App.switchTab('languages')">Languages Showcase</a>
       <a href="#about" onclick="App.openModal('modal-about-me')">About Developer</a>
     </div>

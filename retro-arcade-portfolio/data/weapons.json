@@ -1,0 +1,462 @@
+[
+  {
+    "id": "wpn_001",
+    "name": "Spada di Legno",
+    "description": "Una spada base da addestramento. Aumenta leggermente l'attacco.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 5,
+    "price": 100
+  },
+  {
+    "id": "wpn_002",
+    "name": "Arco del Principiante",
+    "description": "Arco per imparare a mirare. Fornisce un piccolo bonus in velocità.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 2,
+    "speedBonus": 5,
+    "price": 100
+  },
+  {
+    "id": "wpn_003",
+    "name": "Lancia di Ferro",
+    "description": "Un'arma robusta per soldati regolari.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 15,
+    "hpBonus": 20,
+    "price": 500
+  },
+  {
+    "id": "wpn_004",
+    "name": "Scudo Pesante",
+    "description": "Scudo in metallo per incassare colpi. Potenzia notevolmente la difesa.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 25,
+    "hpBonus": 50,
+    "price": 800
+  },
+  {
+    "id": "wpn_005",
+    "name": "Amuleto del Vento",
+    "description": "Incrementa enormemente la velocità di chi lo porta, utile per agire rapidamente.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "speedBonus": 20,
+    "price": 600
+  },
+  {
+    "id": "wpn_006",
+    "name": "Spadone del Cavaliere",
+    "description": "Arma pesante che infligge ingenti danni a scapito della velocità.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 30,
+    "speedBonus": -5,
+    "price": 1200
+  },
+  {
+    "id": "wpn_007",
+    "name": "Bastone del Fuoco",
+    "description": "Sprigiona un calore immenso. Equipaggiabile solo da unità di elemento Fuoco.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 45,
+    "requiredElement": "fire",
+    "price": 2000
+  },
+  {
+    "id": "wpn_008",
+    "name": "Talismano dell'Acqua",
+    "description": "Cura le ferite di chi lo indossa. Equipaggiabile solo da unità Acqua.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "hpBonus": 150,
+    "defenseBonus": 10,
+    "requiredElement": "water",
+    "price": 2000
+  },
+  {
+    "id": "wpn_009",
+    "name": "Elmo della Terra",
+    "description": "Rende impenetrabile la difesa. Equipaggiabile solo da unità Terra.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 40,
+    "requiredElement": "earth",
+    "price": 2000
+  },
+  {
+    "id": "wpn_010",
+    "name": "Pugnale Luminescente",
+    "description": "Fendente velocissimo. Equipaggiabile solo da unità Luce.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 20,
+    "speedBonus": 30,
+    "requiredElement": "light",
+    "price": 2000
+  },
+  {
+    "id": "wpn_011",
+    "name": "Alabarda Oscura",
+    "description": "Arma a lunga gittata. Equipaggiabile solo da unità Oscurità.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 40,
+    "speedBonus": -10,
+    "requiredElement": "dark",
+    "price": 2000
+  },
+  {
+    "id": "wpn_012",
+    "name": "Pugnale Arrugginito",
+    "description": "Una lama consumata dal tempo, ma ancora tagliente.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 4,
+    "price": 100
+  },
+  {
+    "id": "wpn_013",
+    "name": "Fionda di Cuoio",
+    "description": "Semplice ma maneggevole, permette colpi rapidi.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 3,
+    "speedBonus": 3,
+    "price": 100
+  },
+  {
+    "id": "wpn_014",
+    "name": "Bastone di Legno",
+    "description": "Un bastone robusto usato dagli apprendisti stregoni.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 3,
+    "hpBonus": 10,
+    "price": 120
+  },
+  {
+    "id": "wpn_015",
+    "name": "Scudo di Legno",
+    "description": "Protezione essenziale per i primi combattimenti.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 8,
+    "price": 120
+  },
+  {
+    "id": "wpn_016",
+    "name": "Guanti Rinforzati",
+    "description": "Migliorano sia la presa che la resistenza ai colpi.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 4,
+    "defenseBonus": 4,
+    "price": 150
+  },
+  {
+    "id": "wpn_017",
+    "name": "Stivali Leggeri",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "description": "Pensati per muoversi rapidamente sul campo di battaglia.",
+    "speedBonus": 8,
+    "price": 150
+  },
+  {
+    "id": "wpn_018",
+    "name": "Spada Corta in Acciaio",
+    "description": "Lama ben forgiata, affidabile in ogni scontro.",
+    "spriteAssetPath": "assets/images/weapons/wpn_018.png",
+    "attackBonus": 10,
+    "price": 300
+  },
+  {
+    "id": "wpn_019",
+    "name": "Arco Lungo",
+    "description": "Permette colpi precisi e rapidi da distanza.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 8,
+    "speedBonus": 8,
+    "price": 350
+  },
+  {
+    "id": "wpn_020",
+    "name": "Mazza Ferrata",
+    "description": "Colpisce con forza, ma il suo peso rallenta i movimenti.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 12,
+    "speedBonus": -3,
+    "price": 350
+  },
+  {
+    "id": "wpn_021",
+    "name": "Scudo di Ferro",
+    "description": "Solido e affidabile, offre una buona protezione.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 15,
+    "hpBonus": 10,
+    "price": 350
+  },
+  {
+    "id": "wpn_022",
+    "name": "Anello della Resistenza",
+    "description": "Un anello incantato che rafforza la vitalità.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "hpBonus": 40,
+    "price": 300
+  },
+  {
+    "id": "wpn_023",
+    "name": "Cappuccio dell'Ombra",
+    "description": "Aiuta a muoversi silenziosamente e a schivare i colpi.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "speedBonus": 12,
+    "defenseBonus": 5,
+    "price": 400
+  },
+  {
+    "id": "wpn_024",
+    "name": "Spada Runica",
+    "description": "Incisa con antiche rune, dona forza e vigore.",
+    "spriteAssetPath": "assets/images/weapons/wpn_024.tres",
+    "attackBonus": 18,
+    "hpBonus": 15,
+    "price": 550
+  },
+  {
+    "id": "wpn_025",
+    "name": "Balestra da Guerra",
+    "description": "Costruita per il campo di battaglia, colpisce forte e veloce.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 16,
+    "speedBonus": 10,
+    "price": 600
+  },
+  {
+    "id": "wpn_026",
+    "name": "Armatura di Piastre",
+    "description": "Protezione pesante che assorbe gran parte dei colpi.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 28,
+    "hpBonus": 15,
+    "price": 650
+  },
+  {
+    "id": "wpn_027",
+    "name": "Tomo Arcano",
+    "description": "Contiene incantesimi che potenziano chi lo porta.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 14,
+    "speedBonus": 8,
+    "hpBonus": 10,
+    "price": 600
+  },
+  {
+    "id": "wpn_028",
+    "name": "Frusta Spinata",
+    "description": "Arma aggressiva che sacrifica la difesa per il danno.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 20,
+    "defenseBonus": -5,
+    "price": 550
+  },
+  {
+    "id": "wpn_029",
+    "name": "Corazza dei Veterani",
+    "description": "Indossata da soldati esperti, offre solida protezione.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 20,
+    "hpBonus": 35,
+    "price": 700
+  },
+  {
+    "id": "wpn_030",
+    "name": "Ascia Bipenne",
+    "description": "Arma imponente, potente ma lenta da manovrare.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 32,
+    "speedBonus": -8,
+    "price": 900
+  },
+  {
+    "id": "wpn_031",
+    "name": "Mantello dell'Ombra",
+    "description": "Avvolge chi lo indossa in un velo d'ombra, aumentando agilità e difesa.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "speedBonus": 22,
+    "defenseBonus": 8,
+    "price": 850
+  },
+  {
+    "id": "wpn_032",
+    "name": "Scudo Torre",
+    "description": "Enorme e robusto, ideale per resistere agli assalti più duri.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 35,
+    "hpBonus": 30,
+    "speedBonus": -5,
+    "price": 1000
+  },
+  {
+    "id": "wpn_033",
+    "name": "Anello Vitale",
+    "description": "Un potente talismano che aumenta enormemente i punti vita.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "hpBonus": 120,
+    "price": 900
+  },
+  {
+    "id": "wpn_034",
+    "name": "Guanti del Duellante",
+    "description": "Perfetti per chi predilige colpi rapidi e precisi.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 22,
+    "speedBonus": 10,
+    "price": 950
+  },
+  {
+    "id": "wpn_035",
+    "name": "Spadone Ancestrale",
+    "description": "Arma tramandata da generazioni, potente e affidabile.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 35,
+    "hpBonus": 30,
+    "price": 1300
+  },
+  {
+    "id": "wpn_036",
+    "name": "Arco Elfico",
+    "description": "Realizzato con materiali rari, unisce potenza e agilità.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 25,
+    "speedBonus": 18,
+    "price": 1400
+  },
+  {
+    "id": "wpn_037",
+    "name": "Armatura Massiccia",
+    "description": "Estremamente resistente, ma il suo peso limita la mobilità.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 40,
+    "hpBonus": 60,
+    "speedBonus": -8,
+    "price": 1500
+  },
+  {
+    "id": "wpn_038",
+    "name": "Falce del Mietitore",
+    "description": "Arma temuta per la sua letalità, ma difficile da maneggiare velocemente.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 40,
+    "speedBonus": -10,
+    "price": 1300
+  },
+  {
+    "id": "wpn_039",
+    "name": "Diadema della Saggezza",
+    "description": "Dona equilibrio tra vitalità, difesa e prontezza.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "hpBonus": 80,
+    "defenseBonus": 20,
+    "speedBonus": 10,
+    "price": 1450
+  },
+  {
+    "id": "wpn_040",
+    "name": "Spada della Fiamma",
+    "description": "Forgiata da fiamme perpetue. Equipaggiabile solo da unità Fuoco.",
+    "spriteAssetPath": "assets/images/weapons/wpn_040.png",
+    "attackBonus": 35,
+    "requiredElement": "fire",
+    "price": 1800
+  },
+  {
+    "id": "wpn_041",
+    "name": "Lancia Glaciale",
+    "description": "Forgiata nel ghiaccio eterno. Equipaggiabile solo da unità Acqua.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 20,
+    "defenseBonus": 15,
+    "requiredElement": "water",
+    "price": 1900
+  },
+  {
+    "id": "wpn_042",
+    "name": "Martello Sismico",
+    "description": "Fa tremare la terra ad ogni colpo. Equipaggiabile solo da unità Terra.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 30,
+    "defenseBonus": 15,
+    "requiredElement": "earth",
+    "price": 1900
+  },
+  {
+    "id": "wpn_043",
+    "name": "Ali di Luce",
+    "description": "Donano una velocità sovrannaturale. Equipaggiabile solo da unità Luce.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 10,
+    "speedBonus": 35,
+    "requiredElement": "light",
+    "price": 1900
+  },
+  {
+    "id": "wpn_044",
+    "name": "Manto delle Tenebre",
+    "description": "Avvolge il portatore in un'oscurità protettiva. Equipaggiabile solo da unità Oscurità.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 25,
+    "speedBonus": 15,
+    "requiredElement": "dark",
+    "price": 1900
+  },
+  {
+    "id": "wpn_045",
+    "name": "Corona del Fenice",
+    "description": "Simbolo di rinascita, dona vigore immenso. Equipaggiabile solo da unità Fuoco.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 25,
+    "hpBonus": 100,
+    "requiredElement": "fire",
+    "price": 2600
+  },
+  {
+    "id": "wpn_046",
+    "name": "Tridente degli Abissi",
+    "description": "Recuperato dalle profondità oceaniche. Equipaggiabile solo da unità Acqua.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 50,
+    "speedBonus": 10,
+    "requiredElement": "water",
+    "price": 2800
+  },
+  {
+    "id": "wpn_047",
+    "name": "Egida di Gaia",
+    "description": "Benedizione della terra stessa. Equipaggiabile solo da unità Terra.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "defenseBonus": 55,
+    "hpBonus": 80,
+    "requiredElement": "earth",
+    "price": 2900
+  },
+  {
+    "id": "wpn_048",
+    "name": "Scettro Radiante",
+    "description": "Irradia una luce accecante e potente. Equipaggiabile solo da unità Luce.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 40,
+    "defenseBonus": 20,
+    "requiredElement": "light",
+    "price": 2700
+  },
+  {
+    "id": "wpn_049",
+    "name": "Spada del Vuoto",
+    "description": "Forgiata nel nulla assoluto, colpisce con letale rapidità. Equipaggiabile solo da unità Oscurità.",
+    "spriteAssetPath": "assets/images/weapons/wpn_049.png",
+    "attackBonus": 60,
+    "speedBonus": 20,
+    "requiredElement": "dark",
+    "price": 4000
+  },
+  {
+    "id": "wpn_050",
+    "name": "Reliquia degli Elementi",
+    "description": "Un'arma leggendaria che racchiude il potere di tutti gli elementi, priva di restrizioni.",
+    "spriteAssetPath": "assets/images/weapons/wpn_001.png",
+    "attackBonus": 35,
+    "defenseBonus": 35,
+    "hpBonus": 100,
+    "speedBonus": 15,
+    "price": 5000
+  }
+]

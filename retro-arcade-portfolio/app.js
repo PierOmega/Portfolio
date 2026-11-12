@@ -5,6 +5,13 @@
 const App = {
   games: [],
   analyses: [],
+  characters: [],
+  weapons: [],
+  currentHeroIndex: 0,
+  activeHeroFilter: 'all',
+  heroSearchQuery: '',
+  expeditionParty: [],
+  activeLibSubtab: 'characters',
   activeTab: 'games',
   activeLangFilter: 'all',
   activeGenreFilter: 'all',
@@ -23,6 +30,8 @@ const App = {
     this.renderGameGrid();
     this.renderAnalysesGrid();
     this.renderLanguagesShowcase();
+    this.initHeroDiary();
+    this.initLibraryUtilities();
     this.initSound();
 
     // Check URL parameters for direct deep linking (e.g. #lab or ?game=cyber-dodge)
@@ -62,6 +71,37 @@ const App = {
     } catch (e) {
       console.warn('Failed to load analyses.json:', e);
       this.analyses = [];
+    }
+
+    // 4. Characters: Load from data/narm_characters.json
+    try {
+      const resp = await fetch('data/narm_characters.json?t=' + Date.now());
+      if (resp.ok) {
+        this.characters = await resp.json();
+      }
+    } catch (e) {
+      console.warn('Failed to load narm_characters.json:', e);
+      this.characters = [];
+    }
+
+    // 5. Weapons: Load from data/weapons.json
+    try {
+      const resp = await fetch('data/weapons.json?t=' + Date.now());
+      if (resp.ok) {
+        this.weapons = await resp.json();
+      }
+    } catch (e) {
+      console.warn('Failed to load weapons.json:', e);
+      this.weapons = [];
+    }
+
+    // 6. Expedition party from localStorage
+    try {
+      this.expeditionParty = JSON.parse(localStorage.getItem('NARM_EXPEDITION_PARTY') || '[]');
+      // Filter out any invalid items
+      this.expeditionParty = this.expeditionParty.filter(id => this.characters.some(c => c.id === id));
+    } catch (e) {
+      this.expeditionParty = [];
     }
   },
 
@@ -795,12 +835,578 @@ const App = {
     this.renderAnalysesGrid();
   },
 
+  // ================= ARCADE LIBRARY & HERO DIARY CONTROLLER =================
+  switchLibSubtab(subtabName) {
+    this.activeLibSubtab = subtabName;
+    document.querySelectorAll('.lib-subnav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.subtab === subtabName);
+    });
+    document.querySelectorAll('.lib-subtab-pane').forEach(pane => {
+      pane.classList.toggle('active', pane.id === `lib-subtab-${subtabName}`);
+    });
+    this.playTone(520, 'sine', 0.04);
+  },
+
+  initHeroDiary() {
+    // 1. Element filter buttons
+    const filterBtns = document.querySelectorAll('#hd-element-filters .hd-filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.activeHeroFilter = btn.dataset.filter;
+        this.currentHeroIndex = 0;
+        this.renderHeroRibbon();
+        this.renderHeroDiary();
+        this.playTone(550, 'triangle', 0.05);
+      });
+    });
+
+    // 2. Search input
+    const searchInput = document.getElementById('hd-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        this.heroSearchQuery = e.target.value.toLowerCase().trim();
+        this.currentHeroIndex = 0;
+        this.renderHeroRibbon();
+        this.renderHeroDiary();
+      });
+    }
+
+    // 3. Ribbon navigation arrows
+    const ribbonPrev = document.getElementById('hd-ribbon-prev');
+    const ribbonNext = document.getElementById('hd-ribbon-next');
+    const ribbonTrack = document.getElementById('hd-hero-ribbon');
+    if (ribbonPrev && ribbonTrack) {
+      ribbonPrev.addEventListener('click', () => {
+        ribbonTrack.scrollBy({ left: -180, behavior: 'smooth' });
+        this.playTone(450, 'sine', 0.04);
+      });
+    }
+    if (ribbonNext && ribbonTrack) {
+      ribbonNext.addEventListener('click', () => {
+        ribbonTrack.scrollBy({ left: 180, behavior: 'smooth' });
+        this.playTone(450, 'sine', 0.04);
+      });
+    }
+
+    // 4. Page prev/next buttons
+    const pagePrev = document.getElementById('hd-page-prev');
+    const pageNext = document.getElementById('hd-page-next');
+    if (pagePrev) {
+      pagePrev.addEventListener('click', () => this.prevHero());
+    }
+    if (pageNext) {
+      pageNext.addEventListener('click', () => this.nextHero());
+    }
+
+    // 5. Party Tray actions
+    const clearPartyBtn = document.getElementById('hd-clear-party-btn');
+    if (clearPartyBtn) {
+      clearPartyBtn.addEventListener('click', () => {
+        if (!this.expeditionParty.length) return;
+        this.expeditionParty = [];
+        localStorage.setItem('NARM_EXPEDITION_PARTY', JSON.stringify([]));
+        this.renderHeroDiary();
+        this.renderPartyTray();
+        this.playTone(380, 'sine', 0.08);
+      });
+    }
+
+    const playPartyBtn = document.getElementById('hd-play-party-btn');
+    if (playPartyBtn) {
+      playPartyBtn.addEventListener('click', () => {
+        this.switchTab('games');
+        this.openGamePlayer('narm-wars');
+        this.playTone(720, 'square', 0.1);
+      });
+    }
+
+    // 6. Keyboard arrows for Hero Diary page turns
+    window.addEventListener('keydown', (e) => {
+      if (this.activeTab === 'analyses' && this.activeLibSubtab === 'characters') {
+        if (e.key === 'ArrowLeft') {
+          this.prevHero();
+        } else if (e.key === 'ArrowRight') {
+          this.nextHero();
+        }
+      }
+    });
+
+    // Initial render
+    this.renderHeroRibbon();
+    this.renderHeroDiary();
+    this.renderPartyTray();
+  },
+
+  getFilteredHeroes() {
+    if (!this.characters.length) return [];
+    return this.characters.filter(hero => {
+      // Element / faction filter
+      if (this.activeHeroFilter !== 'all') {
+        if (this.activeHeroFilter === 'player') {
+          if (hero.faction !== 'player') return false;
+        } else if (this.activeHeroFilter === 'enemy') {
+          if (hero.faction !== 'enemy') return false;
+        } else {
+          if (hero.element !== this.activeHeroFilter) return false;
+        }
+      }
+      // Search filter
+      if (this.heroSearchQuery) {
+        const q = this.heroSearchQuery;
+        const matchName = (hero.name || '').toLowerCase().includes(q);
+        const matchFull = (hero.fullName || '').toLowerCase().includes(q);
+        const matchRole = (hero.role || '').toLowerCase().includes(q);
+        const matchElem = (hero.element || '').toLowerCase().includes(q);
+        if (!matchName && !matchFull && !matchRole && !matchElem) return false;
+      }
+      return true;
+    });
+  },
+
+  getElementTheme(elem) {
+    const e = (elem || '').toUpperCase();
+    switch (e) {
+      case 'FIRE':
+        return {
+          bgImage: 'assets/hero-diary/hero_diary_fire.jpg',
+          color: '#ff5500',
+          glow: 'rgba(255, 85, 0, 0.55)',
+          label: '🔥 FIRE'
+        };
+      case 'WATER':
+        return {
+          bgImage: 'assets/hero-diary/hero_diary_water.jpg',
+          color: '#00bfff',
+          glow: 'rgba(0, 191, 255, 0.55)',
+          label: '💧 WATER'
+        };
+      case 'EARTH':
+        return {
+          bgImage: 'assets/hero-diary/hero_diary_earth.jpg',
+          color: '#22c55e',
+          glow: 'rgba(34, 197, 94, 0.55)',
+          label: '🌿 EARTH'
+        };
+      case 'LIGHT':
+        return {
+          bgImage: 'assets/hero-diary/hero_diary_light.jpg',
+          color: '#ffe600',
+          glow: 'rgba(255, 230, 0, 0.55)',
+          label: '✨ LIGHT'
+        };
+      case 'DARK':
+      default:
+        return {
+          bgImage: 'assets/hero-diary/hero_diary_dark.jpg',
+          color: '#c084fc',
+          glow: 'rgba(192, 132, 252, 0.55)',
+          label: '🌑 DARK'
+        };
+    }
+  },
+
+  renderHeroRibbon() {
+    const track = document.getElementById('hd-hero-ribbon');
+    if (!track) return;
+
+    const heroes = this.getFilteredHeroes();
+    if (!heroes.length) {
+      track.innerHTML = '<span style="color:#64748b; font-family:var(--font-retro); font-size:11px; padding:10px;">No heroes match current filter.</span>';
+      return;
+    }
+
+    const currentHero = heroes[this.currentHeroIndex] || heroes[0];
+
+    track.innerHTML = heroes.map((h, idx) => {
+      const theme = this.getElementTheme(h.element);
+      const isActive = currentHero && h.id === currentHero.id;
+      const inParty = this.expeditionParty.includes(h.id);
+      return `
+        <div class="hd-ribbon-card ${isActive ? 'active' : ''}" 
+             data-hero-id="${h.id}" 
+             style="--ribbon-elem: ${theme.color}; --ribbon-glow: ${theme.glow}">
+          <img src="${h.spriteUrl}" alt="${h.name}" class="hd-ribbon-thumb" />
+          <div class="hd-ribbon-info">
+            <span class="hd-ribbon-name">${h.name} ${inParty ? '⭐' : ''}</span>
+            <span class="hd-ribbon-elem">${h.element}</span>
+            <span class="hd-ribbon-stars">${'★'.repeat(h.stars)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    track.querySelectorAll('.hd-ribbon-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.heroId;
+        this.selectHero(id);
+      });
+    });
+  },
+
+  renderHeroDiary() {
+    const sheet = document.getElementById('hero-diary-sheet');
+    const overlay = document.getElementById('hd-sheet-overlay');
+    if (!sheet || !overlay) return;
+
+    const heroes = this.getFilteredHeroes();
+    if (!heroes.length) {
+      sheet.style.backgroundImage = 'none';
+      overlay.innerHTML = `
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; color:#94a3b8; font-family:var(--font-retro); text-align:center; padding:20px;">
+          <h3 style="color:#ffffff; margin-bottom:8px;">NO HEROES FOUND</h3>
+          <p>Try resetting the element filter or search bar.</p>
+        </div>
+      `;
+      return;
+    }
+
+    // Ensure valid index
+    if (this.currentHeroIndex >= heroes.length) {
+      this.currentHeroIndex = 0;
+    }
+    const hero = heroes[this.currentHeroIndex];
+    const theme = this.getElementTheme(hero.element);
+
+    // Apply template background & CSS custom properties for element
+    sheet.style.backgroundImage = `url('${theme.bgImage}')`;
+    sheet.style.setProperty('--elem-color', theme.color);
+    sheet.style.setProperty('--elem-glow', theme.glow);
+
+    // Calculate stat bar widths (max: 46.5% width on template)
+    const hpRatio = Math.min(1.0, (hero.baseStats.hp || 1000) / 2000);
+    const atkRatio = Math.min(1.0, (hero.baseStats.attack || 150) / 350);
+    const defRatio = Math.min(1.0, (hero.baseStats.defense || 150) / 250);
+    const spdRatio = Math.min(1.0, (hero.baseStats.speed || 150) / 250);
+
+    const inParty = this.expeditionParty.includes(hero.id);
+    const currentWeapon = hero.equippedWeapon || hero.defaultWeapon || 'Spada di Legno';
+
+    // Generate 5 slot boxes for the template's bottom right PARTY _/5 indicator
+    const slotBoxesHtml = [0, 1, 2, 3, 4].map(idx => {
+      const partyHeroId = this.expeditionParty[idx];
+      if (partyHeroId) {
+        const member = this.characters.find(c => c.id === partyHeroId);
+        const memTheme = member ? this.getElementTheme(member.element) : theme;
+        return `<div class="hd-field-slot-box active" style="--slot-color: ${memTheme.color};"></div>`;
+      }
+      return `<div class="hd-field-slot-box"></div>`;
+    }).join('');
+
+    overlay.innerHTML = `
+      <!-- ID Number -->
+      <div class="hd-field-no">${hero.displayNo || '001'}</div>
+
+      <!-- Sprite Frame -->
+      <div class="hd-field-sprite">
+        <img src="${hero.spriteUrl}" alt="${hero.name}" />
+      </div>
+
+      <!-- Name -->
+      <div class="hd-field-name" title="${hero.fullName}">${hero.name}</div>
+
+      <!-- Star Rating -->
+      <div class="hd-field-stars">
+        ${'★'.repeat(hero.stars)}<span style="opacity:0.25;">${'★'.repeat(Math.max(0, 5 - hero.stars))}</span>
+      </div>
+
+      <!-- Role -->
+      <div class="hd-field-role">${hero.role}</div>
+
+      <!-- Stat Bars & Readouts -->
+      <div class="hd-field-stat-bar hd-bar-hp" style="width: calc(46.5% * ${hpRatio});"></div>
+      <div class="hd-field-stat-val hd-val-hp">${hero.baseStats.hp.toLocaleString()}</div>
+
+      <div class="hd-field-stat-bar hd-bar-atk" style="width: calc(46.5% * ${atkRatio});"></div>
+      <div class="hd-field-stat-val hd-val-atk">${hero.baseStats.attack}</div>
+
+      <div class="hd-field-stat-bar hd-bar-def" style="width: calc(46.5% * ${defRatio});"></div>
+      <div class="hd-field-stat-val hd-val-def">${hero.baseStats.defense}</div>
+
+      <div class="hd-field-stat-bar hd-bar-spd" style="width: calc(46.5% * ${spdRatio});"></div>
+      <div class="hd-field-stat-val hd-val-spd">${hero.baseStats.speed}</div>
+
+      <!-- Lore -->
+      <div class="hd-field-lore" title="${hero.lore}">
+        ${hero.lore}
+      </div>
+
+      <!-- Burst Skill -->
+      <div class="hd-field-burst-name" title="${hero.burst.description || hero.burst.name}">
+        ${hero.burst.name}
+      </div>
+      <div class="hd-field-burst-dmg">x${hero.burst.damageMultiplier}</div>
+      <div class="hd-field-burst-gauge">${hero.burst.gaugeCost}G</div>
+
+      <!-- Equipped Weapon -->
+      <div class="hd-field-weapon-name" id="hd-current-weapon-name" title="${currentWeapon}">
+        ${currentWeapon}
+      </div>
+      <div class="hd-field-weapon-btn hd-interactive" id="hd-btn-cycle-weapon" title="Click to Change Weapon"></div>
+
+      <!-- Party Action Button -->
+      <div class="hd-field-party-btn hd-interactive ${inParty ? 'in-party' : 'not-in-party'}" id="hd-btn-party-action">
+        ${inParty ? '✓ IN PARTY [REMOVE -]' : '+ ADD TO PARTY'}
+      </div>
+
+      <!-- Party Status Indicator -->
+      <div class="hd-field-party-count">PARTY ${this.expeditionParty.length}/5</div>
+      <div class="hd-field-party-slots">
+        ${slotBoxesHtml}
+      </div>
+    `;
+
+    // Bind interactive elements inside sheet
+    const partyBtn = document.getElementById('hd-btn-party-action');
+    if (partyBtn) {
+      partyBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleParty(hero.id);
+      });
+    }
+
+    const weaponBtn = document.getElementById('hd-btn-cycle-weapon');
+    if (weaponBtn) {
+      weaponBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.cycleWeapon(hero.id);
+      });
+    }
+  },
+
+  renderPartyTray() {
+    const counterText = document.getElementById('hd-party-counter-text');
+    if (counterText) {
+      counterText.innerText = `ASSEMBLED TEAM (${this.expeditionParty.length} / 5)`;
+    }
+
+    const grid = document.getElementById('hd-party-slots-grid');
+    if (!grid) return;
+
+    let totalHp = 0;
+    let totalAtk = 0;
+    const elementsPresent = new Set();
+
+    grid.innerHTML = [0, 1, 2, 3, 4].map(idx => {
+      const heroId = this.expeditionParty[idx];
+      if (heroId) {
+        const hero = this.characters.find(c => c.id === heroId);
+        if (hero) {
+          totalHp += hero.baseStats.hp || 0;
+          totalAtk += hero.baseStats.attack || 0;
+          elementsPresent.add(hero.element);
+          const theme = this.getElementTheme(hero.element);
+          return `
+            <div class="hd-party-slot-card filled" style="--slot-elem-color: ${theme.color}">
+              <button class="hd-party-slot-remove" data-remove-id="${hero.id}" title="Remove ${hero.name}">×</button>
+              <img src="${hero.spriteUrl}" alt="${hero.name}" class="hd-party-slot-sprite" />
+              <span class="hd-party-slot-name">${hero.name}</span>
+              <span class="hd-party-slot-elem">${hero.element}</span>
+            </div>
+          `;
+        }
+      }
+      return `
+        <div class="hd-party-slot-card">
+          <span class="hd-party-slot-empty-label">[ + EMPTY SLOT ]<br><span style="font-size:9px; color:#334155;">Slot ${idx + 1}</span></span>
+        </div>
+      `;
+    }).join('');
+
+    // Bind remove buttons
+    grid.querySelectorAll('.hd-party-slot-remove').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const removeId = btn.dataset.removeId;
+        this.toggleParty(removeId);
+      });
+    });
+
+    // Update stats summary
+    const summary = document.getElementById('hd-party-stats-summary');
+    if (summary) {
+      summary.innerHTML = `
+        <div>TOTAL HP: <strong>${totalHp.toLocaleString()}</strong></div>
+        <div>TOTAL ATK: <strong>${totalAtk.toLocaleString()}</strong></div>
+        <div>ELEMENTS COVERED: <strong>${elementsPresent.size} / 5</strong> (${Array.from(elementsPresent).join(', ') || 'None'})</div>
+      `;
+    }
+  },
+
+  selectHero(heroId) {
+    const heroes = this.getFilteredHeroes();
+    const idx = heroes.findIndex(h => h.id === heroId);
+    if (idx !== -1) {
+      this.currentHeroIndex = idx;
+      this.renderHeroRibbon();
+      this.renderHeroDiary();
+      this.playTone(580, 'triangle', 0.05);
+
+      // Scroll card into view in ribbon
+      const card = document.querySelector(`.hd-ribbon-card[data-hero-id="${heroId}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+  },
+
+  prevHero() {
+    const heroes = this.getFilteredHeroes();
+    if (!heroes.length) return;
+    this.currentHeroIndex = (this.currentHeroIndex - 1 + heroes.length) % heroes.length;
+    this.renderHeroRibbon();
+    this.renderHeroDiary();
+    this.playTone(540, 'sine', 0.04);
+  },
+
+  nextHero() {
+    const heroes = this.getFilteredHeroes();
+    if (!heroes.length) return;
+    this.currentHeroIndex = (this.currentHeroIndex + 1) % heroes.length;
+    this.renderHeroRibbon();
+    this.renderHeroDiary();
+    this.playTone(600, 'sine', 0.04);
+  },
+
+  toggleParty(heroId) {
+    const idx = this.expeditionParty.indexOf(heroId);
+    if (idx !== -1) {
+      // Remove from party
+      this.expeditionParty.splice(idx, 1);
+      this.playTone(420, 'sine', 0.08);
+    } else {
+      // Add to party
+      if (this.expeditionParty.length >= 5) {
+        alert('Your expedition party is full! (Maximum 5 heroes). Remove one first.');
+        return;
+      }
+      this.expeditionParty.push(heroId);
+      this.playTone(740, 'triangle', 0.1);
+    }
+
+    localStorage.setItem('NARM_EXPEDITION_PARTY', JSON.stringify(this.expeditionParty));
+    this.renderHeroRibbon();
+    this.renderHeroDiary();
+    this.renderPartyTray();
+  },
+
+  cycleWeapon(heroId) {
+    const hero = this.characters.find(c => c.id === heroId);
+    if (!hero) return;
+
+    if (!this.weapons || !this.weapons.length) {
+      this.weapons = [
+        { name: 'Spada di Legno' },
+        { name: 'Lancia di Ferro' },
+        { name: 'Arco del Vento' },
+        { name: 'Tomo dell\'Ombra' },
+        { name: 'Scudo Sacro' },
+        { name: 'Stivali Leggeri' }
+      ];
+    }
+
+    const currentW = hero.equippedWeapon || hero.defaultWeapon || this.weapons[0].name;
+    const currentIdx = this.weapons.findIndex(w => w.name === currentW);
+    const nextIdx = (currentIdx + 1) % this.weapons.length;
+    hero.equippedWeapon = this.weapons[nextIdx].name;
+
+    this.playTone(840, 'square', 0.05);
+    this.renderHeroDiary();
+  },
+
+  // ================= UTILITY PROGRAMS CONTROLLER =================
+  initLibraryUtilities() {
+    // 1. Sub-nav pill buttons
+    const subnavBtns = document.querySelectorAll('#library-subnav-pills .lib-subnav-btn');
+    subnavBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.switchLibSubtab(btn.dataset.subtab);
+      });
+    });
+
+    // 2. Elemental Synergy Calculator
+    const attackerSelect = document.getElementById('calc-attacker-elem');
+    const defenderSelect = document.getElementById('calc-defender-elem');
+    if (attackerSelect && defenderSelect) {
+      const updateCalc = () => this.calculateElementalSynergy();
+      attackerSelect.addEventListener('change', updateCalc);
+      defenderSelect.addEventListener('change', updateCalc);
+      updateCalc();
+    }
+
+    // 3. Copy python extractor code button
+    const copyBtn = document.getElementById('btn-copy-extractor-code');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const codeElem = document.getElementById('code-extractor-content');
+        if (codeElem) {
+          navigator.clipboard.writeText(codeElem.innerText).then(() => {
+            copyBtn.innerText = '✓ COPIED!';
+            setTimeout(() => { copyBtn.innerText = '📋 COPY CODE'; }, 2000);
+            this.playTone(700, 'sine', 0.05);
+          });
+        }
+      });
+    }
+  },
+
+  calculateElementalSynergy() {
+    const attackerSelect = document.getElementById('calc-attacker-elem');
+    const defenderSelect = document.getElementById('calc-defender-elem');
+    const resultBox = document.getElementById('synergy-calc-result');
+    if (!attackerSelect || !defenderSelect || !resultBox) return;
+
+    const atk = attackerSelect.value;
+    const def = defenderSelect.value;
+
+    // Pentagonal advantage: Earth -> Water -> Fire -> Light -> Dark -> Earth
+    const strongPairs = {
+      'EARTH': 'WATER',
+      'WATER': 'FIRE',
+      'FIRE': 'LIGHT',
+      'LIGHT': 'DARK',
+      'DARK': 'EARTH'
+    };
+
+    if (strongPairs[atk] === def) {
+      resultBox.innerHTML = `
+        <span style="color:#00ffcc; font-weight:900;">⚡ 1.3x DAMAGE MULTIPLIER [SUPER EFFECTIVE]</span>
+        <span style="color:#94a3b8; font-size:11px;">+30% Bonus! ${atk} directly exploits ${def}'s core weakness.</span>
+      `;
+    } else if (strongPairs[def] === atk) {
+      resultBox.innerHTML = `
+        <span style="color:#ef4444; font-weight:900;">🛡️ 0.8x DAMAGE MULTIPLIER [RESISTED]</span>
+        <span style="color:#94a3b8; font-size:11px;">-20% Penalty! ${def} naturally defends against ${atk}.</span>
+      `;
+    } else if (atk === def) {
+      resultBox.innerHTML = `
+        <span style="color:#cbd5e1; font-weight:900;">⚖️ 1.0x DAMAGE MULTIPLIER [SAME ELEMENT]</span>
+        <span style="color:#94a3b8; font-size:11px;">Neutral matchup between matching affinities.</span>
+      `;
+    } else {
+      resultBox.innerHTML = `
+        <span style="color:#cbd5e1; font-weight:900;">⚖️ 1.0x DAMAGE MULTIPLIER [NEUTRAL]</span>
+        <span style="color:#94a3b8; font-size:11px;">Standard engagement without elemental modifier.</span>
+      `;
+    }
+  },
+
   handleRouting() {
     const hash = window.location.hash.toLowerCase();
     if (hash === '#analytics' || hash === '#lab') {
       this.switchTab('analytics');
     } else if (hash === '#research' || hash === '#papers') {
       this.switchTab('analyses');
+      this.switchLibSubtab('research');
+    } else if (hash === '#library' || hash === '#compendium') {
+      this.switchTab('analyses');
+    } else if (hash === '#characters' || hash === '#diary' || hash === '#narm') {
+      this.switchTab('analyses');
+      this.switchLibSubtab('characters');
+    } else if (hash === '#utilities' || hash === '#tools') {
+      this.switchTab('analyses');
+      this.switchLibSubtab('utilities');
     } else if (hash === '#languages') {
       this.switchTab('languages');
     } else if (hash === '#about' || hash === '#profile') {
