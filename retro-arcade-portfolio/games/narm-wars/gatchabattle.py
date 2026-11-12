@@ -186,8 +186,7 @@ PLAYER_UNITS = ["Pyra", "Corwin", "Morvane", "Nausicaa", "Aval"]
 ENEMY_UNITS = ["Marin", "Kindra", "Rebecka", "Thessaly", "Dlaur"]
 
 # --- CARICAMENTO SPRITE DELLE UNITÀ ---
-# Le unità del giocatore guardano a DESTRA (flip_h = True).
-# Le unità dei nemici guardano a SINISTRA (originale).
+# Sprite originali (senza flip)
 UNIT_SPRITES = {"player": {}, "enemy": {}}
 SPRITE_SIZE = (50, 50)
 
@@ -201,7 +200,7 @@ for name in PLAYER_UNITS:
         scaled_surf = pygame.Surface(SPRITE_SIZE, pygame.SRCALPHA)
         color = ELEMENT_COLORS.get(info["element"], (200, 200, 200))
         pygame.draw.circle(scaled_surf, color, (SPRITE_SIZE[0]//2, SPRITE_SIZE[1]//2), SPRITE_SIZE[0]//2 - 2)
-
+    UNIT_SPRITES["player"][name] = scaled_surf
 
 for name in ENEMY_UNITS:
     info = UNIT_DB[name]
@@ -213,7 +212,6 @@ for name in ENEMY_UNITS:
         scaled_surf = pygame.Surface(SPRITE_SIZE, pygame.SRCALPHA)
         color = ELEMENT_COLORS.get(info["element"], (200, 200, 200))
         pygame.draw.circle(scaled_surf, color, (SPRITE_SIZE[0]//2, SPRITE_SIZE[1]//2), SPRITE_SIZE[0]//2 - 2)
-    # Nemico: guarda a SINISTRA
     UNIT_SPRITES["enemy"][name] = scaled_surf
 
 # Sprite Basi
@@ -274,8 +272,6 @@ class Unit(pygame.sprite.Sprite):
         self.range = data["range"]
         self.atk_cooldown = 1.0
 
-        # Sprite orientato correttamente:
-        # Destra per il giocatore, Sinistra per il nemico
         faction_key = "player" if is_player else "enemy"
         self.image = UNIT_SPRITES[faction_key][name].copy()
         self.rect = self.image.get_rect()
@@ -534,7 +530,7 @@ def main():
             pygame.draw.rect(screen, card_bg, btn_rect, border_radius=3)
             pygame.draw.rect(screen, elem_color if can_afford else (60, 60, 60), btn_rect, 1, border_radius=3)
 
-            # Mini icona dell'unità (girata a destra per il giocatore)
+            # Mini icona dell'unità
             icon = pygame.transform.scale(UNIT_SPRITES["player"][u_name], (24, 24))
             screen.blit(icon, (x_offset + 3, y_troops + 20))
 
