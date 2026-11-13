@@ -6,7 +6,12 @@
     "fullName": "Pyra",
     "element": "FIRE",
     "stars": 2,
-    "role": "HEALER",
+    "role": {
+      "en": "HEALER",
+      "it": "GUARITRICE",
+      "fr": "SOIGNEUSE",
+      "de": "HEILERIN"
+    },
     "faction": "player",
     "spriteUrl": "games/narm-wars/assets/unit_033.png",
     "baseStats": {
@@ -15,11 +20,26 @@
       "defense": 140,
       "speed": 160
     },
-    "lore": "Guaritrice che usa le braci del proprio spirito per rimarginare le ferite altrui.",
+    "lore": {
+      "en": "A healer who uses the embers of her spirit to mend the wounds of others.",
+      "it": "Guaritrice che usa le braci del proprio spirito per rimarginare le ferite altrui.",
+      "fr": "Une guérisseuse qui utilise les braises de son esprit pour soigner les blessures des autres.",
+      "de": "Eine Heilerin, die die Glut ihres Geistes nutzt, um die Wunden anderer zu heilen."
+    },
     "burst": {
-      "name": "Brace Curativa",
-      "description": "Le braci del suo spirito curano le ferite degli alleati.",
-      "damageMultiplier": 1,
+      "name": {
+        "en": "Healing Ember",
+        "it": "Brace Curativa",
+        "fr": "Braise Curative",
+        "de": "Heilende Glut"
+      },
+      "description": {
+        "en": "The embers of her spirit heal the wounds of all allies.",
+        "it": "Le braci del suo spirito curano le ferite degli alleati.",
+        "fr": "Les braises de son esprit soignent les blessures des alliés.",
+        "de": "Die Glut ihres Geistes heilt die Wunden aller Verbündeten."
+      },
+      "damageMultiplier": 1.0,
       "gaugeCost": 40
     },
     "defaultWeapon": "Spada di Legno"
@@ -31,7 +51,12 @@
     "fullName": "Corwin",
     "element": "LIGHT",
     "stars": 2,
-    "role": "SUPPORT",
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
     "faction": "player",
     "spriteUrl": "games/narm-wars/assets/unit_029.png",
     "baseStats": {
@@ -40,10 +65,25 @@
       "defense": 170,
       "speed": 190
     },
-    "lore": "Scudiero del tempio che ha imparato a proiettare barriere di luce per i suoi compagni.",
+    "lore": {
+      "en": "Temple squire who shields allies with light barriers. A former veteran of the gladiators arena.",
+      "it": "Scudiero del tempio che ha imparato a proiettare barriere di luce per i suoi compagni. In passato combatteva all'arena dei gladiatori.",
+      "fr": "Écuyer du temple qui projette des barrières de lumière. Ancien combattant de l'arène des gladiateurs.",
+      "de": "Tempelknappe, der Lichtschilde erschafft. Einst ein gefürchteter Kämpfer in der Gladiatorenarena."
+    },
     "burst": {
-      "name": "Scudo di Luce",
-      "description": "Erige una barriera luminosa che riduce il danno subito dal party.",
+      "name": {
+        "en": "Shield of Light",
+        "it": "Scudo di Luce",
+        "fr": "Bouclier de Lumière",
+        "de": "Schild des Lichts"
+      },
+      "description": {
+        "en": "Erects a luminous barrier reducing damage taken by the party.",
+        "it": "Erige una barriera luminosa che riduce il danno subito dal party.",
+        "fr": "Érige une barrière lumineuse réduisant les dégâts subis par le groupe.",
+        "de": "Errichtet eine Lichtbarriere, die den Schaden der Gruppe verringert."
+      },
       "damageMultiplier": 1.3,
       "gaugeCost": 40
     },
@@ -56,7 +96,12 @@
     "fullName": "Morvane",
     "element": "DARK",
     "stars": 3,
-    "role": "SUPPORT",
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
     "faction": "player",
     "spriteUrl": "games/narm-wars/assets/unit_032.png",
     "baseStats": {
@@ -65,14 +110,29 @@
       "defense": 170,
       "speed": 200
     },
-    "lore": "Strega che stringe patti d'ombra per rafforzare temporaneamente i propri alleati. Sorella di Vesk.",
+    "lore": {
+      "en": "A shadow witch who binds dark pacts to empower allies. Younger sister of Vesk.",
+      "it": "Strega che stringe patti d'ombra per rafforzare temporaneamente i propri alleati. Sorella di Vesk.",
+      "fr": "Sorcière concluant des pactes d'ombre pour renforcer ses alliés. Sœur de Vesk.",
+      "de": "Eine Schattenhexe, die finstere Pakte schließt, um Verbündete zu stärken. Schwester von Vesk."
+    },
     "burst": {
-      "name": "Patto d'Ombra",
-      "description": "Stringe un patto oscuro che aumenta l'attacco degli alleati in cambio di HP.",
+      "name": {
+        "en": "Shadow Pact",
+        "it": "Patto d'Ombra",
+        "fr": "Pacte d'Ombre",
+        "de": "Schattenpakt"
+      },
+      "description": {
+        "en": "Binds a dark covenant boosting allies' attack at the expense of HP.",
+        "it": "Stringe un patto oscuro che aumenta l'attacco degli alleati in cambio di HP.",
+        "fr": "Conclut un pacte sombre augmentant l'attaque des alliés en échange de PV.",
+        "de": "Schließt einen finsteren Pakt, der den Angriff der Gruppe auf Kosten von LP steigert."
+      },
       "damageMultiplier": 1.6,
       "gaugeCost": 45
     },
-    "defaultWeapon": "Elmo della Terra"
+    "defaultWeapon": "Tomo dell'Ombra"
   },
   {
     "id": "unit_045",
@@ -81,7 +141,12 @@
     "fullName": "Nausicaa",
     "element": "EARTH",
     "stars": 3,
-    "role": "ATTACKER",
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
     "faction": "player",
     "spriteUrl": "games/narm-wars/assets/unit_045.png",
     "baseStats": {
@@ -90,14 +155,29 @@
       "defense": 140,
       "speed": 160
     },
-    "lore": "Viene da un altro mondo, ha una brandina per dormire e attaccare i nemici",
+    "lore": {
+      "en": "A wanderer from another world who uses her folding cot to rest and crush enemies.",
+      "it": "Viene da un altro mondo, ha una brandina per dormire e attaccare i nemici.",
+      "fr": "Voyageuse d'un autre monde qui utilise son lit pliant pour dormir et frapper les ennemis.",
+      "de": "Reisende aus einer anderen Welt, die ihr Klappbett zum Schlafen und Kämpfen nutzt."
+    },
     "burst": {
-      "name": "Sogni d'oro",
-      "description": "Colpisce con forza ed infligge lo stato sonno al nemico.",
+      "name": {
+        "en": "Sweet Dreams",
+        "it": "Sogni d'oro",
+        "fr": "Fais de Beaux Rêves",
+        "de": "Süße Träume"
+      },
+      "description": {
+        "en": "Strikes with tremendous force, inflicting sleep upon the target.",
+        "it": "Colpisce con forza ed infligge lo stato sonno al nemico.",
+        "fr": "Frappe avec force et inflige l'état sommeil à l'ennemi.",
+        "de": "Schlägt kraftvoll zu und versetzt das Ziel in tiefen Schlaf."
+      },
       "damageMultiplier": 1.6,
       "gaugeCost": 50
     },
-    "defaultWeapon": "Fionda di Cuoio"
+    "defaultWeapon": "Martello di Pietra"
   },
   {
     "id": "unit_057",
@@ -106,7 +186,12 @@
     "fullName": "Aval",
     "element": "WATER",
     "stars": 4,
-    "role": "ATTACKER",
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
     "faction": "player",
     "spriteUrl": "games/narm-wars/assets/unit_057.png",
     "baseStats": {
@@ -115,14 +200,29 @@
       "defense": 170,
       "speed": 170
     },
-    "lore": "Regina delle valange, investe tutti i nemici come una tormenta innevata.",
+    "lore": {
+      "en": "Queen of avalanches, sweeping through enemy hordes like an unrelenting blizzard.",
+      "it": "Regina delle valanghe, investe tutti i nemici come una tormenta innevata.",
+      "fr": "Reine des avalanches, balayant les hordes ennemies telle une tempête de neige.",
+      "de": "Königin der Lawinen, die feindliche Horden wie ein unerbittlicher Schneesturm überrollt."
+    },
     "burst": {
-      "name": "Valanga infinita",
-      "description": "Attacca tutti i nemici infliggendo grossi danni.",
+      "name": {
+        "en": "Infinite Avalanche",
+        "it": "Valanga infinita",
+        "fr": "Avalanche Infinie",
+        "de": "Endlose Lawine"
+      },
+      "description": {
+        "en": "Engulfs all enemies in snow and ice, dealing severe damage.",
+        "it": "Attacca tutti i nemici infliggendo grossi danni.",
+        "fr": "Attaque tous les ennemis en infligeant d'immenses dégâts.",
+        "de": "Trifft alle Feinde mit Eis und Schnee und verursacht schweren Schaden."
+      },
       "damageMultiplier": 1.6,
       "gaugeCost": 60
     },
-    "defaultWeapon": "Stivali Leggeri"
+    "defaultWeapon": "Lancia Glaciale"
   },
   {
     "id": "unit_027",
@@ -131,7 +231,12 @@
     "fullName": "Marin",
     "element": "WATER",
     "stars": 2,
-    "role": "SUPPORT",
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
     "faction": "enemy",
     "spriteUrl": "games/narm-wars/assets/unit_027.png",
     "baseStats": {
@@ -140,23 +245,43 @@
       "defense": 170,
       "speed": 170
     },
-    "lore": "Una marinaia amata dal mare, capace di proteggere l'equipaggio con le sue maree.",
+    "lore": {
+      "en": "A sailor favored by the sea, shielding her crew with surging oceanic tides.",
+      "it": "Una marinaia amata dal mare, capace di proteggere l'equipaggio con le sue maree.",
+      "fr": "Une navigatrice chérie des flots, protégeant son équipage grâce aux marées.",
+      "de": "Eine vom Meer gesegnete Seefahrerin, die ihre Gefährten mit Gezeitenwellen beschützt."
+    },
     "burst": {
-      "name": "Marea Protettiva",
-      "description": "Innalza una marea che avvolge gli alleati, aumentandone la difesa.",
+      "name": {
+        "en": "Protective Tide",
+        "it": "Marea Protettiva",
+        "fr": "Marée Protectrice",
+        "de": "Schützende Flut"
+      },
+      "description": {
+        "en": "Summons a tidal shield around allies, increasing defense.",
+        "it": "Innalza una marea che avvolge gli alleati, aumentandone la difesa.",
+        "fr": "Élève une marée qui entoure les alliés et augmente leur défense.",
+        "de": "Beschwört eine schützende Welle, welche die Verteidigung der Gruppe erhöht."
+      },
       "damageMultiplier": 1.2,
       "gaugeCost": 40
     },
-    "defaultWeapon": "Scudo di Ferro"
+    "defaultWeapon": "Ancora d'Acciaio"
   },
   {
     "id": "unit_026_evo",
-    "displayNo": "026_evo",
+    "displayNo": "026",
     "name": "Kindra",
     "fullName": "Kindra Incandescente",
     "element": "FIRE",
     "stars": 3,
-    "role": "SUPPORT",
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
     "faction": "enemy",
     "spriteUrl": "games/narm-wars/assets/unit_026_evo.png",
     "baseStats": {
@@ -165,14 +290,29 @@
       "defense": 160,
       "speed": 180
     },
-    "lore": "Un giovane sciamano che ha manifestato tutto il suo spirito ardente.",
+    "lore": {
+      "en": "A passionate young shaman who has fully awakened his blazing inner flame.",
+      "it": "Un giovane sciamano che ha manifestato tutto il suo spirito ardente.",
+      "fr": "Un jeune chaman ayant pleinement éveillé la puissance de son esprit ardent.",
+      "de": "Ein junger Schamane, der das volle Potenzial seiner feurigen Seele entfesselt hat."
+    },
     "burst": {
-      "name": "Vampata Coraggiosa",
-      "description": "Una vampata di calore che infonde coraggio, aumentando di molto l'attacco degli alleati.",
+      "name": {
+        "en": "Courageous Blaze",
+        "it": "Vampata Coraggiosa",
+        "fr": "Flambée Courageuse",
+        "de": "Mutige Glutwelle"
+      },
+      "description": {
+        "en": "A surge of searing heat that greatly boosts all allies' attack.",
+        "it": "Una vampata di calore che infonde coraggio, aumentando di molto l'attacco degli alleati.",
+        "fr": "Une vague de chaleur ardente qui augmente grandement l'attaque des alliés.",
+        "de": "Eine feurige Hitzewelle, die den Angriff aller Verbündeten stark erhöht."
+      },
       "damageMultiplier": 1.4,
       "gaugeCost": 50
     },
-    "defaultWeapon": "Balestra da Guerra"
+    "defaultWeapon": "Bastone Fiammeggiante"
   },
   {
     "id": "unit_046",
@@ -181,7 +321,12 @@
     "fullName": "Rebecka",
     "element": "EARTH",
     "stars": 3,
-    "role": "ATTACKER",
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
     "faction": "enemy",
     "spriteUrl": "games/narm-wars/assets/unit_046.png",
     "baseStats": {
@@ -190,14 +335,29 @@
       "defense": 150,
       "speed": 210
     },
-    "lore": "Combattente boschiva che ha addestrato i suoi pugni fino a farli diventare duri come radici pietrificate.",
+    "lore": {
+      "en": "A woodland martial artist who hardened her fists into petrified root-like bludgeons.",
+      "it": "Combattente boschiva che ha addestrato i suoi pugni fino a farli diventare duri come radici pietrificate.",
+      "fr": "Combattante des bois ayant durci ses poings jusqu'à les rendre solides comme des racines pétrifiées.",
+      "de": "Eine Waldkämpferin, deren Fäuste so hart und unnachgiebig wie versteinertes Wurzelholz sind."
+    },
     "burst": {
-      "name": "Pugno di Radice",
-      "description": "Scatena una raffica di colpi rinforzati da radici di pietra.",
+      "name": {
+        "en": "Root Fist",
+        "it": "Pugno di Radice",
+        "fr": "Poing de Racine",
+        "de": "Wurzelfaust"
+      },
+      "description": {
+        "en": "Unleashes a rapid barrage of strikes reinforced by petrified stone roots.",
+        "it": "Scatena una raffica di colpi rinforzati da radici di pietra.",
+        "fr": "Déchaîne une rafale de frappes renforcées par des racines de pierre.",
+        "de": "Entfesselt eine Serie verheerender Hiebe, gestärkt durch uraltes Steinwurzelwerk."
+      },
       "damageMultiplier": 2.3,
       "gaugeCost": 45
     },
-    "defaultWeapon": "Corazza dei Veterani"
+    "defaultWeapon": "Guantoni di Quercia"
   },
   {
     "id": "unit_030",
@@ -206,7 +366,12 @@
     "fullName": "Thessaly",
     "element": "LIGHT",
     "stars": 4,
-    "role": "SUPPORT",
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
     "faction": "enemy",
     "spriteUrl": "games/narm-wars/assets/unit_030.png",
     "baseStats": {
@@ -215,14 +380,29 @@
       "defense": 210,
       "speed": 210
     },
-    "lore": "Somma sacerdotessa il cui canto sacro risveglia il pieno potenziale degli alleati.",
+    "lore": {
+      "en": "High priestess whose sacred hymnal awakens the true inner potential of her allies.",
+      "it": "Somma sacerdotessa il cui canto sacro risveglia il pieno potenziale degli alleati.",
+      "fr": "Grande prêtresse dont le chant sacré réveille le plein potentiel de ses compagnons.",
+      "de": "Hohepriesterin, deren heiliger Gesang das verborgene Potenzial ihrer Verbündeten weckt."
+    },
     "burst": {
-      "name": "Coro Celeste",
-      "description": "Un coro celestiale che aumenta attacco e velocità di tutti gli alleati.",
+      "name": {
+        "en": "Celestial Chorus",
+        "it": "Coro Celeste",
+        "fr": "Chœur Céleste",
+        "de": "Himmlischer Chor"
+      },
+      "description": {
+        "en": "A divine choral harmony that raises attack and speed for all allies.",
+        "it": "Un coro celestiale che aumenta attacco e velocità di tutti gli alleati.",
+        "fr": "Un chant céleste augmentant l'attaque et la vitesse de tous les alliés.",
+        "de": "Ein sakraler Chorgesang, der Angriff und Tempo der Gefährten anhebt."
+      },
       "damageMultiplier": 1.7,
       "gaugeCost": 50
     },
-    "defaultWeapon": "Anello Vitale"
+    "defaultWeapon": "Scettro Solare"
   },
   {
     "id": "unit_050",
@@ -231,7 +411,12 @@
     "fullName": "Dlaur",
     "element": "DARK",
     "stars": 4,
-    "role": "ATTACKER",
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
     "faction": "enemy",
     "spriteUrl": "games/narm-wars/assets/unit_050.png",
     "baseStats": {
@@ -240,13 +425,478 @@
       "defense": 170,
       "speed": 120
     },
-    "lore": "Un vampiro risvegliatosi da poco, pronto a dominare il mondo.",
+    "lore": {
+      "en": "A recently reawakened vampire noble prepared to conquer the mortal realm.",
+      "it": "Un vampiro risvegliatosi da poco, pronto a dominare il mondo.",
+      "fr": "Un vampire tout juste réveillé, prêt à asservir le monde des mortels.",
+      "de": "Ein kürzlich erwachter Vampirfürst, bereit, die sterbliche Welt zu unterwerfen."
+    },
     "burst": {
-      "name": "Falciata del vampiro",
-      "description": "Attacca tutti gli avversari e diminuisce il loro attacco.",
+      "name": {
+        "en": "Vampiric Scythe",
+        "it": "Falciata del vampiro",
+        "fr": "Fauchage Vampirique",
+        "de": "Vampirsense"
+      },
+      "description": {
+        "en": "Reaps across all enemy lines and weakens their physical attack power.",
+        "it": "Attacca tutti gli avversari e diminuisce il loro attacco.",
+        "fr": "Frappe tous les adversaires et réduit leur puissance d'attaque.",
+        "de": "Mäht durch feindliche Reihen und schwächt deren Angriffskraft."
+      },
       "damageMultiplier": 1.5,
       "gaugeCost": 75
     },
-    "defaultWeapon": "Armatura Massiccia"
+    "defaultWeapon": "Falce Notturna"
+  },
+  {
+    "id": "unit_008",
+    "displayNo": "008",
+    "name": "Bouldra",
+    "fullName": "Bouldra",
+    "element": "EARTH",
+    "stars": 4,
+    "role": {
+      "en": "TANK",
+      "it": "DIFENSORE",
+      "fr": "PROTECTEUR",
+      "de": "VERTEIDIGER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_008.png",
+    "baseStats": {
+      "hp": 3200,
+      "attack": 200,
+      "defense": 440,
+      "speed": 80
+    },
+    "lore": {
+      "en": "Mountain giantess whose colossal shield was never breached. An occasional colosseum competitor.",
+      "it": "Una gigantessa della montagna il cui scudo non è mai stato sfondato. Partecipa saltuariamente all'arena dei gladiatori.",
+      "fr": "Géante des montagnes dont le bouclier est impénétrable. Elle combat parfois dans l'arène des gladiateurs.",
+      "de": "Eine Bergriesin, deren gewaltiger Schild unbezwingbar ist. Gelegentliche Kämpferin in der Gladiatorenarena."
+    },
+    "burst": {
+      "name": {
+        "en": "Living Fortress",
+        "it": "Fortezza Vivente",
+        "fr": "Forteresse Vivante",
+        "de": "Lebende Festung"
+      },
+      "description": {
+        "en": "Intercepts and absorbs all incoming attacks on behalf of allies.",
+        "it": "Assorbe i colpi al posto degli alleati per un turno.",
+        "fr": "Absorbe les coups à la place de ses alliés pendant un tour.",
+        "de": "Fängt alle Angriffe auf ihre Verbündeten für eine Runde vollständig ab."
+      },
+      "damageMultiplier": 1.8,
+      "gaugeCost": 50
+    },
+    "defaultWeapon": "Scudo di Granito"
+  },
+  {
+    "id": "unit_010",
+    "displayNo": "010",
+    "name": "Vexis",
+    "fullName": "Vexis",
+    "element": "DARK",
+    "stars": 5,
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_010.png",
+    "baseStats": {
+      "hp": 2100,
+      "attack": 480,
+      "defense": 200,
+      "speed": 280
+    },
+    "lore": {
+      "en": "The Dark Legend. Rumored to have crushed an entire army alone. Former king of the gladiators arena.",
+      "it": "La leggenda nera. Si dice che Vexis abbia affrontato da solo un intero esercito. In passato era il re dell'arena dei gladiatori.",
+      "fr": "La légende noire. Il aurait terrassé une armée entière seul. Ancien roi de l'arène des gladiateurs.",
+      "de": "Die schwarze Legende. Soll einst eine Armee im Alleingang besiegt haben. Ehemaliger König der Gladiatorenarena."
+    },
+    "burst": {
+      "name": {
+        "en": "Total Eclipse",
+        "it": "Eclipse Totale",
+        "fr": "Éclipse Totale",
+        "de": "Totale Finsternis"
+      },
+      "description": {
+        "en": "Plunges the battlefield into abyss and inflicts cataclysmic damage.",
+        "it": "Oscura il campo di battaglia e infligge danni massicci a tutti i nemici.",
+        "fr": "Plonge l'arène dans les ténèbres et inflige des dégâts cataclysmiques.",
+        "de": "Verdunkelt die Arena und fügt allen Gegnern verheerenden Schaden zu."
+      },
+      "damageMultiplier": 3.8,
+      "gaugeCost": 70
+    },
+    "defaultWeapon": "Lama dell'Eclisse"
+  },
+  {
+    "id": "unit_017",
+    "displayNo": "017",
+    "name": "Petra",
+    "fullName": "Petra",
+    "element": "EARTH",
+    "stars": 1,
+    "role": {
+      "en": "HEALER",
+      "it": "GUARITRICE",
+      "fr": "SOIGNEUSE",
+      "de": "HEILERIN"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_017.png",
+    "baseStats": {
+      "hp": 800,
+      "attack": 120,
+      "defense": 110,
+      "speed": 140
+    },
+    "lore": {
+      "en": "Herbalist who entangles foes with roots. Her apothecary remedies heal gladiators in the arena infirmary.",
+      "it": "Erborista che intrappola i nemici con radici. Le sue conoscenze le permettono di guarire i combattenti dell'arena dei gladiatori.",
+      "fr": "Herboriste piégeant les ennemis avec des racines. Elle soigne les combattants dans l'infirmerie de l'arène.",
+      "de": "Kräuterkundige, die Wurzeln beschwört. Mit ihrer Heilkunst versorgt sie Gladiatoren im Lazarett der Arena."
+    },
+    "burst": {
+      "name": {
+        "en": "Paralyzing Roots",
+        "it": "Radici paralizzanti",
+        "fr": "Racines Paralysantes",
+        "de": "Lähmende Wurzeln"
+      },
+      "description": {
+        "en": "Deals light damage and wraps target in roots, inflicting paralysis.",
+        "it": "Fa lievi danni ed infligge lo stato paralisi ad un nemico.",
+        "fr": "Inflige des dégâts légers et paralyse l'adversaire sous des ronces.",
+        "de": "Verursacht leichten Schaden und fesselt den Feind mit lähmendem Wurzelwerk."
+      },
+      "damageMultiplier": 1.2,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Borsa d'Erbe"
+  },
+  {
+    "id": "unit_023",
+    "displayNo": "023",
+    "name": "Bram",
+    "fullName": "Bram",
+    "element": "FIRE",
+    "stars": 1,
+    "role": {
+      "en": "TANK",
+      "it": "DIFENSORE",
+      "fr": "PROTECTEUR",
+      "de": "VERTEIDIGER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_023.png",
+    "baseStats": {
+      "hp": 1000,
+      "attack": 120,
+      "defense": 140,
+      "speed": 120
+    },
+    "lore": {
+      "en": "A blacksmith cyborg clad in red-hot armor, determined to crown himself the new arena king.",
+      "it": "Fabbro trasformato in cyborg con un'armatura arroventata, vuole diventare il nuovo re dell'arena dei gladiatori.",
+      "fr": "Forgeron cyborg à l'armure incandescente, rêvant de devenir le nouveau roi de l'arène.",
+      "de": "Ein kybernetischer Schmied mit glühender Rüstung, der neuer König der Gladiatorenarena werden will."
+    },
+    "burst": {
+      "name": {
+        "en": "Flaming Aegis",
+        "it": "Scudo fiammante",
+        "fr": "Bouclier Flamboyant",
+        "de": "Flammenschild"
+      },
+      "description": {
+        "en": "Discharges blazing bursts from his armor to shield and counterattack.",
+        "it": "Protegge gli alleati facendo fuoriuscire fiamme dall'armatura.",
+        "fr": "Protège ses alliés en expulsant des flammes brûlantes de son armure.",
+        "de": "Schützt Verbündete mit einer lodernden Feueraura aus seiner Rüstung."
+      },
+      "damageMultiplier": 1.2,
+      "gaugeCost": 35
+    },
+    "defaultWeapon": "Maglio Rovente"
+  },
+  {
+    "id": "unit_043",
+    "displayNo": "043",
+    "name": "Aurelia",
+    "fullName": "Aurelia",
+    "element": "EARTH",
+    "stars": 2,
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_043.png",
+    "baseStats": {
+      "hp": 1000,
+      "attack": 220,
+      "defense": 130,
+      "speed": 190
+    },
+    "lore": {
+      "en": "A young martial brawler channeling seismic force into bare knuckles. A crowd favorite in the arena.",
+      "it": "Una giovane lottatrice che ha imparato a incanalare la forza della terra nei propri pugni. Una delle favorite dell'arena dei gladiatori.",
+      "fr": "Jeune pugiliste canalisant la puissance de la terre dans ses poings. Grande favorite des spectateurs de l'arène.",
+      "de": "Eine junge Kämpferin, die Erdkraft in bloße Fäuste leitet. Ein absoluter Publikumsliebling der Arena."
+    },
+    "burst": {
+      "name": {
+        "en": "Telluric Strike",
+        "it": "Pugno Tellurico",
+        "fr": "Frappe Tellurique",
+        "de": "Erdbebenstoß"
+      },
+      "description": {
+        "en": "Unleashes a barrage of seismic punches shattering enemy defenses.",
+        "it": "Scatena una raffica di colpi rinforzati dalla forza della terra.",
+        "fr": "Déchaîne une rafale de coups surpuissants infusés de puissance tellurique.",
+        "de": "Entfesselt eine verheerende Schlagserie mit seismischer Erschütterung."
+      },
+      "damageMultiplier": 2.1,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Nocche Telluriche"
+  },
+  {
+    "id": "unit_054",
+    "displayNo": "054",
+    "name": "Alo",
+    "fullName": "Alo",
+    "element": "LIGHT",
+    "stars": 3,
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_054.png",
+    "baseStats": {
+      "hp": 1400,
+      "attack": 180,
+      "defense": 170,
+      "speed": 120
+    },
+    "lore": {
+      "en": "Weaponsmith forging dazzling radiant gear. Personally road-tests his masterworks in the gladiators arena.",
+      "it": "Fabbro che forgia armi e armature abbaglianti per difendere la sua città. Le testa personalmente nell'arena dei gladiatori.",
+      "fr": "Forgeron concevant des armes et armures éclatantes. Il les teste lui-même dans l'arène des gladiateurs.",
+      "de": "Ein Meisterschmied strahlender Rüstungen. Er testet seine Werke höchstpersönlich in der Gladiatorenarena."
+    },
+    "burst": {
+      "name": {
+        "en": "Blinding Hammer",
+        "it": "Martello accecante",
+        "fr": "Marteau Aveuglant",
+        "de": "Blendender Hammer"
+      },
+      "description": {
+        "en": "Strikes with radiance, inflicting heavy damage and reducing enemy speed.",
+        "it": "Infligge grandi danni e riduce la velocità del nemico con il numero più alto di HP.",
+        "fr": "Frappe d'une lumière aveuglante, réduisant fortement la vitesse ennemie.",
+        "de": "Schlägt mit gleißendem Licht zu und senkt das Tempo des Ziels spürbar."
+      },
+      "damageMultiplier": 1.4,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Martello Radioso"
+  },
+  {
+    "id": "unit_056",
+    "displayNo": "056",
+    "name": "Tigris",
+    "fullName": "Tigris",
+    "element": "LIGHT",
+    "stars": 2,
+    "role": {
+      "en": "TANK",
+      "it": "DIFENSORE",
+      "fr": "PROTECTEUR",
+      "de": "VERTEIDIGER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_056.png",
+    "baseStats": {
+      "hp": 1300,
+      "attack": 140,
+      "defense": 180,
+      "speed": 135
+    },
+    "lore": {
+      "en": "A proud survivor of an ancient Narm race, father of Khao. Widely feared as the beast of the gladiators arena.",
+      "it": "Uno degli ultimi sopravvissuti di un'antica razza di Narm, padre di Khao. Noto a tutti come la bestia dell'arena dei gladiatori.",
+      "fr": "Fier survivant d'une ancienne race de Narm, père de Khao. Surnommé la bête de l'arène des gladiateurs.",
+      "de": "Einer der letzten Überlebenden der uralten Narm-Rasse, Vater von Khao. Bekannt als die Bestie der Gladiatorenarena."
+    },
+    "burst": {
+      "name": {
+        "en": "Feline Ward",
+        "it": "Scudo Felino",
+        "fr": "Garde Féline",
+        "de": "Katzenwacht"
+      },
+      "description": {
+        "en": "Dramatically boosts the physical armor of the most vulnerable ally.",
+        "it": "Aumenta di molto la difesa dell'alleato con gli HP più bassi.",
+        "fr": "Augmente considérablement la défense de l'allié le plus affaibli.",
+        "de": "Erhöht drastisch die Abwehr des gefährdetsten Mitglieds der Gruppe."
+      },
+      "damageMultiplier": 1.2,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Scudo Felino Antico"
+  },
+  {
+    "id": "unit_062",
+    "displayNo": "062",
+    "name": "Tom",
+    "fullName": "Tom",
+    "element": "FIRE",
+    "stars": 3,
+    "role": {
+      "en": "TANK",
+      "it": "DIFENSORE",
+      "fr": "PROTECTEUR",
+      "de": "VERTEIDIGER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_062.png",
+    "baseStats": {
+      "hp": 1600,
+      "attack": 140,
+      "defense": 170,
+      "speed": 120
+    },
+    "lore": {
+      "en": "A stalwart gladiator warrior forged in the arena sands, lifelong rival of Dan.",
+      "it": "Guerriero forgiato nell'arena dei gladiatori, rivale di Dan.",
+      "fr": "Guerrier endurci par les combats de l'arène des gladiateurs, grand rival de Dan.",
+      "de": "Ein im Sand der Gladiatorenarena gestählter Krieger und erbitterter Rivale von Dan."
+    },
+    "burst": {
+      "name": {
+        "en": "Defensive Punch",
+        "it": "Pugno difensivo",
+        "fr": "Coup Défensif",
+        "de": "Abwehrhieb"
+      },
+      "description": {
+        "en": "Strikes an adversary while reinforcing his personal defensive posture.",
+        "it": "Infligge danni ad un nemico ed incrementa la propria difesa.",
+        "fr": "Frappe un adversaire tout en renforçant considérablement sa propre défense.",
+        "de": "Trifft den Gegner und stärkt gleichzeitig die eigene Verteidigungsposition."
+      },
+      "damageMultiplier": 1.2,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Parabraccio d'Acciaio"
+  },
+  {
+    "id": "unit_063",
+    "displayNo": "063",
+    "name": "Dan",
+    "fullName": "Dan",
+    "element": "FIRE",
+    "stars": 3,
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_063.png",
+    "baseStats": {
+      "hp": 1300,
+      "attack": 160,
+      "defense": 110,
+      "speed": 120
+    },
+    "lore": {
+      "en": "Fierce gladiator fighter who, alongside Tom, seeks to dethrone the reigning Queen of Gladiators.",
+      "it": "Guerriero forgiato nell'arena dei gladiatori, assieme a Tom cerca di sconfiggere la regina dei gladiatori.",
+      "fr": "Gladiateur féroce qui tente, aux côtés de Tom, de détrôner la reine des gladiateurs.",
+      "de": "Unbändiger Gladiatorkämpfer, der gemeinsam mit Tom versucht, die amtierende Gladiatorenkönigin zu stürzen."
+    },
+    "burst": {
+      "name": {
+        "en": "Swift Strike",
+        "it": "Pugno veloce",
+        "fr": "Poing Éclair",
+        "de": "Schnellschlag"
+      },
+      "description": {
+        "en": "Strikes an enemy with blinding speed while increasing his own movement tempo.",
+        "it": "Infligge danni ad un nemico ed incrementa la propria velocità.",
+        "fr": "Assène un coup rapide à l'ennemi tout en augmentant sa propre vitesse.",
+        "de": "Fügt dem Ziel Schaden zu und steigert spürbar das eigene Kampftempo."
+      },
+      "damageMultiplier": 1.2,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Pugnale Ardente"
+  },
+  {
+    "id": "unit_064",
+    "displayNo": "064",
+    "name": "Qin",
+    "fullName": "Qin",
+    "element": "FIRE",
+    "stars": 5,
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
+    "faction": "gladiator",
+    "spriteUrl": "games/narm-wars/assets/unit_064.png",
+    "baseStats": {
+      "hp": 2000,
+      "attack": 200,
+      "defense": 170,
+      "speed": 150
+    },
+    "lore": {
+      "en": "The Queen of Gladiators. The undisputed sovereign and strongest combatant in the arena.",
+      "it": "La regina dei gladiatori. La lottatrice più forte dell'arena.",
+      "fr": "La Reine des Gladiateurs. La souveraine incontestée et la plus puissante guerrière de l'arène.",
+      "de": "Die Königin der Gladiatoren. Die unangefochtene Herrscherin und stärkste Kämpferin der Arena."
+    },
+    "burst": {
+      "name": {
+        "en": "Devastating Fist",
+        "it": "Pugno devastante",
+        "fr": "Poing Dévastateur",
+        "de": "Vernichtungsschlag"
+      },
+      "description": {
+        "en": "Pounds the target with sovereign fury, boosting own attack, defense, and speed.",
+        "it": "Infligge danni ad un nemico ed incrementa la propria difesa, velocità e attacco.",
+        "fr": "Frappe avec fureur tout en augmentant sa défense, son attaque et sa vitesse.",
+        "de": "Trifft das Ziel verheerend und steigert eigenen Angriff, Abwehr und Tempo."
+      },
+      "damageMultiplier": 1.7,
+      "gaugeCost": 70
+    },
+    "defaultWeapon": "Scettro della Corona"
   }
 ]

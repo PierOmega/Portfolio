@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "unit_001",
+    "name": "Solarus",
+    "element": "fire",
+    "stars": 3,
+    "role": "attacker",
+    "lore": "Un guerriero forgiato dal sole, combatte come un leone e trasforma ogni colpo in fiamme purificatrici.",
+    "spriteAssetPath": "assets/images/units/unit_001.png",
+    "nextEvolutionId": "unit_001_evo",
+    "baseStats": { "hp": 1200, "attack": 280, "defense": 140, "speed": 180 },
+    "burst": {
+      "name": "Colpo Solare",
+      "description": "Scatena un'esplosione solare che brucia i nemici.",
+      "damageMultiplier": 2.5,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_001_evo",
+    "name": "Solarus Ardente",
+    "element": "fire",
+    "stars": 4,
+    "role": "attacker",
+    "lore": "L'evoluzione di Solarus. La sua fiamma ruggente ora consuma persino il buio.",
+    "spriteAssetPath": "assets/images/units/unit_001_evo.tres",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1800, "attack": 390, "defense": 180, "speed": 210 },
+    "burst": {
+      "name": "Nova Solare",
+      "description": "Un'esplosione che colpisce tutti i nemici presenti.",
+      "damageMultiplier": 3.0,
+      "gaugeCost": 60
+    }
+  },
+  {
+    "id": "unit_002",
+    "name": "Aquanis",
+    "element": "water",
+    "stars": 3,
+    "role": "healer",
+    "lore": "La sacerdotessa del mare che guarisce con la forza delle maree.",
+    "spriteAssetPath": "assets/images/units/unit_002.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1500, "attack": 180, "defense": 210, "speed": 160 },
+    "burst": {
+      "name": "Onda Curativa",
+      "description": "Cura l'unità con i punti HP più bassi del party.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_003",
+    "name": "Terrox",
+    "element": "earth",
+    "stars": 2,
+    "role": "tank",
+    "lore": "Un colosso di pietra che non ha mai ceduto un passo in battaglia.",
+    "spriteAssetPath": "assets/images/units/unit_003.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 2400, "attack": 160, "defense": 350, "speed": 90 },
+    "burst": {
+      "name": "Muro di Roccia",
+      "description": "Si trasforma in un bastione, aumentando la sua difesa.",
+      "damageMultiplier": 1.4,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_004",
+    "name": "Luminara",
+    "element": "light",
+    "stars": 5,
+    "role": "support",
+    "lore": "La benedizione di Luminara si dice possa cambiare il destino di interi regni.",
+    "spriteAssetPath": "assets/images/units/unit_004.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1600, "attack": 240, "defense": 240, "speed": 220 },
+    "burst": {
+      "name": "Luce Divina",
+      "description": "Amplifica i poteri alleati e infligge danno sacro.",
+      "damageMultiplier": 2.8,
+      "gaugeCost": 55
+    }
+  },
+  {
+    "id": "unit_005",
+    "name": "Darkael",
+    "element": "dark",
+    "stars": 5,
+    "role": "debuffer",
+    "lore": "Uno spettro che ruba la forza vitale dei nemici trasformandola in tenebra.",
+    "spriteAssetPath": "assets/images/units/unit_005.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1400, "attack": 310, "defense": 160, "speed": 250 },
+    "burst": {
+      "name": "Mietitore d'Anime",
+      "description": "Indebolisce i nemici e devia parte del danno ai propri HP.",
+      "damageMultiplier": 2.6,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_006",
+    "name": "Ignis",
+    "element": "fire",
+    "stars": 1,
+    "role": "attacker",
+    "lore": "Un giovane soldato con una scintilla di potere nascosta.",
+    "spriteAssetPath": "assets/images/units/unit_006.png",
+    "nextEvolutionId": "unit_006_evo",
+    "baseStats": { "hp": 800, "attack": 190, "defense": 100, "speed": 140 },
+    "burst": {
+      "name": "Fiamma Viva",
+      "description": "Attacco potenziato dal fuoco interiore.",
+      "damageMultiplier": 2.0,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_006_evo",
+    "name": "Ignis Potenziato",
+    "element": "fire",
+    "stars": 4,
+    "role": "attacker",
+    "lore": "Un giovane soldato che ha tirato fuori il suo potenziale nascosto.",
+    "spriteAssetPath": "assets/images/units/unit_006_evo.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1600, "attack": 370, "defense": 160, "speed": 210 },
+    "burst": {
+      "name": "Fiamma Elettrizzante",
+      "description": "Attacco potenziato dal fuoco elettrico.",
+      "damageMultiplier": 2.5,
+      "gaugeCost": 55
+    }
+  },
+  {
+    "id": "unit_007",
+    "name": "Maren",
+    "element": "water",
+    "stars": 2,
+    "role": "attacker",
+    "lore": "Un corsaro del mare del nord, veloce come la corrente.",
+    "spriteAssetPath": "assets/images/units/unit_007.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 950, "attack": 230, "defense": 110, "speed": 200 },
+    "burst": {
+      "name": "Torrente Affilato",
+      "description": "Una raffica di colpi veloci come onde.",
+      "damageMultiplier": 2.2,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_008",
+    "name": "Bouldra",
+    "element": "earth",
+    "stars": 4,
+    "role": "tank",
+    "lore": "Una gigantessa della montagna il cui scudo non è mai stato sfondato. Partecipa saltuariamente all'arena dei gladiatori.",
+    "spriteAssetPath": "assets/images/units/unit_008.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 3200, "attack": 200, "defense": 440, "speed": 80 },
+    "burst": {
+      "name": "Fortezza Vivente",
+      "description": "Assorbe i colpi al posto degli alleati per un turno.",
+      "damageMultiplier": 1.8,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_009",
+    "name": "Solace",
+    "element": "light",
+    "stars": 2,
+    "role": "healer",
+    "lore": "Un monaco errante che cura i feriti con erbe sacre e preghiere.",
+    "spriteAssetPath": "assets/images/units/unit_009.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1100, "attack": 130, "defense": 190, "speed": 170 },
+    "burst": {
+      "name": "Grazia Sacra",
+      "description": "Cura il party e rimuove uno stato alterato.",
+      "damageMultiplier": 1.0,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_010",
+    "name": "Vexis",
+    "element": "dark",
+    "stars": 5,
+    "role": "attacker",
+    "lore": "La leggenda nera. Si dice che Vexis abbia affrontato da solo un intero esercito. In passato era il re dell'arena dei gladiatori. ",
+    "spriteAssetPath": "assets/images/units/unit_010.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 2100, "attack": 480, "defense": 200, "speed": 280 },
+    "burst": {
+      "name": "Eclipse Totale",
+      "description": "Oscura il campo di battaglia e infligge danni massicci a tutti i nemici.",
+      "damageMultiplier": 3.8,
+      "gaugeCost": 70
+    }
+  },
+  {
+    "id": "unit_011",
+    "name": "Cindra",
+    "element": "fire",
+    "stars": 4,
+    "role": "debuffer",
+    "lore": "Una danzatrice del fuoco che affascina i nemici prima di bruciarli.",
+    "spriteAssetPath": "assets/images/units/unit_011.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 300, "defense": 150, "speed": 230 },
+    "burst": {
+      "name": "Danza della Brace",
+      "description": "Riduce l'attacco nemico e infligge bruciatura.",
+      "damageMultiplier": 2.4,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_012",
+    "name": "Rook",
+    "element": "fire",
+    "stars": 1,
+    "role": "attacker",
+    "lore": "Giovane recluta con una scintilla interiore ancora acerba.",
+    "spriteAssetPath": "assets/images/units/unit_012.png",
+    "nextEvolutionId": "unit_012_evo",
+    "baseStats": { "hp": 700, "attack": 150, "defense": 100, "speed": 140 },
+    "burst": {
+      "name": "Scintilla",
+      "description": "Attacco di fuoco molto semplice.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 30
+    }
+  },
+  {
+    "id": "unit_012_evo",
+    "name": "Fiery Rook",
+    "element": "fire",
+    "stars": 5,
+    "role": "attacker",
+    "lore": "Giovane recluta che ha fatto esplodere il suo potere sopito.",
+    "spriteAssetPath": "assets/images/units/unit_012_evo.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1700, "attack": 250, "defense": 300, "speed": 240 },
+    "burst": {
+      "name": "Scintilla esplosiva",
+      "description": "Attacco fiammata esplosiva.",
+      "damageMultiplier": 3.2,
+      "gaugeCost": 70
+    }
+  },
+  {
+    "id": "unit_013",
+    "name": "Ember",
+    "element": "fire",
+    "stars": 2,
+    "role": "debuffer",
+    "lore": "Uno spiritello di brace che imprime marchi ardenti su chiunque osi avvicinarsi.",
+    "spriteAssetPath": "assets/images/units/unit_013.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 900, "attack": 180, "defense": 110, "speed": 190 },
+    "burst": {
+      "name": "Marchio di Cenere",
+      "description": "Imprime un marchio di cenere sul nemico, riducendone la difesa nel tempo.",
+      "damageMultiplier": 1.5,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_014",
+    "name": "Torv",
+    "element": "earth",
+    "stars": 1,
+    "role": "tank",
+    "lore": "Golem corazzato di roccia grezza.",
+    "spriteAssetPath": "assets/images/units/unit_014.png",
+    "nextEvolutionId": "unit_014_evo",
+    "baseStats": { "hp": 1000, "attack": 110, "defense": 140, "speed": 90 },
+    "burst": {
+      "name": "Muro cadente",
+      "description": "Innalza una piccola barriera rocciosa.",
+      "damageMultiplier": 1.1,
+      "gaugeCost": 30
+    }
+  },
+  {
+    "id": "unit_014_evo",
+    "name": "Torv Risvegliato",
+    "element": "earth",
+    "stars": 2,
+    "role": "tank",
+    "lore": "Golem corazzato di roccia grezza, fuso con un suo simile.",
+    "spriteAssetPath": "assets/images/units/unit_014_evo.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 120, "defense": 160, "speed": 90 },
+    "burst": {
+      "name": "Muro cadente doppio",
+      "description": "Innalza due piccole barriere rocciose.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 30
+    }
+  },
+  {
+    "id": "unit_015",
+    "name": "Nima",
+    "element": "water",
+    "stars": 1,
+    "role": "healer",
+    "lore": "Sorella minore di Acquanis, apprendista guaritrice dei porti che sogna di diventare come sua sorella.",
+    "spriteAssetPath": "assets/images/units/unit_015.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 800, "attack": 110, "defense": 120, "speed": 140 },
+    "burst": {
+      "name": "Lieve Brezza Curativa",
+      "description": "Cura l'unità con i punti HP più bassi del party.",
+      "damageMultiplier": 1.0,
+      "gaugeCost": 35
+    }
+  },
+  {
+    "id": "unit_016",
+    "name": "Ondine",
+    "element": "water",
+    "stars": 2,
+    "role": "debuffer",
+    "lore": "Uno spirito d'acqua capace di intrappolare i nemici in vortici rallentanti.",
+    "spriteAssetPath": "assets/images/units/unit_016.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1000, "attack": 150, "defense": 150, "speed": 170 },
+    "burst": {
+      "name": "Corrente Vincolante",
+      "description": "Avvolge il nemico in una corrente che ne rallenta i movimenti.",
+      "damageMultiplier": 1.4,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_017",
+    "name": "Petra",
+    "element": "earth",
+    "stars": 1,
+    "role": "debuffer",
+    "lore": "Erborista che intrappola i nemici con radici. Le sue conoscenze le permettono di guarire i combattenti dell'arena dei gladiatori.",
+    "spriteAssetPath": "assets/images/units/unit_017.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 800, "attack": 120, "defense": 110, "speed": 140 },
+    "burst": {
+      "name": "Radici paralizzanti",
+      "description": "Fa lievi danni ed infligge lo stato paralisi ad un nemico.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_018",
+    "name": "Wick",
+    "element": "light",
+    "stars": 1,
+    "role": "support",
+    "lore": "Fratello minore di Solace, spesso scambiato per una ragazza, chierichetto che incanta con piccole benedizioni.",
+    "spriteAssetPath": "assets/images/units/unit_018.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 700, "attack": 110, "defense": 120, "speed": 130 },
+    "burst": {
+      "name": "Piccola benedizione",
+      "description": "Aumenta lievemente la velocità di tutti gli alleati.",
+      "damageMultiplier": 1.0,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_019",
+    "name": "Seren",
+    "element": "light",
+    "stars": 1,
+    "role": "debuffer",
+    "lore": "Giovane novizia del tempio che ha appena imparato a incanalare la luce accecante.",
+    "spriteAssetPath": "assets/images/units/unit_019.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 750, "attack": 130, "defense": 120, "speed": 150 },
+    "burst": {
+      "name": "Bagliore Accecante",
+      "description": "Emette un bagliore che acceca temporaneamente il nemico.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 35
+    }
+  },
+  {
+    "id": "unit_020",
+    "name": "Mira",
+    "element": "light",
+    "stars": 1,
+    "role": "healer",
+    "lore": "Sorella minore di Solace, novizia del tempio, conosce solo cure basilari.",
+    "spriteAssetPath": "assets/images/units/unit_020.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 600, "attack": 90, "defense": 120, "speed": 140 },
+    "burst": {
+      "name": "Primo soccorso",
+      "description": "Cura l'unità con i punti HP più bassi del party.",
+      "damageMultiplier": 1.0,
+      "gaugeCost": 35
+    }
+  },
+  {
+    "id": "unit_021",
+    "name": "Ashen",
+    "element": "dark",
+    "stars": 1,
+    "role": "attacker",
+    "lore": "Piccoli esseri di cenere, nascono dalle città bruciate",
+    "spriteAssetPath": "assets/images/units/unit_021.tres",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 800, "attack": 190, "defense": 100, "speed": 200 },
+    "burst": {
+      "name": "Cenere Velocissima",
+      "description": "Un taglio netto nero e rapidissimo si abbatte sul nemico.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 30
+    }
+  },
+  {
+    "id": "unit_022",
+    "name": "Auren",
+    "element": "light",
+    "stars": 3,
+    "role": "debuffer",
+    "lore": "Sacerdotessa che imprigiona i nemici in fasci di luce pura.",
+    "spriteAssetPath": "assets/images/units/unit_022.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1200, "attack": 190, "defense": 170, "speed": 190 },
+    "burst": {
+      "name": "Catene di Luce",
+      "description": "Intrappola il nemico in catene luminose, riducendone la velocità.",
+      "damageMultiplier": 1.8,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_023",
+    "name": "Bram",
+    "element": "fire",
+    "stars": 1,
+    "role": "tank",
+    "lore": "Fabbro trasformato in cyborg con un'armatura arroventata, vuole diventare il nuovo re dell'arena dei gladiatori.",
+    "spriteAssetPath": "assets/images/units/unit_023.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1000, "attack": 120, "defense": 140, "speed": 120 },
+    "burst": {
+      "name": "Scudo fiammante",
+      "description": "Protegge gli alleati facendo fuoriuscire fiamme dall'armatura.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 35
+    }
+  },
+  {
+    "id": "unit_024",
+    "name": "Sable",
+    "element": "dark",
+    "stars": 2,
+    "role": "debuffer",
+    "lore": "Un'ombra sussurrante che si nutre delle paure più profonde dei nemici.",
+    "spriteAssetPath": "assets/images/units/unit_024.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 950, "attack": 200, "defense": 130, "speed": 210 },
+    "burst": {
+      "name": "Sussurro Oscuro",
+      "description": "Sussurra un'antica paura che paralizza il nemico dal terrore.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_025",
+    "name": "Vesk",
+    "element": "dark",
+    "stars": 3,
+    "role": "debuffer",
+    "lore": "Stregone esiliato che scaglia maledizioni per indebolire chiunque lo affronti.",
+    "spriteAssetPath": "assets/images/units/unit_025.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1250, "attack": 230, "defense": 150, "speed": 220 },
+    "burst": {
+      "name": "Maledizione Profonda",
+      "description": "Scaglia una maledizione che indebolisce attacco e difesa dei nemici.",
+      "damageMultiplier": 2,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_026",
+    "name": "Kindra",
+    "element": "fire",
+    "stars": 2,
+    "role": "support",
+    "lore": "Un giovane sciamano che infonde negli alleati il calore del proprio spirito ardente.",
+    "spriteAssetPath": "assets/images/units/unit_026.png",
+    "nextEvolutionId": "unit_026_evo",
+    "baseStats": { "hp": 1000, "attack": 160, "defense": 150, "speed": 180 },
+    "burst": {
+      "name": "Vampata Incoraggiante",
+      "description": "Una vampata di calore che infonde coraggio, aumentando l'attacco degli alleati.",
+      "damageMultiplier": 1.3,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_026_evo",
+    "name": "Kindra Incandescente",
+    "element": "fire",
+    "stars": 3,
+    "role": "support",
+    "lore": "Un giovane sciamano che ha manifestato tutto il suo spirito ardente.",
+    "spriteAssetPath": "assets/images/units/unit_026.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 180, "defense": 160, "speed": 180 },
+    "burst": {
+      "name": "Vampata Coraggiosa",
+      "description": "Una vampata di calore che infonde coraggio, aumentando di molto l'attacco degli alleati.",
+      "damageMultiplier": 1.4,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_027",
+    "name": "Marin",
+    "element": "water",
+    "stars": 2,
+    "role": "support",
+    "lore": "Una marinaia amata dal mare, capace di proteggere l'equipaggio con le sue maree.",
+    "spriteAssetPath": "assets/images/units/unit_027.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1100, "attack": 140, "defense": 170, "speed": 170 },
+    "burst": {
+      "name": "Marea Protettiva",
+      "description": "Innalza una marea che avvolge gli alleati, aumentandone la difesa.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_028",
+    "name": "Liora",
+    "element": "light",
+    "stars": 3,
+    "role": "support",
+    "lore": "Cantastorie itinerante le cui parole risplendono di una luce che ispira i compagni.",
+    "spriteAssetPath": "assets/images/units/unit_028.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 170, "defense": 190, "speed": 200 },
+    "burst": {
+      "name": "Benedizione Solare",
+      "description": "Dona una leggera cura e potenzia l'attacco di tutto il party.",
+      "damageMultiplier": 1.5,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_029",
+    "name": "Corwin",
+    "element": "light",
+    "stars": 2,
+    "role": "support",
+    "lore": "Scudiero del tempio che ha imparato a proiettare barriere di luce per i suoi compagni. In passato combatteva all'arena dei gladiatori.",
+    "spriteAssetPath": "assets/images/units/unit_029.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1050, "attack": 150, "defense": 170, "speed": 190 },
+    "burst": {
+      "name": "Scudo di Luce",
+      "description": "Erige una barriera luminosa che riduce il danno subito dal party.",
+      "damageMultiplier": 1.3,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_030",
+    "name": "Thessaly",
+    "element": "light",
+    "stars": 4,
+    "role": "support",
+    "lore": "Somma sacerdotessa il cui canto sacro risveglia il pieno potenziale degli alleati.",
+    "spriteAssetPath": "assets/images/units/unit_030.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1500, "attack": 200, "defense": 210, "speed": 210 },
+    "burst": {
+      "name": "Coro Celeste",
+      "description": "Un coro celestiale che aumenta attacco e velocità di tutti gli alleati.",
+      "damageMultiplier": 1.7,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_031",
+    "name": "Nyro",
+    "element": "dark",
+    "stars": 2,
+    "role": "healer",
+    "lore": "Necromante scheletro, cura rubando poca vita.",
+    "spriteAssetPath": "assets/images/units/unit_031.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 800, "attack": 110, "defense": 120, "speed": 140 },
+    "burst": {
+      "name": "Piccola estrazione",
+      "description": "Avvolge il nemico nell'oscurità rubando energia vitale.",
+      "damageMultiplier": 1.1,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_032",
+    "name": "Morvane",
+    "element": "dark",
+    "stars": 3,
+    "role": "support",
+    "lore": "Strega che stringe patti d'ombra per rafforzare temporaneamente i propri alleati. Sorella di Vesk.",
+    "spriteAssetPath": "assets/images/units/unit_032.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1200, "attack": 180, "defense": 170, "speed": 200 },
+    "burst": {
+      "name": "Patto d'Ombra",
+      "description": "Stringe un patto oscuro che aumenta l'attacco degli alleati in cambio di HP.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_033",
+    "name": "Pyra",
+    "element": "fire",
+    "stars": 2,
+    "role": "healer",
+    "lore": "Guaritrice che usa le braci del proprio spirito per rimarginare le ferite altrui.",
+    "spriteAssetPath": "assets/images/units/unit_033.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1000, "attack": 130, "defense": 140, "speed": 160 },
+    "burst": {
+      "name": "Brace Curativa",
+      "description": "Le braci del suo spirito curano le ferite degli alleati.",
+      "damageMultiplier": 1,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_034",
+    "name": "Coralie",
+    "element": "water",
+    "stars": 3,
+    "role": "healer",
+    "lore": "Ninfa degli abissi che avvolge i feriti in un caldo abbraccio marino.",
+    "spriteAssetPath": "assets/images/units/unit_034.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 140, "defense": 180, "speed": 170 },
+    "burst": {
+      "name": "Abbraccio dell'Oceano",
+      "description": "Avvolge il party in un abbraccio marino che ne cura le ferite.",
+      "damageMultiplier": 1.1,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_035",
+    "name": "Moss",
+    "element": "earth",
+    "stars": 2,
+    "role": "healer",
+    "lore": "Druido silenzioso che dona la linfa vitale della foresta a chi ne ha bisogno.",
+    "spriteAssetPath": "assets/images/units/unit_035.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1200, "attack": 110, "defense": 170, "speed": 130 },
+    "burst": {
+      "name": "Linfa Vitale",
+      "description": "Dona linfa vitale agli alleati, curandoli e rimuovendo il veleno.",
+      "damageMultiplier": 1,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_036",
+    "name": "Halcyon",
+    "element": "light",
+    "stars": 3,
+    "role": "healer",
+    "lore": "Angelo minore disceso per curare le ferite dei guerrieri sul campo di battaglia.",
+    "spriteAssetPath": "assets/images/units/unit_036.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1250, "attack": 150, "defense": 190, "speed": 190 },
+    "burst": {
+      "name": "Rugiada Sacra",
+      "description": "Una rugiada sacra cura il party e purifica gli stati alterati.",
+      "damageMultiplier": 1.1,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_037",
+    "name": "Malachi",
+    "element": "dark",
+    "stars": 3,
+    "role": "support",
+    "lore": "Stregone che scambia ombre per potere.",
+    "spriteAssetPath": "assets/images/units/unit_037.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 170, "defense": 170, "speed": 200 },
+    "burst": {
+      "name": "AccresciOmbra",
+      "description": "Cattura le ombre per aumentare attacco e difesa dei propri alleati.",
+      "damageMultiplier": 1.8,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_038",
+    "name": "Nyxa",
+    "element": "dark",
+    "stars": 2,
+    "role": "healer",
+    "lore": "Vampira redenta che cura i compagni rubando energia vitale ai nemici.",
+    "spriteAssetPath": "assets/images/units/unit_038.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1050, "attack": 150, "defense": 140, "speed": 180 },
+    "burst": {
+      "name": "Sifone Vitale",
+      "description": "Ruba energia vitale al nemico per curare se stessa.",
+      "damageMultiplier": 1.3,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_039",
+    "name": "Undros",
+    "element": "water",
+    "stars": 3,
+    "role": "tank",
+    "lore": "Guardiano abissale che solleva muraglie d'acqua per proteggere chi gli sta alle spalle.",
+    "spriteAssetPath": "assets/images/units/unit_039.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 2200, "attack": 180, "defense": 340, "speed": 110 },
+    "burst": {
+      "name": "Muraglia Marina",
+      "description": "Solleva una muraglia d'acqua che assorbe parte del danno in arrivo.",
+      "damageMultiplier": 1.5,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_040",
+    "name": "Grimshade",
+    "element": "dark",
+    "stars": 4,
+    "role": "tank",
+    "lore": "Cavaliere corrotto avvolto da un velo di tenebra che confonde chiunque lo affronti.",
+    "spriteAssetPath": "assets/images/units/unit_040.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 2500, "attack": 200, "defense": 370, "speed": 130 },
+    "burst": {
+      "name": "Velo Tenebroso",
+      "description": "Avvolge il campo in un velo oscuro che riduce la precisione nemica e aumenta la propria difesa.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 55
+    }
+  },
+  {
+    "id": "unit_041",
+    "name": "Naida",
+    "element": "water",
+    "stars": 2,
+    "role": "debuffer",
+    "lore": "Piccolo spirito acquatico che crea vortici capaci di confondere i nemici.",
+    "spriteAssetPath": "assets/images/units/unit_041.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 950, "attack": 170, "defense": 140, "speed": 180 },
+    "burst": {
+      "name": "Vortice Confusionario",
+      "description": "Crea un vortice d'acqua che confonde il nemico.",
+      "damageMultiplier": 1.5,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_042",
+    "name": "Kade",
+    "element": "water",
+    "stars": 4,
+    "role": "tank",
+    "lore": "Guardiano di un antico porto, il suo pugno porta nelle cicatrici la promessa di proteggere chiunque gli stia alle spalle.",
+    "spriteAssetPath": "assets/images/units/unit_042.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 2600, "attack": 220, "defense": 400, "speed": 120 },
+    "burst": {
+      "name": "Barriera Radiante Marina",
+      "description": "Erige una barriera di luce acquatica che assorbe parte dei danni in arrivo.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 55
+    }
+  },
+  {
+    "id": "unit_043",
+    "name": "Aurelia",
+    "element": "earth",
+    "stars": 2,
+    "role": "attacker",
+    "lore": "Una giovane lottatrice che ha imparato a incanalare la forza della terra nei propri pugni, senza bisogno di alcuna arma. Una delle favorite dal pubblico dell'arena dei gladiatori.",
+    "spriteAssetPath": "assets/images/units/unit_043.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1000, "attack": 220, "defense": 130, "speed": 190 },
+    "burst": {
+      "name": "Pugno Tellurico",
+      "description": "Scatena una raffica di colpi rinforzati dalla forza della terra.",
+      "damageMultiplier": 2.1,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_044",
+    "name": "Asterina",
+    "element": "water",
+    "stars": 2,
+    "role": "attacker",
+    "lore": "Stella marina umanoide che attacca con magie dalla sua bacchetta",
+    "spriteAssetPath": "assets/images/units/unit_044.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1000, "attack": 200, "defense": 120, "speed": 160 },
+    "burst": {
+      "name": "Magia Stellare",
+      "description": "Lancia una raffica di stelle marine dalla bacchetta.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_045",
+    "name": "Nausicaa",
+    "element": "earth",
+    "stars": 3,
+    "role": "attacker",
+    "lore": "Viene da un altro mondo, ha una brandina per dormire e attaccare i nemici",
+    "spriteAssetPath": "assets/images/units/unit_045.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 200, "defense": 140, "speed": 160 },
+    "burst": {
+      "name": "Sogni d'oro",
+      "description": "Colpisce con forza ed infligge lo stato sonno al nemico.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_046",
+    "name": "Rebecka",
+    "element": "earth",
+    "stars": 3,
+    "role": "attacker",
+    "lore": "Combattente boschiva che ha addestrato i suoi pugni fino a farli diventare duri come radici pietrificate.",
+    "spriteAssetPath": "assets/images/units/unit_046.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1250, "attack": 270, "defense": 150, "speed": 210 },
+    "burst": {
+      "name": "Pugno di Radice",
+      "description": "Scatena una raffica di colpi rinforzati da radici di pietra.",
+      "damageMultiplier": 2.3,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_047",
+    "name": "Eldwyn",
+    "element": "earth",
+    "stars": 4,
+    "role": "attacker",
+    "lore": "Maga dei boschi armato di scettro e scudo, giurata protettrice dei sentieri sacri della foresta.",
+    "spriteAssetPath": "assets/images/units/unit_047.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 2000, "attack": 250, "defense": 280, "speed": 120 },
+    "burst": {
+      "name": "Baluardo Silvano",
+      "description": "Erige uno scudo di corteccia pietrificata, proteggendo gli alleati dai danni in arrivo.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_048",
+    "name": "Sylvareine",
+    "element": "earth",
+    "stars": 5,
+    "role": "support",
+    "lore": "Spirito dei boschi, ha il potere capace di piegare la natura stessa a proprio piacimento.",
+    "spriteAssetPath": "assets/images/units/unit_048.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1600, "attack": 210, "defense": 230, "speed": 210 },
+    "burst": {
+      "name": "Corona di Vigore",
+      "description": "Dona la benedizione dei boschi che aumenta attacco e velocità di tutti gli alleati.",
+      "damageMultiplier": 1.4,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_049",
+    "name": "Germoglio",
+    "element": "earth",
+    "stars": 1,
+    "role": "support",
+    "lore": "Un piccolo germoglio nato dalla terra, fragile all'apparenza ma animato da una sorprendente forza vitale. Le sue radici stanno appena iniziando ad affondare nel terreno.",
+    "spriteAssetPath": "assets/images/units/unit_049.png",
+    "nextEvolutionId": "unit_049_evo",
+    "baseStats": { "hp": 750, "attack": 100, "defense": 130, "speed": 120 },
+    "burst": {
+      "name": "Piccola Rinascita",
+      "description": "Dona una lieve quantità di HP agli alleati.",
+      "damageMultiplier": 1.0,
+      "gaugeCost": 35
+    }
+  },
+  {
+    "id": "unit_049_evo",
+    "name": "Alberello",
+    "element": "earth",
+    "stars": 2,
+    "role": "support",
+    "lore": "Il piccolo germoglio è cresciuto trasformandosi in un giovane albero. Le sue radici più profonde gli permettono di assorbire l'energia della terra e condividerla con i suoi compagni.",
+    "spriteAssetPath": "assets/images/units/unit_049_evo.png",
+    "nextEvolutionId": "unit_049_evo2",
+    "baseStats": { "hp": 1100, "attack": 140, "defense": 170, "speed": 150 },
+    "burst": {
+      "name": "Linfa Curativa",
+      "description": "Cura l'unità con i punti HP più bassi del party.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_049_evo2",
+    "name": "Albero Rigoglioso",
+    "element": "earth",
+    "stars": 3,
+    "role": "support",
+    "lore": "Le sue radici ormai attraversano il terreno in profondità e la sua chioma è diventata rigogliosa. L'energia che assorbe dalla terra viene trasformata in linfa capace di sostenere gli alleati.",
+    "spriteAssetPath": "assets/images/units/unit_049_evo2.png",
+    "nextEvolutionId": "unit_049_evo3",
+    "baseStats": { "hp": 1350, "attack": 170, "defense": 200, "speed": 170 },
+    "burst": {
+      "name": "Linfa Vitale",
+      "description": "Cura gli alleati e rimuove un effetto negativo.",
+      "damageMultiplier": 1.3,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_049_evo3",
+    "name": "Albero Antico",
+    "element": "earth",
+    "stars": 4,
+    "role": "support",
+    "lore": "Dopo molti anni di crescita, l'albero è diventato un antico guardiano della foresta. Le sue radici sono profondamente legate alla terra e la sua presenza trasmette forza e stabilità a chi combatte al suo fianco.",
+    "spriteAssetPath": "assets/images/units/unit_049_evo3.png",
+    "nextEvolutionId": "unit_049_evo4",
+    "baseStats": { "hp": 1600, "attack": 200, "defense": 230, "speed": 190 },
+    "burst": {
+      "name": "Benedizione delle Radici",
+      "description": "Cura il party e aumenta temporaneamente la difesa degli alleati.",
+      "damageMultiplier": 1.5,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_049_evo4",
+    "name": "Spirito della Foresta",
+    "element": "earth",
+    "stars": 5,
+    "role": "support",
+    "lore": "L'albero ha raggiunto la sua forma definitiva, diventando un vero spirito della foresta. La sua coscienza si è fusa con la natura circostante e le sue radici possono rigenerare la terra e la vita stessa.",
+    "spriteAssetPath": "assets/images/units/unit_049_evo4.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1800, "attack": 220, "defense": 260, "speed": 200 },
+    "burst": {
+      "name": "Rinascita della Foresta",
+      "description": "Cura tutti gli alleati, rimuove gli effetti negativi e aumenta temporaneamente la difesa del party.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 55
+    }
+  },
+  {
+    "id": "unit_050",
+    "name": "Dlaur",
+    "element": "dark",
+    "stars": 4,
+    "role": "attacker",
+    "lore": "Un vampiro risvegliatosi da poco, pronto a dominare il mondo.",
+    "spriteAssetPath": "assets/images/units/unit_050.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1750, "attack": 300, "defense": 170, "speed": 120 },
+    "burst": {
+      "name": "Falciata del vampiro",
+      "description": "Attacca tutti gli avversari e diminuisce il loro attacco.",
+      "damageMultiplier": 1.5,
+      "gaugeCost": 75
+    }
+  },
+  {
+    "id": "unit_051",
+    "name": "Fern",
+    "element": "earth",
+    "stars": 2,
+    "role": "attacker",
+    "lore": "La sorella maggiore di una famiglia di arceri della foresta.",
+    "spriteAssetPath": "assets/images/units/unit_051.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1100, "attack": 170, "defense": 150, "speed": 150 },
+    "burst": {
+      "name": "Freccia Radice ",
+      "description": " Scaglia una freccia che contiene la forza della foresta.",
+      "damageMultiplier": 1.3,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_052",
+    "name": "Firn",
+    "element": "earth",
+    "stars": 2,
+    "role": "debuffer",
+    "lore": "Secondogenito della foresta, indebolisce i nemici cosicché sua sorella gli dia il colpo di grazia.",
+    "spriteAssetPath": "assets/images/units/unit_052.png",
+    "nextEvolutionId": "unit_052_evo",
+    "baseStats": { "hp": 1200, "attack": 140, "defense": 160, "speed": 150 },
+    "burst": {
+      "name": "Freccia debilitante",
+      "description": "Riduce l'attacco avversario infliggendo lievi danni.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_052_evo",
+    "name": "Firn incantato",
+    "element": "earth",
+    "stars": 3,
+    "role": "debuffer",
+    "lore": "Il secondogenito è ora in grado di rendere inerme qualsiasi nemico.",
+    "spriteAssetPath": "assets/images/units/unit_052_evo.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1400, "attack": 160, "defense": 170, "speed": 160 },
+    "burst": {
+      "name": "Freccia debilitante finale",
+      "description": "Riduce attacco, difesa e velocità dell'avversario infliggendo lievi danni.",
+      "damageMultiplier": 1.4,
+      "gaugeCost": 50
+    }
+  },
+  {
+    "id": "unit_053",
+    "name": "Forn",
+    "element": "earth",
+    "stars": 2,
+    "role": "support",
+    "lore": "Il fratello più piccolo della famiglia di arceri della foresta Supporta i fratelli curando le loro ferite.",
+    "spriteAssetPath": "assets/images/units/unit_053.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1100, "attack": 140, "defense": 170, "speed": 150 },
+    "burst": {
+      "name": "Freccia Curativa",
+      "description": "Cura le due unità con i punti HP più bassi del party.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_054",
+    "name": "Alo",
+    "element": "light",
+    "stars": 3,
+    "role": "attacker",
+    "lore": "Fabbro che forgia armi e armature abbaglianti per difendere la sua città. Le testa personalmente nell'arena dei gladiatori.",
+    "spriteAssetPath": "assets/images/units/unit_054.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1400, "attack": 180, "defense": 170, "speed": 120 },
+    "burst": {
+      "name": "Martello accecante",
+      "description": "Infligge grandi danni e riduce la velocità del nemico con il numero più alto di HP.",
+      "damageMultiplier": 1.4,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_055",
+    "name": "Khao",
+    "element": "fire",
+    "stars": 1,
+    "role": "attacker",
+    "lore": "Mezza donna mezzo felino, discendente di un'antica razza di Narm.",
+    "spriteAssetPath": "assets/images/units/unit_055.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 900, "attack": 120, "defense": 140, "speed": 160 },
+    "burst": {
+      "name": "Fiamma Felina",
+      "description": "Brucia l'avversario con gli HP più alti e infligge lievi danni.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 35
+    }
+  },
+  {
+    "id": "unit_056",
+    "name": "Tigris",
+    "element": "light",
+    "stars": 2,
+    "role": "tank",
+    "lore": "Uno degli ultimi sopravvissuti di un'antica razza di Narm, è il padre di Khao. Noto a tutti come la bestia dell'arena dei gladiatori.",
+    "spriteAssetPath": "assets/images/units/unit_056.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 140, "defense": 180, "speed": 135 },
+    "burst": {
+      "name": "Scudo Felino",
+      "description": "Aumenta di molto la difesa dell'alleato con gli HP più bassi.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_057",
+    "name": "Aval",
+    "element": "water",
+    "stars": 4,
+    "role": "attacker",
+    "lore": "Regina delle valange, investe tutti i nemici come una tormenta innevata.",
+    "spriteAssetPath": "assets/images/units/unit_057.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1700, "attack": 190, "defense": 170, "speed": 170 },
+    "burst": {
+      "name": "Valanga infinita",
+      "description": "Attacca tutti i nemici infliggendo grossi danni.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 60
+    }
+  },
+  {
+    "id": "unit_058",
+    "name": "William",
+    "element": "dark",
+    "stars": 4,
+    "role": "attacker",
+    "lore": "Principe vanitoso, che porta una creatura nel suo braccio sinistro.",
+    "spriteAssetPath": "assets/images/units/unit_058.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1700, "attack": 190, "defense": 170, "speed": 170 },
+    "burst": {
+      "name": "Mano Rossa",
+      "description": "Attacca un nemico infliggendo grossi danni con elevata probabilità di scottarlo.",
+      "damageMultiplier": 1.6,
+      "gaugeCost": 60
+    }
+  },
+  {
+    "id": "unit_059",
+    "name": "Jain",
+    "element": "water",
+    "stars": 2,
+    "role": "tank",
+    "lore": "Anziano mentore di Kade, ha ancora tanto da insegnare.",
+    "spriteAssetPath": "assets/images/units/unit_059.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 100, "defense": 140, "speed": 90 },
+    "burst": {
+      "name": "Guardia d'acqua",
+      "description": "Aumenta la propria difesa innalzando una barriera d'acqua.",
+      "damageMultiplier": 1.1,
+      "gaugeCost": 25
+    }
+  },
+  {
+    "id": "unit_060",
+    "name": "Swing",
+    "element": "water",
+    "stars": 3,
+    "role": "debuffer",
+    "lore": "Mago da battaglia, un taglio della sua spada avvelena i nemici.",
+    "spriteAssetPath": "assets/images/units/unit_060.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 130, "defense": 130, "speed": 130 },
+    "burst": {
+      "name": "Taglio della medusa",
+      "description": "Attacca tutti i nemici infliggendo lievi danni ma con elevata probabilità di avvelenare.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 40
+    }
+  },
+  {
+    "id": "unit_061",
+    "name": "Sid",
+    "element": "light",
+    "stars": 2,
+    "role": "debuffer",
+    "lore": "Un ninja che ha trovato la luce, adesso addormenta i nemici anzichè eliminarli.",
+    "spriteAssetPath": "assets/images/units/unit_061.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1100, "attack": 120, "defense": 120, "speed": 140 },
+    "burst": {
+      "name": "Colpo Narcotico",
+      "description": "Attacca un solo nemico con elevata probabilità di addormentarlo.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 30
+    }
+  },
+  {
+    "id": "unit_062",
+    "name": "Tom",
+    "element": "fire",
+    "stars": 3,
+    "role": "tank",
+    "lore": "Guerriero forgiato nell'arena dei gladiatori, rivale di Dan.",
+    "spriteAssetPath": "assets/images/units/unit_062.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1600, "attack": 140, "defense": 170, "speed": 120 },
+    "burst": {
+      "name": "Pugno difensivo",
+      "description": "Infligge danni ad un nemico ed incrementa la propria difesa.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_063",
+    "name": "Dan",
+    "element": "fire",
+    "stars": 3,
+    "role": "attacker",
+    "lore": "Guerriero forgiato nell'arena dei gladiatori, assieme a Tom cerca di sconfiggere la regina dei gladiatori.",
+    "spriteAssetPath": "assets/images/units/unit_063.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1300, "attack": 160, "defense": 110, "speed": 120 },
+    "burst": {
+      "name": "Pugno veloce",
+      "description": "Infligge danni ad un nemico ed incrementa la propria velocità.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 45
+    }
+  },
+  {
+    "id": "unit_064",
+    "name": "Qin",
+    "element": "fire",
+    "stars": 5,
+    "role": "attacker",
+    "lore": "La regina dei gladiatori. La lottatrice più forte dell'arena",
+    "spriteAssetPath": "assets/images/units/unit_064.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 2000, "attack": 200, "defense": 170, "speed": 150 },
+    "burst": {
+      "name": "Pugno devastante",
+      "description": "Infligge danni ad un nemico ed incrementa la propria difesa, velocità e attacco.",
+      "damageMultiplier": 1.7,
+      "gaugeCost": 70
+    }
+  },
+  {
+    "id": "unit_065",
+    "name": "Jest",
+    "element": "earth",
+    "stars": 3,
+    "role": "support",
+    "lore": "Pittore pazzo, dipinge i suoi nemici dopo averli paralizzati.",
+    "spriteAssetPath": "assets/images/units/unit_065.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1000, "attack": 140, "defense": 140, "speed": 120 },
+    "burst": {
+      "name": "Pennello Paralizzante",
+      "description": "Infligge danni ad un nemico con elevata probabilità di paralizzarlo.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 45
+    }
+  }
+]

@@ -837,7 +837,39 @@ const App = {
     this.playTone(520, 'sine', 0.04);
   },
 
+  // ================= HERO DIARY (CHARACTERS OF NARM) =================
+  diaryLang: 'en', // Default language: English (supports 'en', 'it', 'fr', 'de')
+
+  getLocalizedText(field) {
+    if (!field) return '';
+    if (typeof field === 'string') return field;
+    if (typeof field === 'object') {
+      return field[this.diaryLang] || field['en'] || field['it'] || Object.values(field)[0] || '';
+    }
+    return String(field);
+  },
+
+  setDiaryLanguage(lang) {
+    if (!['en', 'it', 'fr', 'de'].includes(lang)) return;
+    this.diaryLang = lang;
+    const langBtns = document.querySelectorAll('#hd-lang-switcher .hd-lang-btn');
+    langBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    this.renderHeroRibbon();
+    this.renderHeroDiary();
+    this.playTone(600, 'triangle', 0.04);
+  },
+
   initHeroDiary() {
+    // 0. Language switcher buttons
+    const langBtns = document.querySelectorAll('#hd-lang-switcher .hd-lang-btn');
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.setDiaryLanguage(btn.dataset.lang);
+      });
+    });
+
     // 1. Element filter buttons
     const filterBtns = document.querySelectorAll('#hd-element-filters .hd-filter-btn');
     filterBtns.forEach(btn => {
@@ -915,6 +947,11 @@ const App = {
           if (hero.faction !== 'player') return false;
         } else if (this.activeHeroFilter === 'enemy') {
           if (hero.faction !== 'enemy') return false;
+        } else if (this.activeHeroFilter === 'gladiator') {
+          const isGlad = hero.faction === 'gladiator' ||
+            (typeof hero.lore === 'object' && (hero.lore.it?.includes('gladiatori') || hero.lore.en?.includes('gladiator'))) ||
+            (typeof hero.lore === 'string' && hero.lore.includes('gladiatori'));
+          if (!isGlad) return false;
         } else {
           if (hero.element !== this.activeHeroFilter) return false;
         }
@@ -924,9 +961,10 @@ const App = {
         const q = this.heroSearchQuery;
         const matchName = (hero.name || '').toLowerCase().includes(q);
         const matchFull = (hero.fullName || '').toLowerCase().includes(q);
-        const matchRole = (hero.role || '').toLowerCase().includes(q);
+        const matchRole = this.getLocalizedText(hero.role).toLowerCase().includes(q);
+        const matchLore = this.getLocalizedText(hero.lore).toLowerCase().includes(q);
         const matchElem = (hero.element || '').toLowerCase().includes(q);
-        if (!matchName && !matchFull && !matchRole && !matchElem) return false;
+        if (!matchName && !matchFull && !matchRole && !matchLore && !matchElem) return false;
       }
       return true;
     });
@@ -989,6 +1027,7 @@ const App = {
     track.innerHTML = heroes.map((h) => {
       const theme = this.getElementTheme(h.element);
       const isActive = currentHero && h.id === currentHero.id;
+      const roleText = this.getLocalizedText(h.role);
       return `
         <div class="hd-ribbon-card ${isActive ? 'active' : ''}" 
              data-hero-id="${h.id}" 
@@ -1047,6 +1086,10 @@ const App = {
     const spdRatio = Math.min(1.0, (hero.baseStats.speed || 150) / 250);
 
     const currentWeapon = hero.equippedWeapon || hero.defaultWeapon || 'Spada di Legno';
+    const roleText = this.getLocalizedText(hero.role);
+    const loreText = this.getLocalizedText(hero.lore);
+    const burstName = this.getLocalizedText(hero.burst?.name);
+    const burstDesc = this.getLocalizedText(hero.burst?.description);
 
     // 5 Stars: precisely filling the outlines on the template
     const starSlotsHtml = [0, 1, 2, 3, 4].map(i => {
@@ -1074,7 +1117,7 @@ const App = {
       </div>
 
       <!-- Role -->
-      <div class="hd-field-role">${hero.role}</div>
+      <div class="hd-field-role">${roleText}</div>
 
       <!-- Stat Bars & Readouts -->
       <div class="hd-field-stat-bar hd-bar-hp" style="width: calc(46.5% * ${hpRatio});"></div>
@@ -1090,20 +1133,20 @@ const App = {
       <div class="hd-field-stat-val hd-val-spd">${hero.baseStats.speed}</div>
 
       <!-- Lore / Description (Aligned with the 4 template ruled lines) -->
-      <div class="hd-field-lore" title="${hero.lore}">
-        ${hero.lore}
+      <div class="hd-field-lore" title="${loreText}">
+        ${loreText}
       </div>
 
       <!-- Burst Skill: Values sitting directly on the line under NAME, DMG x, GAUGE -->
-      <div class="hd-field-burst-name" title="${hero.burst.name}">
-        ${hero.burst.name}
+      <div class="hd-field-burst-name" title="${burstName}">
+        ${burstName}
       </div>
-      <div class="hd-field-burst-dmg" title="Damage Multiplier">${hero.burst.damageMultiplier}</div>
-      <div class="hd-field-burst-gauge" title="Gauge Cost">${hero.burst.gaugeCost}</div>
+      <div class="hd-field-burst-dmg" title="Damage Multiplier">${hero.burst?.damageMultiplier || 1.0}</div>
+      <div class="hd-field-burst-gauge" title="Gauge Cost">${hero.burst?.gaugeCost || 40}</div>
 
       <!-- Burst Description sitting on the line below -->
-      <div class="hd-field-burst-desc" title="${hero.burst.description || ''}">
-        ${hero.burst.description || ''}
+      <div class="hd-field-burst-desc" title="${burstDesc}">
+        ${burstDesc}
       </div>
 
       <!-- Equipped Weapon -->

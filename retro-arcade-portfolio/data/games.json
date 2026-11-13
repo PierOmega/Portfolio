@@ -33,7 +33,7 @@
     "language": "Python",
     "framework": "Pygame-CE",
     "genre": "Tactical Strategy",
-    "badge": "NEW RELEASE",
+    "badge": "COMMUNITY FAVORITE",
     "year": 2026,
     "rating": 5.0,
     "ratingCount": 1,
@@ -52,5 +52,32 @@
     },
     "color": "#ff007f",
     "icon": "assets/NarmWars.png"
+  },
+  {
+    "id": "gladiators-arena",
+    "title": "Gladiators Arena",
+    "tagline": "Battle through a 10-round colosseum gauntlet to dethrone Queen Qin!",
+    "language": "Python",
+    "framework": "Tkinter GUI / Web HTML5",
+    "genre": "Turn-based Arena RPG",
+    "badge": "NEW RELEASE",
+    "year": 2026,
+    "rating": 5.0,
+    "ratingCount": 1,
+    "plays": 0,
+    "loc": 480,
+    "github": "https://github.com/PierOmega/Portfolio",
+    "path": "games/gladiators-arena/index.html",
+    "description": "Step into the blood-soaked sands of the Gladiators Arena. Face 10 formidable opponents—from the iron cyborg Bram to the mountain giantess Bouldra—resting in Herbalist Petra's infirmary every 3 fights, and defeat Queen Qin to claim the crown!",
+    "controls": "Mouse click or keys [1-4] for actions: Attack, Defend, Challenger Burst, Potion. Rest at the infirmary to restore HP.",
+    "specs": {
+      "Language": "Python",
+      "Engine": "Tkinter GUI & Web HTML5",
+      "Combat": "Turn-based Gauntlet (10 Bouts + 3 Infirmaries)",
+      "Target FPS": "60 FPS",
+      "Telemetry": "Live colosseum survival & bounty logger"
+    },
+    "color": "#eab308",
+    "icon": "games/gladiators-arena/assets/unit_064.png"
   }
 ]
