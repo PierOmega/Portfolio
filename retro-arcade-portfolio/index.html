@@ -141,6 +141,21 @@
           <div class="kpi-value" id="stat-lead-fps">GDScript (60 FPS)</div>
           <div class="kpi-sub">Frame rate stability</div>
         </div>
+        <div class="kpi-card" style="--kpi-color: var(--neon-purple)">
+          <div class="kpi-title">Peak High Score</div>
+          <div class="kpi-value" id="stat-high-score">0 pts</div>
+          <div class="kpi-sub">Highest record across titles</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: var(--neon-blue)">
+          <div class="kpi-title">Longest Survival</div>
+          <div class="kpi-value" id="stat-longest-session">0s</div>
+          <div class="kpi-sub">Longest continuous run</div>
+        </div>
+        <div class="kpi-card" style="--kpi-color: #10b981">
+          <div class="kpi-title">Narm Wars Win Rate</div>
+          <div class="kpi-value" id="stat-win-rate">0%</div>
+          <div class="kpi-sub">Citadel victories vs defeats</div>
+        </div>
       </div>
 
       <!-- Charts Grid -->
@@ -182,6 +197,26 @@
           </div>
           <div class="chart-container-inner">
             <canvas id="chart-score-dist"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Plays by Game Title</span>
+            <span class="chart-panel-tag">TITLES</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-game-breakdown"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">Session Outcomes & Victory Breakdown</span>
+            <span class="chart-panel-tag">OUTCOMES</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-outcome-breakdown"></canvas>
           </div>
         </div>
       </div>
@@ -519,14 +554,63 @@
     </div>
   </div>
 
+  <!-- ================= MODAL: PRIVACY POLICY ================= -->
+  <div id="modal-privacy-policy" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog profile-modal-dialog" style="max-width: 620px;">
+      <div class="modal-header">
+        <span class="modal-title">🔒 PRIVACY POLICY // DATA TRANSPARENCY</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body profile-modal-body" style="font-family: var(--font-sans); line-height: 1.6; color: var(--text-main);">
+        <div style="background: rgba(14, 148, 121, 0.12); border: 1px solid var(--neon-cyan); border-radius: 6px; padding: 14px 18px; margin-bottom: 18px;">
+          <h3 style="color: var(--neon-cyan); margin-bottom: 6px; font-family: var(--font-retro); font-size: 14px;">📊 100% TRANSPARENT RESEARCH DATA</h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+            All gameplay telemetry and session metrics collected on this site are used exclusively for personal research and study. Every single aggregated data point is completely transparent and visible directly in our public <strong>DATA</strong> section.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px; font-size: 13px;">
+          <div>
+            <h4 style="color: #fff; font-family: var(--font-retro); font-size: 12px; margin-bottom: 4px;">🎯 What Is Tracked</h4>
+            <p style="color: var(--text-muted); margin: 0;">
+              Anonymous session telemetry only: game duration, player scores, FPS pacing, and match results (victories/defeats). No personal identification, names, email addresses, or IP addresses are collected.
+            </p>
+          </div>
+
+          <div>
+            <h4 style="color: #fff; font-family: var(--font-retro); font-size: 12px; margin-bottom: 4px;">🔬 Purpose of Data Collection</h4>
+            <p style="color: var(--text-muted); margin: 0;">
+              Data is gathered solely to analyze game balance, investigate browser engine performance across programming languages, and study player retention. Findings are published directly on this website in the <strong>DATA</strong> and <strong>ARCADE LIBRARY</strong> tabs.
+            </p>
+          </div>
+
+          <div>
+            <h4 style="color: #fff; font-family: var(--font-retro); font-size: 12px; margin-bottom: 4px;">💾 Storage & Privacy</h4>
+            <p style="color: var(--text-muted); margin: 0;">
+              Session logs are stored locally in your browser's <code>localStorage</code>. There are zero third-party advertising cookies, zero external trackers, and no information is ever shared with or sold to third parties.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right;">
+          <button class="btn btn-secondary modal-close-btn" style="padding: 8px 18px;">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div>PierGames // Games and Statistics</div>
+    <div class="footer-ai-disclaimer">
+      🤖 AI tools are used for support purposes (learning development and errors explanation).
+    </div>
     <div class="footer-links">
       <a href="#games" onclick="App.switchTab('games')">Arcade Vault</a>
-      <a href="#library" onclick="App.switchTab('analyses')">Arcade Library</a>
       <a href="#characters" onclick="App.switchTab('analyses'); if(App.switchLibSubtab) App.switchLibSubtab('characters')">Characters of Narm</a>
       <a href="#about" onclick="App.openModal('modal-about-me')">About Developer</a>
+      <a href="#privacy" onclick="App.openModal('modal-privacy-policy')">Privacy Policy</a>
     </div>
   </footer>
 

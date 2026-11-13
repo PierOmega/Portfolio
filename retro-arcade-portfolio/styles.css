@@ -1506,6 +1506,14 @@ body {
   gap: 16px;
 }
 
+.footer-ai-disclaimer {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #64748b;
+  font-family: var(--font-retro);
+  letter-spacing: 0.3px;
+}
+
 .footer-links a {
   color: var(--text-muted);
   text-decoration: none;
@@ -2626,21 +2634,21 @@ body {
 .hd-bar-spd { top: 56.4%; }
 .hd-val-spd { top: 55.9%; }
 
-/* Lore / Description (Aligned with the 4 ruled notebook lines) */
+/* Lore / Description (Precisely aligned with ruled notebook lines at y=650, 673, 696) */
 .hd-field-lore {
   position: absolute;
-  top: 60.2%;
+  top: 61.2%;
   left: 17.5%;
   width: 75.0%;
-  height: 9.0%;
+  height: 7.2%;
   font-family: 'Courier New', monospace;
-  font-size: clamp(10px, 2.05cqi, 13px);
-  line-height: 2.25cqi;
+  font-size: clamp(10px, 2.15cqi, 13px);
+  line-height: 3.99cqi;
   color: #f8fafc;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
   overflow: hidden;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
 

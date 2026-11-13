@@ -109,6 +109,18 @@
       };
     });
 
+    // Sprite Basi Giocatore e Nemico
+    const baseImages = {
+      player: new Image(),
+      enemy: new Image()
+    };
+    let playerBaseLoaded = false;
+    let enemyBaseLoaded = false;
+    baseImages.player.src = "assets/Player_base.png";
+    baseImages.player.onload = () => { playerBaseLoaded = true; };
+    baseImages.enemy.src = "assets/Enemy_base.png";
+    baseImages.enemy.onload = () => { enemyBaseLoaded = true; };
+
     // --- AUDIO SINTETIZZATORE (Web Audio API) ---
     const AudioEngine = {
       ctx: null,
@@ -144,7 +156,7 @@
 
     let money = 150;
     const gachaCost = 90;
-    let unlockedUnits = ["Pyra", "Corwin"];
+    let unlockedUnits = ["Pyra"];
     let lastGachaPull = "";
     let gachaTimer = 0;
 
@@ -483,8 +495,8 @@
       ctx.fillRect(0, HEIGHT - 20, WIDTH, 2);
 
       // Basi
-      drawBase(20, HEIGHT - 120, playerBaseHp, maxBaseHp, true);
-      drawBase(WIDTH - 84, HEIGHT - 120, enemyBaseHp, maxBaseHp, false);
+      drawBase(0, HEIGHT - 20 - 96, playerBaseHp, maxBaseHp, true);
+      drawBase(WIDTH - 96, HEIGHT - 20 - 96, enemyBaseHp, maxBaseHp, false);
 
       // Disegno Unità
       // GIOCATORE: guardano a DESTRA
@@ -590,35 +602,42 @@
     }
 
     function drawBase(x, y, hp, maxHp, isPlayer) {
-      const col = isPlayer ? "#00ffcc" : "#ff007f";
+      const spr = isPlayer ? baseImages.player : baseImages.enemy;
+      const loaded = isPlayer ? playerBaseLoaded : enemyBaseLoaded;
+      const baseW = 96;
+      const baseH = 96;
 
-      // Torre
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(x + 4, y + 4, 56, 92);
-      ctx.fillStyle = col;
-      ctx.fillRect(x + 12, y + 10, 40, 45);
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(x + 8, y + 60, 48, 36);
-
-      // Merli
-      for (let i = 0; i < 3; i++) {
+      if (loaded && spr.complete && spr.naturalWidth > 0) {
+        ctx.drawImage(spr, x, y, baseW, baseH);
+      } else {
+        // Fallback torre stilizzata
+        const col = isPlayer ? "#00ffcc" : "#ff007f";
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(x + 16, y + 16, 64, 80);
         ctx.fillStyle = col;
-        ctx.fillRect(x + 8 + i * 18, y + 2, 10, 8);
+        ctx.fillRect(x + 24, y + 24, 48, 36);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(x + 20, y + 64, 56, 32);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 16, y + 16, 64, 80);
       }
 
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x + 2, y + 2, 60, 96);
-
-      // Barra HP
+      // Barra HP Base (centrata sopra la base)
       const ratio = Math.max(0, hp / maxHp);
+      const col = isPlayer ? "#00ffcc" : "#ff007f";
+      const barW = 68;
+      const barH = 8;
+      const barX = x + (baseW - barW) / 2;
+      const barY = y + 2;
+
       ctx.fillStyle = "#2d121f";
-      ctx.fillRect(x, y - 14, 64, 8);
+      ctx.fillRect(barX, barY, barW, barH);
       ctx.fillStyle = col;
-      ctx.fillRect(x, y - 14, 64 * ratio, 8);
+      ctx.fillRect(barX, barY, barW * ratio, barH);
       ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 1;
-      ctx.strokeRect(x, y - 14, 64, 8);
+      ctx.strokeRect(barX, barY, barW, barH);
     }
 
     function drawUnit(u, isPlayer) {

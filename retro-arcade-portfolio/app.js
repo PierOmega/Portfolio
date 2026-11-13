@@ -1262,6 +1262,8 @@ const App = {
       this.switchTab('languages');
     } else if (hash === '#about' || hash === '#profile') {
       this.openModal('modal-about-me');
+    } else if (hash === '#privacy') {
+      this.openModal('modal-privacy-policy');
     }
   }
 };

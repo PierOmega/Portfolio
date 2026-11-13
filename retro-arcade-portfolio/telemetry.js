@@ -110,11 +110,37 @@ const Telemetry = {
     let totalSeconds = 0;
     const langCounts = {};
     const langFps = {};
+    const gameCounts = {};
+    const deathCounts = {};
+    let highScore = 0;
+    let longestSec = 0;
+    let narmWins = 0;
+    let narmTotal = 0;
 
     for (const s of this.sessions) {
-      totalSeconds += (s.durationSec || 0);
+      const dur = (s.durationSec || 0);
+      totalSeconds += dur;
+      if (dur > longestSec) longestSec = dur;
+
+      const sc = (s.score || 0);
+      if (sc > highScore) highScore = sc;
+
       const l = s.language || 'Unknown';
       langCounts[l] = (langCounts[l] || 0) + 1;
+
+      const g = s.gameId || 'custom-game';
+      gameCounts[g] = (gameCounts[g] || 0) + 1;
+
+      const dr = s.deathReason || 'Session Finished';
+      deathCounts[dr] = (deathCounts[dr] || 0) + 1;
+
+      if (g === 'narm-wars') {
+        narmTotal++;
+        const drLower = dr.toLowerCase();
+        if (drLower.includes('citadel') || drLower.includes('destroyed!') || drLower.includes('vittoria') || drLower.includes('win')) {
+          narmWins++;
+        }
+      }
 
       if (!langFps[l]) langFps[l] = [];
       if (s.fpsAvg) langFps[l].push(s.fpsAvg);
@@ -135,12 +161,19 @@ const Telemetry = {
       avgFpsByLang[l] = Math.round(avg * 10) / 10;
     }
 
+    const winRate = narmTotal > 0 ? Math.round((narmWins / narmTotal) * 100) : 0;
+
     return {
       totalSessions,
       totalHours: Math.round((totalSeconds / 3600) * 10) / 10,
       avgDurationSec: totalSessions > 0 ? Math.round(totalSeconds / totalSessions) : 0,
+      longestSessionSec: longestSec,
+      highScore,
+      winRateNarm: winRate,
       topLanguage: topLang,
       languageBreakdown: langCounts,
+      gameBreakdown: gameCounts,
+      deathReasonBreakdown: deathCounts,
       avgFpsByLang
     };
   },

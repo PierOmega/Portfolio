@@ -215,22 +215,24 @@ for name in ENEMY_UNITS:
     UNIT_SPRITES["enemy"][name] = scaled_surf
 
 # Sprite Basi
-def create_base_sprite(color, is_player):
-    surf = pygame.Surface((64, 100), pygame.SRCALPHA)
-    # Torre stilizzata
-    pygame.draw.rect(surf, (30, 41, 59), (4, 4, 56, 92), border_radius=4)
-    pygame.draw.rect(surf, color, (12, 10, 40, 45), border_radius=3)
-    pygame.draw.rect(surf, (15, 23, 42), (8, 60, 48, 36))
-    # Merli
-    for i in range(3):
-        pygame.draw.rect(surf, color, (8 + i*18, 2, 10, 8))
-    # Bordo
-    pygame.draw.rect(surf, (255, 255, 255), (2, 2, 60, 96), 2, border_radius=4)
+BASE_SIZE = (96, 96)
+
+def load_base_sprite(filename, fallback_color, is_player):
+    path = os.path.join(ASSETS_DIR, filename)
+    if os.path.exists(path):
+        raw = pygame.image.load(path).convert_alpha()
+        return pygame.transform.scale(raw, BASE_SIZE)
+    # Fallback procedurale
+    surf = pygame.Surface(BASE_SIZE, pygame.SRCALPHA)
+    pygame.draw.rect(surf, (30, 41, 59), (16, 16, 64, 80), border_radius=4)
+    pygame.draw.rect(surf, fallback_color, (24, 24, 48, 36), border_radius=3)
+    pygame.draw.rect(surf, (15, 23, 42), (20, 64, 56, 32))
+    pygame.draw.rect(surf, (255, 255, 255), (16, 16, 64, 80), 2, border_radius=4)
     return surf
 
 BASE_IMAGES = {
-    "player": create_base_sprite((0, 255, 204), True),   # Neon Cyan
-    "enemy":  create_base_sprite((255, 0, 127), False)   # Neon Magenta
+    "player": load_base_sprite("Player_base.png", (0, 255, 204), True),   # Neon Cyan
+    "enemy":  load_base_sprite("Enemy_base.png", (255, 0, 127), False)   # Neon Magenta
 }
 
 # --- CLASSI ---
@@ -243,19 +245,22 @@ class Base(pygame.sprite.Sprite):
         self.element = None # Le basi non hanno elemento
         self.image = BASE_IMAGES["player"] if is_player else BASE_IMAGES["enemy"]
         self.rect = self.image.get_rect()
-        self.rect.x = 20 if is_player else WIDTH - 84
-        self.rect.y = HEIGHT - 120
+        self.rect.x = 0 if is_player else WIDTH - 96
+        self.rect.y = HEIGHT - 20 - 96
 
     def draw(self, surface):
         surface.blit(self.image, self.rect)
         # Barra HP base
         hp_ratio = max(self.hp / self.max_hp, 0)
-        bar_w = self.rect.width
+        bar_w = 68
+        bar_h = 8
+        bar_x = self.rect.x + (96 - bar_w) // 2
+        bar_y = self.rect.y + 2
         bg_col = (40, 10, 20)
         fill_col = (0, 255, 204) if self.is_player else (255, 0, 127)
-        pygame.draw.rect(surface, bg_col, (self.rect.x, self.rect.y - 14, bar_w, 8), border_radius=2)
-        pygame.draw.rect(surface, fill_col, (self.rect.x, self.rect.y - 14, int(bar_w * hp_ratio), 8), border_radius=2)
-        pygame.draw.rect(surface, (255, 255, 255), (self.rect.x, self.rect.y - 14, bar_w, 8), 1, border_radius=2)
+        pygame.draw.rect(surface, bg_col, (bar_x, bar_y, bar_w, bar_h), border_radius=2)
+        pygame.draw.rect(surface, fill_col, (bar_x, bar_y, int(bar_w * hp_ratio), bar_h), border_radius=2)
+        pygame.draw.rect(surface, (255, 255, 255), (bar_x, bar_y, bar_w, bar_h), 1, border_radius=2)
 
 class Unit(pygame.sprite.Sprite):
     def __init__(self, name, is_player):

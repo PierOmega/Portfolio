@@ -34,11 +34,22 @@ const Analytics = {
     const elDuration = document.getElementById('stat-avg-duration');
     const elTopLang = document.getElementById('stat-top-language');
     const elFpsLead = document.getElementById('stat-lead-fps');
+    const elHighScore = document.getElementById('stat-high-score');
+    const elLongest = document.getElementById('stat-longest-session');
+    const elWinRate = document.getElementById('stat-win-rate');
 
     if (elPlays) elPlays.innerText = stats.totalSessions.toLocaleString();
     if (elHours) elHours.innerText = stats.totalHours + ' hrs';
     if (elDuration) elDuration.innerText = stats.avgDurationSec + 's';
     if (elTopLang) elTopLang.innerText = stats.topLanguage;
+
+    if (elHighScore) elHighScore.innerText = (stats.highScore || 0).toLocaleString() + ' pts';
+    if (elLongest) {
+      const mins = Math.floor((stats.longestSessionSec || 0) / 60);
+      const secs = (stats.longestSessionSec || 0) % 60;
+      elLongest.innerText = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+    }
+    if (elWinRate) elWinRate.innerText = (stats.winRateNarm || 0) + '%';
 
     // Find highest FPS stack
     let bestFps = 0;
@@ -69,6 +80,8 @@ const Analytics = {
     this.initFpsBenchmarkChart();
     this.initRetentionChart();
     this.initScoreDistributionChart();
+    this.initGameBreakdownChart();
+    this.initOutcomeBreakdownChart();
   },
 
   initLanguageBreakdownChart() {
@@ -249,6 +262,82 @@ const Analytics = {
     });
   },
 
+  initGameBreakdownChart() {
+    const canvas = document.getElementById('chart-game-breakdown');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const stats = Telemetry.getStats();
+    const gameNames = {
+      'narm-wars': 'Narm Wars (Python/WASM)',
+      'tree-meteors': 'Tree Meteors (Godot/Web)'
+    };
+    const labels = Object.keys(stats.gameBreakdown || {}).map(g => gameNames[g] || g);
+    const data = Object.values(stats.gameBreakdown || {});
+
+    this.charts.game = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels.length ? labels : ['Narm Wars', 'Tree Meteors'],
+        datasets: [{
+          label: 'Total Sessions Played',
+          data: data.length ? data : [0, 0],
+          backgroundColor: ['rgba(14, 148, 121, 0.75)', 'rgba(56, 189, 248, 0.75)', 'rgba(168, 85, 247, 0.75)'],
+          borderColor: ['#0e9479', '#38bdf8', '#a855f7'],
+          borderWidth: 1.5,
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { precision: 0 }
+          }
+        }
+      }
+    });
+  },
+
+  initOutcomeBreakdownChart() {
+    const canvas = document.getElementById('chart-outcome-breakdown');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const stats = Telemetry.getStats();
+    const labels = Object.keys(stats.deathReasonBreakdown || {});
+    const data = Object.values(stats.deathReasonBreakdown || {});
+
+    const colors = ['#22c55e', '#ef4444', '#f97316', '#a855f7', '#38bdf8', '#eab308'];
+
+    this.charts.outcome = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: labels.length ? labels : ['No recorded outcomes yet'],
+        datasets: [{
+          data: data.length ? data : [1],
+          backgroundColor: data.length ? colors.slice(0, data.length) : ['#334155'],
+          borderColor: '#0f172a',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: { boxWidth: 12, padding: 8, font: { size: 10 } }
+          }
+        },
+        cutout: '60%'
+      }
+    });
+  },
+
   updateCharts() {
     const stats = Telemetry.getStats();
 
@@ -296,6 +385,34 @@ const Analytics = {
       });
       this.charts.score.data.datasets[0].data = counts;
       this.charts.score.update();
+    }
+
+    // 5. Game Breakdown Chart
+    if (this.charts.game) {
+      const gameNames = {
+        'narm-wars': 'Narm Wars (Python/WASM)',
+        'tree-meteors': 'Tree Meteors (Godot/Web)'
+      };
+      const gLabels = Object.keys(stats.gameBreakdown || {}).map(g => gameNames[g] || g);
+      const gData = Object.values(stats.gameBreakdown || {});
+      if (gLabels.length) {
+        this.charts.game.data.labels = gLabels;
+        this.charts.game.data.datasets[0].data = gData;
+        this.charts.game.update();
+      }
+    }
+
+    // 6. Outcome Breakdown Chart
+    if (this.charts.outcome) {
+      const oLabels = Object.keys(stats.deathReasonBreakdown || {});
+      const oData = Object.values(stats.deathReasonBreakdown || {});
+      if (oLabels.length) {
+        const colors = ['#22c55e', '#ef4444', '#f97316', '#a855f7', '#38bdf8', '#eab308'];
+        this.charts.outcome.data.labels = oLabels;
+        this.charts.outcome.data.datasets[0].data = oData;
+        this.charts.outcome.data.datasets[0].backgroundColor = colors.slice(0, oData.length);
+        this.charts.outcome.update();
+      }
     }
   },
 
