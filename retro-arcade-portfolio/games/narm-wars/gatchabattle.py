@@ -366,13 +366,12 @@ def main():
 
     money = 150
     gacha_cost = 90
-    # Iniziamo con 2 unità del giocatore (Pyra e Corwin)
-    unlocked_units = ["Pyra", "Corwin"]
+    unlocked_units = ["Pyra"]
     last_gacha_pull = ""
     gacha_msg_timer = 0
 
     enemy_spawn_timer = time.time()
-    AI_DIFFICULTY = 4.0
+    AI_DIFFICULTY = 5.0
     start_time = time.time()
 
     running = True
@@ -391,7 +390,7 @@ def main():
         pygame.draw.rect(screen, (9, 14, 26), (0, 0, WIDTH, 130))
         pygame.draw.line(screen, (0, 255, 204), (0, 130), (WIDTH, 130), 2)
 
-        money += 0.35 # Monete al secondo
+        money += 0.37 # Monete al secondo
 
         mouse_pos = pygame.mouse.get_pos()
         clicked = False
