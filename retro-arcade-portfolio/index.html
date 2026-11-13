@@ -15,7 +15,7 @@
   <!-- Top Retro Marquee Ticker -->
   <div class="retro-ticker-wrap">
     <div class="retro-ticker-inner">
-      🕹️ PLAY TO CONTRIBUTE TO THE DATASET // Learning to develop in many languages // Check my youtube channel for more:https://www.youtube.com/@PierTube-pt🕹️
+      🕹️ Welcome to my fun portfolio // Play to expand the dataset // Learning to develop in many languages // Check my youtube channel for more:https://www.youtube.com/@PierTube-pt🕹️
     </div>
   </div>
 
@@ -35,14 +35,13 @@
       <!-- Navigation Tabs -->
       <nav class="nav-tabs">
         <button class="nav-tab-btn active" data-tab="games">🕹️ GAMES VAULT</button>
-        <button class="nav-tab-btn" data-tab="analytics">📊 DATA & LAB</button>
+        <button class="nav-tab-btn" data-tab="analytics">📊 DATA</button>
         <button class="nav-tab-btn" data-tab="analyses">📚 ARCADE LIBRARY</button>
-        <button class="nav-tab-btn" data-tab="languages">⚡ LANGUAGES SHOWCASE</button>
       </nav>
 
       <div class="header-right-actions">
         <button id="sound-toggle-btn" class="btn-sound-toggle">🔊 SFX: ON</button>
-        <button id="about-btn" class="btn-sound-toggle btn-about-toggle">👤 [About me]</button>
+        <button id="about-btn" class="btn-sound-toggle btn-about-toggle">👤 About me</button>
       </div>
     </div>
   </header>
@@ -106,12 +105,12 @@
       </div>
     </section>
 
-    <!-- ================= VIEW 2: DATA & TELEMETRY LAB ================= -->
+    <!-- ================= VIEW 2: DATA ================= -->
     <section id="view-analytics" class="view-tab-content">
       <div class="analytics-header-banner">
         <div class="analytics-banner-title">
-          <h2>📊 ARCADE DATA & TELEMETRY LAB</h2>
-          <p>Real-time telemetry ingested from browser game sessions. Analyze player retention, engine FPS pacing, and language performance.</p>
+          <h2>📊 ARCADE DATA</h2>
+          <p>Real-time stats from browser game sessions.</p>
         </div>
       </div>
 
@@ -190,7 +189,7 @@
       <!-- Live Telemetry Stream Terminal -->
       <div class="terminal-panel">
         <div class="terminal-header">
-          <span class="terminal-title">● LIVE TELEMETRY STREAM // INGESTION BUS</span>
+          <span class="terminal-title">● LIVE SESSIONS</span>
           <span style="font-size:11px; color:#64748b; font-family:var(--font-retro);">STATUS: STREAMING</span>
         </div>
         <div class="terminal-log-content" id="telemetry-terminal-log">
@@ -204,13 +203,13 @@
       <div class="analyses-header-bar library-header-bar">
         <div class="analyses-header-title">
           <h2>📚 ARCADE LIBRARY & COMPENDIUM</h2>
-          <p>Interactive character archives, developer utilities, and published research papers.</p>
+          <p>Interactive character archives, developer utilities, and researchs.</p>
         </div>
 
         <!-- Library Sub-Navigation Pills -->
         <div class="library-subnav-pills" id="library-subnav-pills">
           <button class="lib-subnav-btn active" data-subtab="characters">📖 CHARACTERS OF NARM</button>
-          <button class="lib-subnav-btn" data-subtab="utilities">⚔️ TYPE ADVANTAGE CALCULATOR</button>
+          <button class="lib-subnav-btn" data-subtab="utilities">⚔️ TYPE ADVANTAGE SIMULATOR</button>
           <button class="lib-subnav-btn" data-subtab="research">📝 RESEARCH & DEV LOGS</button>
         </div>
       </div>
@@ -323,29 +322,13 @@
         </div>
       </div>
 
-      <!-- SUBTAB 3: PUBLISHED RESEARCH & DEV LOGS -->
+      <!-- SUBTAB 3: RESEARCHS & DEV LOGS -->
       <div id="lib-subtab-research" class="lib-subtab-pane">
         <div class="analyses-cards-list" id="analyses-cards-list">
           <!-- Rendered by app.js from data/analyses.json -->
         </div>
       </div>
     </section>
-
-    <!-- ================= VIEW 4: LANGUAGES SHOWCASE ================= -->
-    <section id="view-languages" class="view-tab-content">
-      <div class="analyses-header-bar">
-        <div class="analyses-header-title">
-          <h2>⚡ PROGRAMMING LANGUAGES SHOWCASE</h2>
-          <p>Explore the diverse programming languages and engines used to build the titles in this portal.</p>
-        </div>
-      </div>
-
-      <div class="languages-grid-showcase" id="languages-grid-showcase">
-        <!-- Rendered by app.js -->
-      </div>
-    </section>
-
-  </main>
 
   <!-- ================= FLASH GAME PLAYER MODAL ================= -->
   <div id="modal-game-player" class="modal">
@@ -538,13 +521,11 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div>PierGames // Developed as a Multi-Language Flash Arcade & Player Telemetry Lab</div>
+    <div>PierGames // Games and Statistics</div>
     <div class="footer-links">
       <a href="#games" onclick="App.switchTab('games')">Arcade Vault</a>
-      <a href="#lab" onclick="App.switchTab('analytics')">Telemetry Lab</a>
       <a href="#library" onclick="App.switchTab('analyses')">Arcade Library</a>
       <a href="#characters" onclick="App.switchTab('analyses'); if(App.switchLibSubtab) App.switchLibSubtab('characters')">Characters of Narm</a>
-      <a href="#languages" onclick="App.switchTab('languages')">Languages Showcase</a>
       <a href="#about" onclick="App.openModal('modal-about-me')">About Developer</a>
     </div>
   </footer>

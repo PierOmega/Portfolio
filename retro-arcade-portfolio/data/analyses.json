@@ -20,17 +20,13 @@
     "sections": [
       {
         "heading": "1. The Pentagonal Advantage Matrix",
-        "content": "Unlike classic tri-element systems (Fire-Water-Grass), Narm Wars incorporates a 5-way closed pentagon: Earth overwhelms Water, Water douses Fire, Fire pierces Light, Light purges Dark, and Dark consumes Earth. Each favorable matchup yields a 1.3x damage multiplier, while disadvantage reduces damage to 0.8x. This asymmetric balance prevents any single dominant unit meta."
+        "content": "Unlike classic tri-element systems (Fire-Water-Grass), Narm Wars incorporates a 5-way closed pentagon: Earth overwhelms Water, Water douses Fire, Fire pierces Light, Light purges Dark, and Dark consumes Earth. Each favorable matchup yields a 1.3x damage multiplier, while disadvantage reduces damage to 0.8x."
       },
       {
-        "heading": "2. Lane Battle Dynamics & Unit Roles",
-        "content": "Units are categorized into Attacker, Support, and Healer roles. Attackers like Rebecka and Dlaur deal decisive burst damage, whereas supports such as Thessaly and Corwin apply protective barriers and speed buffs. The player's 5 heroes (Pyra, Corwin, Morvane, Nausicaa, Aval) must strategically counter enemy spawn waves."
-      },
-      {
-        "heading": "3. Economy & Gacha Probability Curve",
+        "heading": "2. Economy & Gacha Probability Curve",
         "content": "Passive coin accumulation (0.35 coins/frame) coupled with kill bounties creates a rhythm where players balance deploying low-cost vanguards versus saving for 90-coin Gacha pulls to unlock high-tier units with powerful burst skills."
       }
     ],
-    "tags": ["NarmWars", "GameBalance", "Gacha", "ElementalSystem", "Pygame"]
+    "tags": ["NarmWars", "Gacha", "ElementalSystem", "Pygame"]
   }
 ]
