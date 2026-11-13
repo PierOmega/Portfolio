@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Gladiators Arena // Web Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gladiators Arena // Colosseum Gauntlet</title>
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       user-select: none;
       -webkit-user-select: none;
     }
     body {
-      background: #090e1a;
+      margin: 0;
+      padding: 0;
+      background: #000000;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
@@ -25,14 +24,14 @@
     }
     #game-container {
       position: relative;
-      width: 800px;
-      height: 480px;
+      width: 720px;
+      height: 512px;
       max-width: 100vw;
       max-height: 100vh;
-      aspect-ratio: 800 / 480;
-      background: #0f172a;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
-      border: 1px solid #334155;
+      aspect-ratio: 720 / 512;
+      background: #070a12;
+      box-shadow: 0 0 45px rgba(0, 0, 0, 0.95);
+      border: 1px solid #1e293b;
       overflow: hidden;
     }
     canvas {
@@ -40,13 +39,14 @@
       height: 100%;
       display: block;
       image-rendering: pixelated;
+      cursor: default;
     }
   </style>
 </head>
 <body>
 
   <div id="game-container">
-    <canvas id="game-canvas" width="800" height="480"></canvas>
+    <canvas id="game-canvas" width="720" height="512"></canvas>
   </div>
 
   <script>
@@ -64,12 +64,14 @@
         maxHp: 1000,
         atk: 120,
         def: 140,
-        burst: "Scudo fiammante"
+        speed: 120,
+        burst: "Scudo fiammante",
+        quote: "Forge-hardened cyborg eager to conquer the Colosseum."
       },
       {
         id: "unit_043",
         name: "Aurelia",
-        title: "The Crowd Favorite",
+        title: "Crowd Favorite",
         file: "unit_043.png",
         element: "EARTH",
         stars: 2,
@@ -78,7 +80,9 @@
         maxHp: 1000,
         atk: 220,
         def: 130,
-        burst: "Pugno Tellurico"
+        speed: 190,
+        burst: "Pugno Tellurico",
+        quote: "Channels tectonic earth energy into devastating punches."
       },
       {
         id: "unit_029",
@@ -92,9 +96,11 @@
         maxHp: 1050,
         atk: 150,
         def: 170,
-        burst: "Scudo di Luce"
+        speed: 190,
+        burst: "Scudo di Luce",
+        quote: "Former temple squire seasoned by years in the arena pit."
       },
-      // Rest 1
+      // --- REST 1 (Petra, unit_017) ---
       {
         id: "unit_056",
         name: "Tigris",
@@ -107,7 +113,9 @@
         maxHp: 1300,
         atk: 140,
         def: 180,
-        burst: "Scudo Felino"
+        speed: 135,
+        burst: "Scudo Felino",
+        quote: "Ancient primal guardian known as the beast of the sands."
       },
       {
         id: "unit_063",
@@ -121,7 +129,9 @@
         maxHp: 1300,
         atk: 160,
         def: 110,
-        burst: "Pugno veloce"
+        speed: 120,
+        burst: "Pugno veloce",
+        quote: "Swift boxer climbing the ranks to challenge the crown."
       },
       {
         id: "unit_054",
@@ -135,9 +145,11 @@
         maxHp: 1400,
         atk: 180,
         def: 170,
-        burst: "Martello accecante"
+        speed: 120,
+        burst: "Martello accecante",
+        quote: "Fabled craftsman wielding a blinding arena hammer."
       },
-      // Rest 2
+      // --- REST 2 (Petra, unit_017) ---
       {
         id: "unit_062",
         name: "Tom",
@@ -150,12 +162,14 @@
         maxHp: 1600,
         atk: 140,
         def: 170,
-        burst: "Pugno difensivo"
+        speed: 120,
+        burst: "Aura bollente",
+        quote: "An indomitable wall who radiates boiling combat fury."
       },
       {
         id: "unit_008",
         name: "Bouldra",
-        title: "Mountain Colossus",
+        title: "Titan of the Pit",
         file: "unit_008.png",
         element: "EARTH",
         stars: 4,
@@ -164,12 +178,14 @@
         maxHp: 3200,
         atk: 200,
         def: 440,
-        burst: "Fortezza Vivente"
+        speed: 80,
+        burst: "Fortezza Terrestre",
+        quote: "Living mountain of stone; unmatched defensive fortitude."
       },
       {
         id: "unit_010",
         name: "Vexis",
-        title: "The Dark Legend / Former King",
+        title: "Shadow Sovereign",
         file: "unit_010.png",
         element: "DARK",
         stars: 5,
@@ -178,13 +194,15 @@
         maxHp: 2100,
         atk: 480,
         def: 200,
-        burst: "Eclipse Totale"
+        speed: 280,
+        burst: "Lame Oscure",
+        quote: "Lethal dark assassin reigning undefeated over contenders."
       },
-      // Rest 3
+      // --- REST 3 (Petra, unit_017) ---
       {
         id: "unit_064",
         name: "Qin",
-        title: "Queen of Gladiators (CHAMPION)",
+        title: "Queen of Gladiators",
         file: "unit_064.png",
         element: "FIRE",
         stars: 5,
@@ -193,33 +211,46 @@
         maxHp: 2000,
         atk: 200,
         def: 170,
-        burst: "Pugno devastante"
+        speed: 150,
+        burst: "Pugno devastante",
+        quote: "The undisputed monarch of the Colosseum. Final Boss."
       }
     ];
 
+    // The Healer Character (Unit_017, Petra - never fought in the arena!)
     const HEALER_PETRA = {
       id: "unit_017",
       name: "Petra",
       title: "Arena Herbalist & Apothecary",
       file: "unit_017.png",
-      element: "EARTH"
+      element: "EARTH",
+      stars: 1,
+      role: "Healer",
+      quote: "My soothing herbs and medicinal roots will restore your strength."
     };
 
     const ELEM_COLORS = {
       FIRE: "#ef4444",
-      WATER: "#3b82f6",
+      WATER: "#38bdf8",
       EARTH: "#22c55e",
-      LIGHT: "#eab308",
-      DARK: "#a855f7"
+      LIGHT: "#facc15",
+      DARK: "#c084fc"
     };
 
-    // --- SPRITES PRELOAD ---
-    const sprites = {};
-    const allSprites = [...GAUNTLET_FIGHTS.map(f => f.file), "unit_017.png"];
-    allSprites.forEach(file => {
+    // --- SPRITES & BACKGROUNDS PRELOAD ---
+    const assets = {};
+    const assetList = [
+      { key: "divider", src: "assets/star_divider_ui.png" },
+      { key: "bg_volcano", src: "assets/bg_volcano.png" },
+      { key: "bg_default", src: "assets/bg_default.png" },
+      ...GAUNTLET_FIGHTS.map(f => ({ key: f.file, src: "assets/" + f.file })),
+      { key: "unit_017.png", src: "assets/unit_017.png" }
+    ];
+
+    assetList.forEach(item => {
       const img = new Image();
-      img.src = "assets/" + file;
-      sprites[file] = img;
+      img.src = item.src;
+      assets[item.key] = img;
     });
 
     // --- AUDIO SYNTHESIZER ---
@@ -227,12 +258,14 @@
       ctx: null,
       init() {
         if (!this.ctx) {
-          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
         }
       },
       play(freq = 440, type = 'sine', dur = 0.08, gain = 0.08) {
         try {
           this.init();
+          if (!this.ctx) return;
           if (this.ctx.state === 'suspended') this.ctx.resume();
           const osc = this.ctx.createOscillator();
           const g = this.ctx.createGain();
@@ -251,16 +284,15 @@
     // --- GAME STATE ---
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
-    const WIDTH = 800;
-    const HEIGHT = 480;
+    const WIDTH = 720;
+    const HEIGHT = 512;
 
     let player = {
       hp: 1600,
       maxHp: 1600,
       atk: 240,
       def: 160,
-      potions: 3,
-      maxPotions: 3,
+      speed: 170,
       burst: 0,
       gold: 0
     };
@@ -274,10 +306,22 @@
     let flashTimer = 0;
     let startTime = Date.now();
     let sessionSent = false;
+    let hoverAction = null;
+    let floatingTexts = [];
 
     function addLog(msg, color = "#cbd5e1") {
       battleLog.unshift({ msg, color, time: Date.now() });
-      if (battleLog.length > 5) battleLog.pop();
+      if (battleLog.length > 7) battleLog.pop();
+    }
+
+    function addFloatText(text, x, y, color = "#facc15") {
+      floatingTexts.push({
+        text,
+        x,
+        y,
+        color,
+        born: Date.now()
+      });
     }
 
     function sendTelemetry(isWin) {
@@ -314,50 +358,53 @@
     }
 
     function playerAction(action) {
-      if (gameState !== "battle" || currentEnemy.hp <= 0) return;
+      if (gameState !== "battle" || !currentEnemy || currentEnemy.hp <= 0) return;
       AudioEngine.init();
 
       if (action === "attack") {
         const variance = 0.9 + Math.random() * 0.25;
         let dmg = Math.max(35, Math.floor(player.atk * variance - currentEnemy.def * 0.35));
-        const isCrit = Math.random() < 0.15;
+        const isCrit = Math.random() < 0.16;
         if (isCrit) {
           dmg = Math.floor(dmg * 1.5);
           AudioEngine.play(880, 'square', 0.15);
           addLog(`🔥 CRITICAL HIT! Feral strike for ${dmg} DMG!`, "#ff007f");
+          addFloatText(`CRIT! -${dmg}`, 538, 70, "#ff007f");
         } else {
           AudioEngine.play(520, 'triangle', 0.08);
           addLog(`🗡️ You strike ${currentEnemy.name} for ${dmg} DMG.`, "#00ffcc");
+          addFloatText(`-${dmg}`, 538, 85, "#00ffcc");
         }
         currentEnemy.hp = Math.max(0, currentEnemy.hp - dmg);
         player.burst = Math.min(100, player.burst + 25);
-        flashTimer = Date.now();
-
-      } else if (action === "burst") {
-        if (player.burst < 100) return;
-        player.burst = 0;
-        const dmg = Math.floor(player.atk * 2.2);
-        currentEnemy.hp = Math.max(0, currentEnemy.hp - dmg);
-        AudioEngine.play(940, 'sawtooth', 0.25);
-        addLog(`💥 CHALLENGER BURST! Direct armor breach for ${dmg} DMG!`, "#f59e0b");
         flashTimer = Date.now();
 
       } else if (action === "defend") {
         guarding = true;
         player.burst = Math.min(100, player.burst + 15);
         AudioEngine.play(340, 'sine', 0.1);
-        addLog(`🛡️ You brace behind an iron guard (Damage halved, Burst +15%).`, "#38bdf8");
+        addLog(`🛡️ You brace behind an iron guard (DMG halved, Burst +15%).`, "#38bdf8");
+        addFloatText(`GUARD UP!`, 125, 300, "#38bdf8");
 
-      } else if (action === "potion") {
-        if (player.potions <= 0) {
-          addLog(`⚠️ Out of potions!`, "#ef4444");
-          return;
+      } else if (action === "burst") {
+        if (player.burst < 100) return;
+        player.burst = 0;
+        const dmg = Math.floor(player.atk * 2.2);
+        currentEnemy.hp = Math.max(0, currentEnemy.hp - dmg);
+
+        // Player burst heals few HP (e.g. 250 HP)
+        const healAmt = 250;
+        const actualHeal = Math.min(healAmt, player.maxHp - player.hp);
+        player.hp += actualHeal;
+
+        AudioEngine.play(940, 'sawtooth', 0.25);
+        addLog(`💥 CHALLENGER BURST! Armour breach for ${dmg} DMG!`, "#f59e0b");
+        addLog(`✨ Burst Vitality: Restored +${actualHeal} HP!`, "#38bdf8");
+        addFloatText(`BURST! -${dmg}`, 538, 65, "#f59e0b");
+        if (actualHeal > 0) {
+          addFloatText(`+${actualHeal} HP`, 125, 290, "#22c55e");
         }
-        player.potions--;
-        const healed = Math.min(600, player.maxHp - player.hp);
-        player.hp += healed;
-        AudioEngine.play(680, 'sine', 0.12);
-        addLog(`🧪 You quaff an apothecary vial (+${healed} HP).`, "#22c55e");
+        flashTimer = Date.now();
       }
 
       // Check Enemy Defeat
@@ -367,11 +414,11 @@
       }
 
       // Enemy Turn
-      setTimeout(enemyTurn, 350);
+      setTimeout(enemyTurn, 400);
     }
 
     function enemyTurn() {
-      if (gameState !== "battle" || currentEnemy.hp <= 0) return;
+      if (gameState !== "battle" || !currentEnemy || currentEnemy.hp <= 0) return;
       enemyTurns++;
 
       if (enemyTurns % 4 === 0) {
@@ -381,7 +428,8 @@
         player.hp = Math.max(0, player.hp - dmg);
         player.burst = Math.min(100, player.burst + 20);
         AudioEngine.play(260, 'sawtooth', 0.18);
-        addLog(`⚡ ${currentEnemy.name} unleashes BURST: [${currentEnemy.burst}] for ${dmg} DMG!`, "#ef4444");
+        addLog(`⚡ ${currentEnemy.name} BURST: [${currentEnemy.burst}] for ${dmg} DMG!`, "#ef4444");
+        addFloatText(`-${dmg} HP`, 125, 300, "#ef4444");
       } else {
         const variance = 0.85 + Math.random() * 0.3;
         let dmg = Math.max(25, Math.floor(currentEnemy.atk * variance - player.def * 0.4));
@@ -390,6 +438,7 @@
         player.burst = Math.min(100, player.burst + 10);
         AudioEngine.play(400, 'square', 0.06);
         addLog(`💥 ${currentEnemy.name} strikes you for ${dmg} DMG.`, "#f87171");
+        addFloatText(`-${dmg} HP`, 125, 300, "#f87171");
       }
 
       guarding = false;
@@ -402,10 +451,10 @@
     }
 
     function handleWinBout() {
-      const bounty = 50 + fightIndex * 20;
+      const bounty = 50 + fightIndex * 25;
       player.gold += bounty;
       AudioEngine.play(800, 'sine', 0.2);
-      addLog(`🎉 VICTORY! You defeated ${currentEnemy.name}! (+${bounty} Gold)`, "#ffe600");
+      addLog(`🎉 VICTORY! Defeated ${currentEnemy.name}! (+${bounty} Gold)`, "#ffe600");
 
       fightIndex++;
       if (fightIndex >= GAUNTLET_FIGHTS.length) {
@@ -415,7 +464,7 @@
         return;
       }
 
-      // Rest every 3 bouts
+      // Rest every 3 bouts in the Infirmary with Petra
       if (fightIndex % 3 === 0) {
         setTimeout(() => {
           gameState = "infirmary";
@@ -423,7 +472,7 @@
           addLog(`🌿 Resting in the Infirmary with Petra (Unit 017)...`, "#4ade80");
         }, 600);
       } else {
-        setTimeout(initFight, 700);
+        setTimeout(initFight, 750);
       }
     }
 
@@ -431,265 +480,464 @@
       AudioEngine.init();
       const healed = player.maxHp - player.hp;
       player.hp = player.maxHp;
-      const refilled = player.maxPotions - player.potions;
-      player.potions = player.maxPotions;
       AudioEngine.play(720, 'sine', 0.2);
-      addLog(`✨ Petra tends your wounds! Full HP (+${healed}) & Potions restored!`, "#4ade80");
-      setTimeout(initFight, 600);
+      addLog(`✨ Petra tends your wounds! Restored +${healed} HP!`, "#4ade80");
+      addFloatText(`FULL RESTORE! +${healed} HP`, 125, 290, "#22c55e");
+      setTimeout(initFight, 700);
     }
 
-    // --- DRAW LOOP ---
+    // --- RENDER LOOP ---
     function draw() {
       ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
-      if (gameState === "infirmary") {
-        drawInfirmary();
-      } else if (gameState === "victory") {
-        drawVictory();
-      } else if (gameState === "gameover") {
-        drawGameOver();
+      // STEP 1: Ambient Background
+      const isRest = (gameState === "infirmary");
+      const bgImg = isRest ? assets["bg_default"] : assets["bg_volcano"];
+      if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+        ctx.drawImage(bgImg, 0, 0, WIDTH, HEIGHT);
+        // Dim ambient overlay so boxes and glowing stars pop
+        ctx.fillStyle = "rgba(5, 8, 16, 0.48)";
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
       } else {
-        drawBattle();
+        ctx.fillStyle = isRest ? "#064e3b" : "#1a0b06";
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
       }
+
+      // STEP 2: Top-Right Window Platform & Character Sprite
+      drawTopRightSpriteWindow(isRest);
+
+      // STEP 3: The Star Divider UI Frame Overlay
+      const dividerImg = assets["divider"];
+      if (dividerImg && dividerImg.complete && dividerImg.naturalWidth > 0) {
+        ctx.drawImage(dividerImg, 0, 0, WIDTH, HEIGHT);
+      }
+
+      // STEP 4: Render Box Contents
+      if (gameState === "battle") {
+        drawTopLeftEnemyData();
+        drawBottomLeftPlayerData();
+        drawBottomCenterActions();
+        drawBottomRightLog();
+      } else if (gameState === "infirmary") {
+        drawTopLeftPetraData();
+        drawBottomLeftPlayerData();
+        drawBottomCenterInfirmaryActions();
+        drawBottomRightLog();
+      } else if (gameState === "victory") {
+        drawTopLeftVictoryData();
+        drawBottomLeftPlayerData();
+        drawBottomCenterRestartAction("VICTORY");
+        drawBottomRightLog();
+      } else if (gameState === "gameover") {
+        drawTopLeftGameOverData();
+        drawBottomLeftPlayerData();
+        drawBottomCenterRestartAction("GAMEOVER");
+        drawBottomRightLog();
+      }
+
+      // STEP 5: Floating Texts
+      drawFloatingTexts();
 
       requestAnimationFrame(draw);
     }
 
-    function drawBattle() {
-      // Arena Sky & Colosseum Wall
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(0, 0, WIDTH, 280);
+    // --- TOP RIGHT SPRITE WINDOW (380, 22, 316, 196) ---
+    function drawTopRightSpriteWindow(isRest) {
+      const rx = 380, ry = 22, rw = 316, rh = 196;
 
-      // Sand Ground
-      ctx.fillStyle = "#854d0e";
-      ctx.fillRect(0, 280, WIDTH, 200);
-      ctx.fillStyle = "#ca8a04";
-      ctx.fillRect(0, 280, WIDTH, 3);
-
-      // Colosseum Pillars
-      for (let x = 40; x < WIDTH; x += 120) {
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(x, 40, 45, 240);
-        ctx.fillStyle = "#f59e0b";
-        ctx.beginPath();
-        ctx.arc(x + 22, 60, 8, 0, Math.PI * 2);
-        ctx.fill();
+      // Platform crop from background (bottom oval platform at y: 600..980)
+      const bgImg = isRest ? assets["bg_default"] : assets["bg_volcano"];
+      if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+        ctx.drawImage(bgImg, 0, 600, 576, 380, rx, ry, rw, rh);
       }
 
-      // Enemy Sprite
-      const spr = sprites[currentEnemy.file];
-      const sprSize = 180;
-      const cx = WIDTH / 2;
-      const cy = 275 - sprSize;
-      if (spr && spr.complete && spr.naturalWidth > 0) {
-        ctx.drawImage(spr, cx - sprSize / 2, cy, sprSize, sprSize);
-      } else {
-        ctx.fillStyle = ELEM_COLORS[currentEnemy.element] || "#fff";
-        ctx.fillRect(cx - 50, cy + 40, 100, 140);
-      }
+      // Character Sprite
+      const spriteFile = isRest ? HEALER_PETRA.file : (currentEnemy ? currentEnemy.file : null);
+      if (spriteFile && assets[spriteFile]) {
+        const spr = assets[spriteFile];
+        const sprSize = 145;
+        const sx = rx + (rw - sprSize) / 2;
+        const sy = ry + rh - sprSize - 8; // positioned on top of the oval platform
 
-      if (Date.now() - flashTimer < 120) {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
-        ctx.fillRect(cx - sprSize / 2, cy, sprSize, sprSize);
-      }
+        if (spr.complete && spr.naturalWidth > 0) {
+          ctx.drawImage(spr, sx, sy, sprSize, sprSize);
+        }
 
-      // Enemy Header & HP Bar
-      const col = ELEM_COLORS[currentEnemy.element] || "#fff";
-      ctx.fillStyle = col;
-      ctx.font = "bold 15px 'Courier New', monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(`[BOUT ${fightIndex + 1}/10] ${currentEnemy.name} (${currentEnemy.stars}★ ${currentEnemy.element} ${currentEnemy.role})`, cx, 30);
-      ctx.font = "12px 'Courier New', monospace";
+        // White Hit Flash
+        if (!isRest && Date.now() - flashTimer < 120) {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+          ctx.fillRect(sx, sy, sprSize, sprSize);
+        }
+      }
+    }
+
+    // --- TOP LEFT: ENEMY DATA (24, 22, 316, 196) ---
+    function drawTopLeftEnemyData() {
+      if (!currentEnemy) return;
+      const x = 32, y = 30;
+      const elemCol = ELEM_COLORS[currentEnemy.element] || "#ffffff";
+
+      // Bout Tracker Header
+      ctx.textAlign = "left";
+      ctx.font = "bold 11px 'Courier New', monospace";
       ctx.fillStyle = "#94a3b8";
-      ctx.fillText(currentEnemy.title, cx, 48);
+      ctx.fillText(`⚔️ BOUT ${fightIndex + 1}/10 // ARENA OPPONENT`, x, y + 10);
 
-      // Enemy HP Bar
-      const barW = 260;
-      const barH = 10;
-      const barX = cx - barW / 2;
-      const barY = 56;
-      const hpRatio = Math.max(0, currentEnemy.hp / currentEnemy.maxHp);
-      ctx.fillStyle = "#1e293b";
+      // Enemy Name
+      ctx.font = "bold 20px 'Courier New', monospace";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(currentEnemy.name.toUpperCase(), x, y + 34);
+
+      // Stars & Affinity Pill
+      ctx.font = "bold 11px 'Courier New', monospace";
+      ctx.fillStyle = elemCol;
+      const starStr = "★".repeat(currentEnemy.stars) + "☆".repeat(5 - currentEnemy.stars);
+      ctx.fillText(`${starStr} ${currentEnemy.element} // ${currentEnemy.role.toUpperCase()}`, x, y + 50);
+
+      // HP Bar
+      const barX = x, barY = y + 62, barW = 296, barH = 14;
+      const ratio = Math.max(0, currentEnemy.hp / currentEnemy.maxHp);
+      ctx.fillStyle = "#0b121e";
       ctx.fillRect(barX, barY, barW, barH);
-      ctx.fillStyle = col;
-      ctx.fillRect(barX, barY, barW * hpRatio, barH);
-      ctx.strokeStyle = "#ffffff";
+      ctx.fillStyle = elemCol;
+      ctx.fillRect(barX, barY, barW * ratio, barH);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
       ctx.lineWidth = 1;
       ctx.strokeRect(barX, barY, barW, barH);
 
+      // HP Text
+      ctx.font = "bold 10px 'Courier New', monospace";
       ctx.fillStyle = "#ffffff";
+      ctx.fillText(`HP: ${currentEnemy.hp} / ${currentEnemy.maxHp} (${Math.round(ratio * 100)}%)`, barX + 6, barY + 11);
+
+      // Stats Pills
+      const py = barY + 28;
+      drawPill(barX, py, 92, 22, `ATK ${currentEnemy.atk}`, "#cbd5e1");
+      drawPill(barX + 102, py, 92, 22, `DEF ${currentEnemy.def}`, "#cbd5e1");
+      drawPill(barX + 204, py, 92, 22, `SPD ${currentEnemy.speed}`, "#cbd5e1");
+
+      // Burst Info & Lore Quote
       ctx.font = "bold 11px 'Courier New', monospace";
-      ctx.fillText(`${currentEnemy.hp} / ${currentEnemy.maxHp} HP`, cx, barY + 22);
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillText(`BURST: ${currentEnemy.burst}`, x, y + 130);
 
-      // Top Status Bar (Player)
+      ctx.font = "italic 10px 'Courier New', monospace";
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(currentEnemy.quote ? currentEnemy.quote.slice(0, 42) : currentEnemy.title, x, y + 148);
+    }
+
+    // --- TOP LEFT: PETRA INFIRMARY DATA ---
+    function drawTopLeftPetraData() {
+      const x = 32, y = 30;
       ctx.textAlign = "left";
-      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-      ctx.fillRect(0, 0, WIDTH, 24);
+      ctx.font = "bold 11px 'Courier New', monospace";
+      ctx.fillStyle = "#4ade80";
+      ctx.fillText(`🌿 INFIRMARY REST SANCTUARY`, x, y + 10);
+
+      ctx.font = "bold 20px 'Courier New', monospace";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("PETRA (UNIT 017)", x, y + 34);
+
+      ctx.font = "bold 11px 'Courier New', monospace";
+      ctx.fillStyle = "#22c55e";
+      ctx.fillText("★☆☆☆☆ EARTH // HEALER & APOTHECARY", x, y + 50);
+
+      ctx.fillStyle = "rgba(34, 197, 94, 0.12)";
+      ctx.fillRect(x, y + 62, 296, 50);
+      ctx.strokeStyle = "rgba(34, 197, 94, 0.4)";
+      ctx.strokeRect(x, y + 62, 296, 50);
+
+      ctx.font = "italic 11px 'Courier New', monospace";
+      ctx.fillStyle = "#d1fae5";
+      ctx.fillText("\"Rest here, gladiator. My soothing herbs", x + 10, y + 82);
+      ctx.fillText("and medicinal roots will heal your wounds.\"", x + 10, y + 98);
+
+      ctx.font = "bold 11px 'Courier New', monospace";
       ctx.fillStyle = "#facc15";
+      ctx.fillText("SANCTUARY EFFECT: RESTORES 100% FULL HP", x, y + 132);
+
+      ctx.font = "10px 'Courier New', monospace";
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("Petra is a healer and is never fought in the arena.", x, y + 150);
+    }
+
+    function drawTopLeftVictoryData() {
+      const x = 32, y = 30;
+      ctx.textAlign = "left";
       ctx.font = "bold 12px 'Courier New', monospace";
-      ctx.fillText(`HP: ${player.hp}/${player.maxHp} | BURST: ${player.burst}% | POTIONS: ${player.potions} | GOLD: ${player.gold} 💰`, 12, 16);
+      ctx.fillStyle = "#facc15";
+      ctx.fillText(`🏆 COLOSSEUM CHAMPION!`, x, y + 15);
+      ctx.font = "bold 18px 'Courier New', monospace";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("ALL 10 BOUTS CONQUERED", x, y + 42);
+      ctx.font = "12px 'Courier New', monospace";
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText(`Final Bounty: ${player.gold} Gold`, x, y + 70);
+      ctx.fillText(`Remaining HP: ${player.hp} / ${player.maxHp}`, x, y + 92);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("Queen Qin has been dethroned by your blade!", x, y + 120);
+    }
 
-      // Action Buttons & Battle Log (Bottom Panel)
-      ctx.fillStyle = "#090e1a";
-      ctx.fillRect(0, 340, WIDTH, 140);
-      ctx.fillStyle = "#00ffcc";
-      ctx.fillRect(0, 340, WIDTH, 2);
+    function drawTopLeftGameOverData() {
+      const x = 32, y = 30;
+      ctx.textAlign = "left";
+      ctx.font = "bold 12px 'Courier New', monospace";
+      ctx.fillStyle = "#ff007f";
+      ctx.fillText(`💀 DEFEATED IN THE ARENA`, x, y + 15);
+      ctx.font = "bold 18px 'Courier New', monospace";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(`FALLEN IN BOUT ${fightIndex + 1}/10`, x, y + 42);
+      ctx.font = "12px 'Courier New', monospace";
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText(`Felled by: ${currentEnemy ? currentEnemy.name : 'The Arena'}`, x, y + 70);
+      ctx.fillText(`Spoils gathered: ${player.gold} Gold`, x, y + 92);
+    }
 
-      // 4 Action Buttons
-      drawBtn(15, 355, 110, 45, "[1] ATTACK", "#00ffcc", true);
-      drawBtn(135, 355, 110, 45, "[2] DEFEND", "#38bdf8", true);
-      drawBtn(255, 355, 110, 45, `[3] BURST`, player.burst >= 100 ? "#f59e0b" : "#475569", player.burst >= 100);
-      drawBtn(375, 355, 110, 45, `[4] POTION (${player.potions})`, player.potions > 0 ? "#22c55e" : "#475569", player.potions > 0);
+    // --- BOTTOM LEFT: PLAYER DATA (20, 252, 212, 180) ---
+    function drawBottomLeftPlayerData() {
+      const x = 28, y = 260;
+      ctx.textAlign = "left";
 
-      // Logs Display
-      ctx.fillStyle = "#64748b";
+      // Header
+      ctx.font = "bold 11px 'Courier New', monospace";
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText(`🛡️ GLADIATOR // YOU`, x, y + 10);
+
+      // HP Bar
+      const barX = x, barY = y + 20, barW = 196, barH = 12;
+      const hpRatio = Math.max(0, player.hp / player.maxHp);
+      ctx.fillStyle = "#0b121e";
+      ctx.fillRect(barX, barY, barW, barH);
+
+      const hpColor = hpRatio > 0.5 ? "#22c55e" : (hpRatio > 0.25 ? "#facc15" : "#ef4444");
+      ctx.fillStyle = hpColor;
+      ctx.fillRect(barX, barY, barW * hpRatio, barH);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(barX, barY, barW, barH);
+
+      // HP Text
+      ctx.font = "bold 10px 'Courier New', monospace";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(`HP: ${player.hp} / ${player.maxHp}`, barX + 4, barY + 9);
+
+      // Burst Gauge
+      const bY = y + 46;
+      ctx.font = "bold 10px 'Courier New', monospace";
+      ctx.fillStyle = player.burst >= 100 ? "#f59e0b" : "#94a3b8";
+      ctx.fillText(`BURST GAUGE: ${player.burst}% ${player.burst >= 100 ? '[READY!]' : ''}`, x, bY);
+
+      const bgW = 196, bgH = 10;
+      ctx.fillStyle = "#0b121e";
+      ctx.fillRect(barX, bY + 4, bgW, bgH);
+      ctx.fillStyle = player.burst >= 100 ? "#f59e0b" : "#38bdf8";
+      ctx.fillRect(barX, bY + 4, bgW * (player.burst / 100), bgH);
+      ctx.strokeStyle = player.burst >= 100 ? "#facc15" : "rgba(255, 255, 255, 0.25)";
+      ctx.strokeRect(barX, bY + 4, bgW, bgH);
+
+      // Core Stats
       ctx.font = "11px 'Courier New', monospace";
-      ctx.fillText("ARENA LOGS:", 505, 360);
-      battleLog.forEach((log, i) => {
-        ctx.fillStyle = log.color;
-        ctx.font = "11px 'Courier New', monospace";
-        ctx.fillText(log.msg.slice(0, 38), 505, 380 + i * 18);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText(`⚔️ ATK: ${player.atk}  🛡️ DEF: ${player.def}`, x, y + 84);
+      ctx.fillText(`⚡ SPD: ${player.speed}  💰 GOLD: ${player.gold}`, x, y + 102);
+
+      // Progress Tracker
+      ctx.font = "bold 10px 'Courier New', monospace";
+      ctx.fillStyle = "#facc15";
+      ctx.fillText(`BOUTS WON: ${fightIndex}/10`, x, y + 124);
+      if (guarding) {
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText(`[DEFENSE GUARD ACTIVE]`, x, y + 140);
+      }
+    }
+
+    // --- BOTTOM CENTER: PLAYER ACTIONS (252, 275, 216, 157) ---
+    function drawBottomCenterActions() {
+      const bx = 262, w = 196;
+
+      // 1. Attack Button
+      const isAttHover = hoverAction === "attack";
+      drawActionBtn(bx, 282, w, 38, "[1] ATTACK", "Strike enemy (+25% Burst)", "#00ffcc", isAttHover, true);
+
+      // 2. Defend Button
+      const isDefHover = hoverAction === "defend";
+      drawActionBtn(bx, 328, w, 38, "[2] DEFEND", "Guard (50% DMG, +15% Burst)", "#38bdf8", isDefHover, true);
+
+      // 3. Burst Heal Button (Ready at 100%)
+      const isBurstReady = player.burst >= 100;
+      const isBurstHover = hoverAction === "burst" && isBurstReady;
+      const burstCol = isBurstReady ? "#f59e0b" : "#475569";
+      drawActionBtn(bx, 374, w, 44, `[3] BURST HEAL ⚡`, "2.2x DMG + Heals 250 HP!", burstCol, isBurstHover, isBurstReady);
+    }
+
+    function drawBottomCenterInfirmaryActions() {
+      const bx = 262, w = 196;
+      const isHover = hoverAction === "rest";
+      drawActionBtn(bx, 320, w, 56, "REST & RECOVER", "Heal 100% HP & Enter Arena", "#4ade80", isHover, true);
+    }
+
+    function drawBottomCenterRestartAction(mode) {
+      const bx = 262, w = 196;
+      const isHover = hoverAction === "restart";
+      const col = mode === "VICTORY" ? "#facc15" : "#00ffcc";
+      drawActionBtn(bx, 320, w, 56, "[R] PLAY AGAIN", "Restart Gauntlet Challenge", col, isHover, true);
+    }
+
+    function drawActionBtn(x, y, w, h, title, subtitle, color, isHover, isActive) {
+      ctx.fillStyle = isHover ? "rgba(30, 41, 59, 0.95)" : (isActive ? "#0e1626" : "#070a12");
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = isActive ? color : "#334155";
+      ctx.lineWidth = isHover ? 2 : 1.2;
+      ctx.strokeRect(x, y, w, h);
+
+      ctx.textAlign = "center";
+      ctx.font = "bold 12px 'Courier New', monospace";
+      ctx.fillStyle = isActive ? color : "#64748b";
+      ctx.fillText(title, x + w / 2, y + 17);
+
+      ctx.font = "9px 'Courier New', monospace";
+      ctx.fillStyle = isActive ? "#94a3b8" : "#475569";
+      ctx.fillText(subtitle, x + w / 2, y + 31);
+      ctx.textAlign = "left";
+    }
+
+    // --- BOTTOM RIGHT: COMBAT LOG (488, 252, 212, 180) ---
+    function drawBottomRightLog() {
+      const x = 496, y = 260;
+      ctx.textAlign = "left";
+      ctx.font = "bold 11px 'Courier New', monospace";
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(`📜 ARENA LOG`, x, y + 10);
+
+      battleLog.slice(0, 6).forEach((entry, i) => {
+        ctx.fillStyle = entry.color || "#cbd5e1";
+        ctx.font = "10px 'Courier New', monospace";
+        // Clean slice for fitting inside box width
+        const txt = entry.msg.length > 29 ? entry.msg.slice(0, 28) + "…" : entry.msg;
+        ctx.fillText(txt, x, y + 30 + i * 19);
       });
     }
 
-    function drawBtn(x, y, w, h, text, color, active) {
-      ctx.fillStyle = active ? "#1e293b" : "#0d1117";
+    function drawPill(x, y, w, h, text, color) {
+      ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
       ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#334155";
       ctx.strokeRect(x, y, w, h);
-
-      ctx.fillStyle = active ? color : "#64748b";
-      ctx.font = "bold 12px 'Courier New', monospace";
+      ctx.font = "bold 10px 'Courier New', monospace";
+      ctx.fillStyle = color;
       ctx.textAlign = "center";
-      ctx.fillText(text, x + w / 2, y + h / 2 + 5);
+      ctx.fillText(text, x + w / 2, y + h / 2 + 3);
       ctx.textAlign = "left";
     }
 
-    function drawInfirmary() {
-      // Infirmary Sanctuary
-      ctx.fillStyle = "#064e3b";
-      ctx.fillRect(0, 0, WIDTH, HEIGHT);
-      ctx.fillStyle = "#047857";
-      ctx.fillRect(0, 280, WIDTH, 200);
-
-      const cx = WIDTH / 2;
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#a7f3d0";
-      ctx.font = "bold 22px 'Courier New', monospace";
-      ctx.fillText("🌿 GLADIATORS INFIRMARY & SANCTUARY", cx, 50);
-      ctx.font = "14px 'Courier New', monospace";
-      ctx.fillStyle = "#6ee7b7";
-      ctx.fillText("Tended by Herbalist Petra (Unit 017)", cx, 75);
-
-      // Petra Sprite
-      const spr = sprites[HEALER_PETRA.file];
-      const sprSize = 170;
-      if (spr && spr.complete && spr.naturalWidth > 0) {
-        ctx.drawImage(spr, cx - sprSize / 2, 95, sprSize, sprSize);
-      }
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "14px 'Courier New', monospace";
-      ctx.fillText("\"Rest here, brave challenger. Let medicinal roots mend your wounds.\"", cx, 300);
-
-      // Action Button: Rest & Heal
-      drawBtn(cx - 150, 340, 300, 50, "[SPACE / CLICK] REST & HEAL FULL HP", "#4ade80", true);
-      ctx.textAlign = "left";
+    // --- FLOATING TEXT ANIMATIONS ---
+    function drawFloatingTexts() {
+      const now = Date.now();
+      floatingTexts = floatingTexts.filter(item => {
+        const age = now - item.born;
+        if (age > 850) return false;
+        const progress = age / 850;
+        const yOffset = item.y - progress * 32;
+        ctx.save();
+        ctx.globalAlpha = 1 - progress;
+        ctx.font = "bold 14px 'Courier New', monospace";
+        ctx.fillStyle = item.color;
+        ctx.textAlign = "center";
+        ctx.fillText(item.text, item.x, yOffset);
+        ctx.restore();
+        return true;
+      });
     }
 
-    function drawVictory() {
-      ctx.fillStyle = "#090e1a";
-      ctx.fillRect(0, 0, WIDTH, HEIGHT);
-      const cx = WIDTH / 2;
-      ctx.textAlign = "center";
-
-      ctx.fillStyle = "#facc15";
-      ctx.font = "bold 32px 'Courier New', monospace";
-      ctx.fillText("🏆 SUPREME ARENA CHAMPION!", cx, 120);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "16px 'Courier New', monospace";
-      ctx.fillText("You dethroned Queen Qin and conquered all 10 bouts of the Colosseum!", cx, 170);
-      ctx.fillText(`Final Gold: ${player.gold} | Remaining HP: ${player.hp}`, cx, 210);
-
-      drawBtn(cx - 120, 270, 240, 50, "[R] PLAY AGAIN", "#00ffcc", true);
-      ctx.textAlign = "left";
+    // --- MOUSE & KEYBOARD INPUT ---
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = WIDTH / rect.width;
+      const scaleY = HEIGHT / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
     }
 
-    function drawGameOver() {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.92)";
-      ctx.fillRect(0, 0, WIDTH, HEIGHT);
-      const cx = WIDTH / 2;
-      ctx.textAlign = "center";
+    canvas.addEventListener("mousemove", (e) => {
+      const { x, y } = getCanvasPos(e);
+      hoverAction = null;
 
-      ctx.fillStyle = "#ff007f";
-      ctx.font = "bold 36px 'Courier New', monospace";
-      ctx.fillText("💀 DEFEATED IN THE ARENA", cx, 140);
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "16px 'Courier New', monospace";
-      ctx.fillText(`You fell in Bout ${fightIndex + 1} with ${player.gold} Gold.`, cx, 190);
-
-      drawBtn(cx - 120, 260, 240, 50, "[R] TRY AGAIN", "#00ffcc", true);
-      ctx.textAlign = "left";
-    }
-
-    // --- INPUT CONTROLS ---
-    window.addEventListener("keydown", (e) => {
-      AudioEngine.init();
-
-      if (gameState === "infirmary") {
-        if (e.key === " " || e.key === "Enter" || e.key === "1") {
-          restAtInfirmary();
+      if (gameState === "battle") {
+        if (x >= 262 && x <= 262 + 196) {
+          if (y >= 282 && y <= 320) hoverAction = "attack";
+          else if (y >= 328 && y <= 366) hoverAction = "defend";
+          else if (y >= 374 && y <= 418) hoverAction = "burst";
         }
-      } else if (gameState === "battle") {
-        if (e.key === "1") playerAction("attack");
-        else if (e.key === "2") playerAction("defend");
-        else if (e.key === "3") playerAction("burst");
-        else if (e.key === "4") playerAction("potion");
+      } else if (gameState === "infirmary") {
+        if (x >= 262 && x <= 262 + 196 && y >= 320 && y <= 376) {
+          hoverAction = "rest";
+        }
       } else if (gameState === "victory" || gameState === "gameover") {
-        if (e.key.toLowerCase() === "r" || e.key === " ") {
-          fightIndex = 0;
-          player = { hp: 1600, maxHp: 1600, atk: 240, def: 160, potions: 3, maxPotions: 3, burst: 0, gold: 0 };
-          sessionSent = false;
-          startTime = Date.now();
-          initFight();
+        if (x >= 262 && x <= 262 + 196 && y >= 320 && y <= 376) {
+          hoverAction = "restart";
         }
       }
+      canvas.style.cursor = hoverAction ? "pointer" : "default";
     });
 
     canvas.addEventListener("click", (e) => {
       AudioEngine.init();
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = WIDTH / rect.width;
-      const scaleY = HEIGHT / rect.height;
-      const mx = (e.clientX - rect.left) * scaleX;
-      const my = (e.clientY - rect.top) * scaleY;
+      const { x, y } = getCanvasPos(e);
 
-      if (gameState === "infirmary") {
-        if (mx >= WIDTH / 2 - 150 && mx <= WIDTH / 2 + 150 && my >= 340 && my <= 390) {
+      if (gameState === "battle") {
+        if (x >= 262 && x <= 262 + 196) {
+          if (y >= 282 && y <= 320) playerAction("attack");
+          else if (y >= 328 && y <= 366) playerAction("defend");
+          else if (y >= 374 && y <= 418) playerAction("burst");
+        }
+      } else if (gameState === "infirmary") {
+        if (x >= 262 && x <= 262 + 196 && y >= 320 && y <= 376) {
           restAtInfirmary();
         }
-      } else if (gameState === "battle") {
-        if (my >= 355 && my <= 400) {
-          if (mx >= 15 && mx <= 125) playerAction("attack");
-          else if (mx >= 135 && mx <= 245) playerAction("defend");
-          else if (mx >= 255 && mx <= 365) playerAction("burst");
-          else if (mx >= 375 && mx <= 485) playerAction("potion");
-        }
       } else if (gameState === "victory" || gameState === "gameover") {
-        if (mx >= WIDTH / 2 - 120 && mx <= WIDTH / 2 + 120 && my >= 260 && my <= 320) {
-          fightIndex = 0;
-          player = { hp: 1600, maxHp: 1600, atk: 240, def: 160, potions: 3, maxPotions: 3, burst: 0, gold: 0 };
-          sessionSent = false;
-          startTime = Date.now();
-          initFight();
+        if (x >= 262 && x <= 262 + 196 && y >= 320 && y <= 376) {
+          restartGauntlet();
         }
       }
     });
 
-    // Start initial fight
+    window.addEventListener("keydown", (e) => {
+      AudioEngine.init();
+      if (gameState === "battle") {
+        if (e.key === "1") playerAction("attack");
+        else if (e.key === "2") playerAction("defend");
+        else if (e.key === "3") playerAction("burst");
+      } else if (gameState === "infirmary") {
+        if (e.key === " " || e.key === "Enter" || e.key === "1") {
+          restAtInfirmary();
+        }
+      } else if (gameState === "victory" || gameState === "gameover") {
+        if (e.key.toLowerCase() === "r" || e.key === " " || e.key === "Enter") {
+          restartGauntlet();
+        }
+      }
+    });
+
+    function restartGauntlet() {
+      fightIndex = 0;
+      player = {
+        hp: 1600,
+        maxHp: 1600,
+        atk: 240,
+        def: 160,
+        speed: 170,
+        burst: 0,
+        gold: 0
+      };
+      sessionSent = false;
+      startTime = Date.now();
+      battleLog = [];
+      initFight();
+    }
+
+    // Initial Start
     initFight();
     draw();
   </script>

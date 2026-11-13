@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Gladiators Arena // The Colosseum
 A turn-based Gauntlet RPG featuring the champions of Narm's Gladiators Arena.
+Uses Star Divider UI overlay, Volcano & Default backgrounds, no potions.
+Burst heals the player for a small amount of HP.
 Sprites and stats are derived directly from data/units.json.
 """
 
@@ -18,11 +20,10 @@ CANDIDATE_ASSET_DIRS = [
 ]
 ASSET_DIR = next((d for d in CANDIDATE_ASSET_DIRS if os.path.isdir(d)), CANDIDATE_ASSET_DIRS[0])
 
-SCENE_W, SCENE_H = 640, 280
-ENEMY_BOX = 200
+# Canvas dimensions matching the star divider (720x512)
+SCENE_W, SCENE_H = 720, 512
 
 # The 10 Combatants in the Arena Gauntlet (derived from units.json with 'arena dei gladiatori' in lore)
-# Sorted in a rising gauntlet difficulty progression:
 GAUNTLET_FIGHTS = [
     {
         "id": "unit_023",
@@ -38,8 +39,8 @@ GAUNTLET_FIGHTS = [
         "defense": 140,
         "speed": 120,
         "burst_name": "Scudo fiammante",
-        "burst_desc": "Protegge gli alleati facendo fuoriuscire fiamme dall'armatura.",
-        "lore": "Fabbro trasformato in cyborg con un'armatura arroventata, vuole diventare il nuovo re dell'arena dei gladiatori."
+        "burst_desc": "Protects allies by releasing flames from his armor.",
+        "lore": "Forge-hardened cyborg eager to conquer the Colosseum."
     },
     {
         "id": "unit_043",
@@ -55,8 +56,8 @@ GAUNTLET_FIGHTS = [
         "defense": 130,
         "speed": 190,
         "burst_name": "Pugno Tellurico",
-        "burst_desc": "Scatena una raffica di colpi rinforzati dalla forza della terra.",
-        "lore": "Una giovane lottatrice che ha imparato a incanalare la forza della terra nei propri pugni. Una delle favorite dell'arena."
+        "burst_desc": "Channels tectonic earth energy into devastating punches.",
+        "lore": "Channels tectonic earth energy into devastating punches."
     },
     {
         "id": "unit_029",
@@ -72,8 +73,8 @@ GAUNTLET_FIGHTS = [
         "defense": 170,
         "speed": 190,
         "burst_name": "Scudo di Luce",
-        "burst_desc": "Erige una barriera luminosa che riduce il danno subito.",
-        "lore": "Scudiero del tempio che ha imparato a proiettare barriere di luce. In passato combatteva all'arena dei gladiatori."
+        "burst_desc": "Projects a luminous barrier that reduces incoming damage.",
+        "lore": "Former temple squire seasoned by years in the arena pit."
     },
     # --- INFIRMARY 1 (Petra, unit_017) ---
     {
@@ -90,8 +91,8 @@ GAUNTLET_FIGHTS = [
         "defense": 180,
         "speed": 135,
         "burst_name": "Scudo Felino",
-        "burst_desc": "Aumenta di molto la difesa dell'alleato con gli HP più bassi.",
-        "lore": "Uno degli ultimi sopravvissuti di un'antica razza di Narm, padre di Khao. Noto a tutti come la bestia dell'arena dei gladiatori."
+        "burst_desc": "Massively boosts the defense of the ally with lowest HP.",
+        "lore": "Ancient primal guardian known as the beast of the sands."
     },
     {
         "id": "unit_063",
@@ -107,8 +108,8 @@ GAUNTLET_FIGHTS = [
         "defense": 110,
         "speed": 120,
         "burst_name": "Pugno veloce",
-        "burst_desc": "Infligge danni ad un nemico ed incrementa la propria velocità.",
-        "lore": "Guerriero forgiato nell'arena dei gladiatori, assieme a Tom cerca di sconfiggere la regina dei gladiatori."
+        "burst_desc": "A rapid flurry of fiery punches.",
+        "lore": "Swift boxer climbing the ranks to challenge the crown."
     },
     {
         "id": "unit_054",
@@ -124,8 +125,8 @@ GAUNTLET_FIGHTS = [
         "defense": 170,
         "speed": 120,
         "burst_name": "Martello accecante",
-        "burst_desc": "Infligge grandi danni e riduce la velocità del nemico.",
-        "lore": "Fabbro che forgia armi e armature abbaglianti per difendere la sua città. Le testa personalmente nell'arena dei gladiatori."
+        "burst_desc": "A blinding hammer strike that shatters armor.",
+        "lore": "Fabled craftsman wielding a blinding arena hammer."
     },
     # --- INFIRMARY 2 (Petra, unit_017) ---
     {
@@ -141,14 +142,14 @@ GAUNTLET_FIGHTS = [
         "attack": 140,
         "defense": 170,
         "speed": 120,
-        "burst_name": "Pugno difensivo",
-        "burst_desc": "Infligge danni ad un nemico ed incrementa la propria difesa.",
-        "lore": "Guerriero forgiato nell'arena dei gladiatori, rivale di Dan."
+        "burst_name": "Aura bollente",
+        "burst_desc": "Radiates scalding heat, damaging all nearby.",
+        "lore": "An indomitable wall who radiates boiling combat fury."
     },
     {
         "id": "unit_008",
         "name": "Bouldra",
-        "title": "Mountain Colossus",
+        "title": "Titan of the Pit",
         "file": "unit_008.png",
         "element": "EARTH",
         "stars": 4,
@@ -158,14 +159,14 @@ GAUNTLET_FIGHTS = [
         "attack": 200,
         "defense": 440,
         "speed": 80,
-        "burst_name": "Fortezza Vivente",
-        "burst_desc": "Assorbe i colpi al posto degli alleati per un turno.",
-        "lore": "Una gigantessa della montagna il cui scudo non è mai stato sfondato. Partecipa saltuariamente all'arena dei gladiatori."
+        "burst_name": "Fortezza Terrestre",
+        "burst_desc": "Erects an impenetrable earthen fortress.",
+        "lore": "Living mountain of stone; unmatched defensive fortitude."
     },
     {
         "id": "unit_010",
         "name": "Vexis",
-        "title": "The Dark Legend / Former King",
+        "title": "Shadow Sovereign",
         "file": "unit_010.png",
         "element": "DARK",
         "stars": 5,
@@ -175,15 +176,15 @@ GAUNTLET_FIGHTS = [
         "attack": 480,
         "defense": 200,
         "speed": 280,
-        "burst_name": "Eclipse Totale",
-        "burst_desc": "Oscura il campo di battaglia e infligge danni massicci a tutti i nemici.",
-        "lore": "La leggenda nera. Si dice che Vexis abbia affrontato da solo un intero esercito. In passato era il re dell'arena dei gladiatori."
+        "burst_name": "Lame Oscure",
+        "burst_desc": "Dark blades that slice through all defenses.",
+        "lore": "Lethal dark assassin reigning undefeated over contenders."
     },
     # --- INFIRMARY 3 (Petra, unit_017) ---
     {
         "id": "unit_064",
         "name": "Qin",
-        "title": "The Queen of Gladiators (CHAMPION)",
+        "title": "Queen of Gladiators",
         "file": "unit_064.png",
         "element": "FIRE",
         "stars": 5,
@@ -194,8 +195,8 @@ GAUNTLET_FIGHTS = [
         "defense": 170,
         "speed": 150,
         "burst_name": "Pugno devastante",
-        "burst_desc": "Infligge danni ad un nemico ed incrementa la propria difesa, velocità e attacco.",
-        "lore": "La regina dei gladiatori. La lottatrice più forte dell'arena."
+        "burst_desc": "A devastating punch that boosts her own stats.",
+        "lore": "The undisputed monarch of the Colosseum. Final Boss."
     }
 ]
 
@@ -213,7 +214,7 @@ HEALER_PETRA = {
     "defense": 110,
     "speed": 140,
     "burst_name": "Radici curative",
-    "lore": "Erborista che intrappola i nemici con radici. Le sue conoscenze le permettono di guarire i combattenti dell'arena dei gladiatori."
+    "lore": "My soothing herbs and medicinal roots will restore your strength."
 }
 
 ELEMENT_COLORS = {
@@ -232,8 +233,6 @@ class Player:
         self.attack = 240
         self.defense = 160
         self.speed = 170
-        self.potions = 3
-        self.max_potions = 3
         self.burst_gauge = 0  # 0 to 100%
         self.gold = 0
         self.bouts_won = 0
@@ -246,9 +245,7 @@ class Player:
     def full_restore(self):
         healed = self.max_hp - self.hp
         self.hp = self.max_hp
-        potions_refilled = self.max_potions - self.potions
-        self.potions = self.max_potions
-        return healed, potions_refilled
+        return healed
 
 
 class GladiatorsArena:
@@ -256,9 +253,11 @@ class GladiatorsArena:
         self.root = root
         root.title("Gladiators Arena // Colosseum Gauntlet")
         root.resizable(False, False)
+        root.configure(bg="#070a12")
         os.makedirs(ASSET_DIR, exist_ok=True)
 
         self.images = {}
+        self.bg_images = {}
         self.choices = []
         self.player = None
         self.enemy = None
@@ -267,9 +266,9 @@ class GladiatorsArena:
         self.guarding = False
         self.enemy_turns = 0
 
-        # UI Canvas
+        # UI Canvas (720x512 to match star divider)
         self.canvas = tk.Canvas(root, width=SCENE_W, height=SCENE_H,
-                                highlightthickness=0, bg="#0d1117")
+                                highlightthickness=0, bg="#070a12")
         self.canvas.pack()
 
         # Status Bar
@@ -279,7 +278,7 @@ class GladiatorsArena:
         self.status.pack(fill="x")
 
         # Scrollable Battle / Dialogue Log
-        self.log_box = tk.Text(root, height=8, wrap="word", state="disabled",
+        self.log_box = tk.Text(root, height=6, wrap="word", state="disabled",
                                bg="#0b0e14", fg="#c9d1d9",
                                font=("Courier", 10))
         self.log_box.pack(fill="x", padx=8, pady=4)
@@ -289,9 +288,28 @@ class GladiatorsArena:
         self.button_bar.pack(fill="x", pady=6)
         root.bind("<Key>", self.on_key)
 
+        # Preload backgrounds
+        self.preload_backgrounds()
+
         self.new_game()
 
     # ---------- Asset Loading ----------
+    def preload_backgrounds(self):
+        """Preload star divider UI and background images."""
+        bg_files = {
+            "star_divider": "star_divider_ui.png",
+            "bg_volcano": "bg_volcano.png",
+            "bg_default": "bg_default.png"
+        }
+        for key, filename in bg_files.items():
+            filepath = self.find_sprite_file(filename)
+            if filepath:
+                try:
+                    raw = tk.PhotoImage(file=filepath)
+                    self.bg_images[key] = raw
+                except Exception as e:
+                    print(f"[GladiatorsArena] Warning: could not load {filename}: {e}")
+
     def find_sprite_file(self, filename):
         for candidate in CANDIDATE_ASSET_DIRS:
             p = os.path.join(candidate, filename)
@@ -314,71 +332,259 @@ class GladiatorsArena:
             print(f"[GladiatorsArena] Warning: could not load {filename}: {e}")
             return None
 
-    # ---------- Scene Drawing ----------
+    # ---------- Scene Drawing with Star Divider UI ----------
     def draw_arena_scene(self, unit_info, is_healer=False):
         c = self.canvas
         c.delete("all")
 
-        if is_healer:
-            # Infirmary Room: Calming jade-green stone masonry & healing sanctuary
-            c.create_rectangle(0, 0, SCENE_W, 200, fill="#0f291e", outline="")
-            c.create_rectangle(0, 200, SCENE_W, SCENE_H, fill="#081812", outline="")
-            # Decorative apothecary shelves & banners
-            c.create_line(0, 200, SCENE_W, 200, fill="#22c55e", width=2)
-            c.create_text(SCENE_W // 2, 22, text="🌿 THE GLADIATORS INFIRMARY // APOTHECARY",
-                          fill="#4ade80", font=("Courier", 13, "bold"))
-            c.create_text(SCENE_W // 2, 42, text="Tended by Herbalist Petra (Unit 017)",
-                          fill="#86efac", font=("Courier", 10))
+        # === STEP 1: Full-screen background ===
+        bg_key = "bg_default" if is_healer else "bg_volcano"
+        bg_img = self.bg_images.get(bg_key)
+        if bg_img:
+            # Scale background to canvas using subsample
+            bg_w, bg_h = bg_img.width(), bg_img.height()
+            # We need to fit 576x1024 into 720x512, so we subsample vertically
+            sub_x = max(1, bg_w // SCENE_W)
+            sub_y = max(1, bg_h // SCENE_H)
+            try:
+                scaled_bg = bg_img.subsample(sub_x, sub_y)
+                self.bg_images["_scaled_bg"] = scaled_bg  # keep reference
+                c.create_image(SCENE_W // 2, SCENE_H // 2, image=scaled_bg, anchor="center")
+            except Exception:
+                c.create_rectangle(0, 0, SCENE_W, SCENE_H,
+                                   fill="#064e3b" if is_healer else "#1a0b06", outline="")
         else:
-            # Colosseum Sands: Sandy ground and dark stone arches with torchglow
-            c.create_rectangle(0, 0, SCENE_W, 195, fill="#1c1613", outline="")
-            c.create_rectangle(0, 195, SCENE_W, SCENE_H, fill="#8c6d36", outline="")
-            c.create_line(0, 195, SCENE_W, 195, fill="#d4af37", width=2)
-            # Pillars / Arches
-            for x in range(30, SCENE_W, 100):
-                c.create_rectangle(x, 40, x + 35, 195, fill="#2d241e", outline="#3f3229")
-                c.create_oval(x + 10, 48, x + 25, 63, fill="#e65100", outline="#ffe082")
-            # Title
-            round_num = self.fight_idx + 1
-            boss_tag = "👑 FINAL CHAMPIONSHIP BOUT" if round_num == 10 else f"⚔️ BOUT {round_num} / {len(GAUNTLET_FIGHTS)}"
-            c.create_text(SCENE_W // 2, 20, text=f"COLOSSEUM GAUNTLET // {boss_tag}",
-                          fill="#facc15", font=("Courier", 12, "bold"))
+            c.create_rectangle(0, 0, SCENE_W, SCENE_H,
+                               fill="#064e3b" if is_healer else "#1a0b06", outline="")
 
-        # Sprite Rendering (Centered above the ground line)
-        cx = SCENE_W // 2
-        bottom_y = 230
+        # Dim overlay for readability
+        c.create_rectangle(0, 0, SCENE_W, SCENE_H, fill="#070a12",
+                           stipple="gray25", outline="")
+
+        # === STEP 2: Enemy/Petra sprite in top-right window (380, 22, 316, 196) ===
         sprite = self.load_unit_sprite(unit_info["file"], zoom_factor=3)
-
         if sprite:
-            c.create_image(cx, bottom_y, image=sprite, anchor="s")
+            # Center sprite in the TR box
+            tr_cx = 380 + 316 // 2  # ~538
+            tr_cy = 22 + 196 // 2   # ~120
+            c.create_image(tr_cx, tr_cy, image=sprite, anchor="center")
         else:
-            # Styled fallback box with unit initials
+            # Fallback colored rectangle
             color = ELEMENT_COLORS.get(unit_info.get("element", "FIRE"), "#eab308")
-            c.create_rectangle(cx - 50, bottom_y - 120, cx + 50, bottom_y,
-                               fill="#161b22", outline=color, width=3)
-            c.create_text(cx, bottom_y - 60, text=unit_info["name"],
+            c.create_rectangle(420, 50, 660, 190, fill="#161b22", outline=color, width=3)
+            c.create_text(540, 120, text=unit_info["name"],
                           fill="#ffffff", font=("Courier", 14, "bold"))
 
-        # HP Bar & Unit Label (during battle)
-        if not is_healer and self.enemy:
-            e = self.enemy
-            color = ELEMENT_COLORS.get(e["element"], "#ffffff")
-            name_text = f"{e['name']} ({e['stars']}★ {e['element']} {e['role']}) - {e['title']}"
-            c.create_text(cx, 48, text=name_text, fill=color, font=("Courier", 11, "bold"))
+        # === STEP 3: Star Divider overlay on top ===
+        divider = self.bg_images.get("star_divider")
+        if divider:
+            c.create_image(0, 0, image=divider, anchor="nw")
 
-            # Health bar above enemy
-            bar_w = 220
-            bar_h = 10
-            bar_x = cx - bar_w // 2
-            bar_y = 65
-            hp_ratio = max(0.0, e["hp"] / e["max_hp"])
+        # === STEP 4: Fill the 5 boxes with content ===
+        if is_healer:
+            self._draw_top_left_petra(c)
+        elif self.enemy:
+            self._draw_top_left_enemy(c)
 
-            c.create_rectangle(bar_x - 1, bar_y - 1, bar_x + bar_w + 1, bar_y + bar_h + 1,
-                               fill="#0d1117", outline="#ffffff", width=1)
-            c.create_rectangle(bar_x, bar_y, bar_x + int(bar_w * hp_ratio), bar_y + bar_h,
-                               fill=color, outline="")
-            c.create_text(cx, bar_y + 18, text=f"{max(0, int(e['hp']))} / {e['max_hp']} HP",
-                          fill="#ffffff", font=("Courier", 9, "bold"))
+        self._draw_bottom_left_player(c)
+        self._draw_bottom_right_log(c)
+
+        if is_healer:
+            self._draw_bottom_center_infirmary(c)
+        elif self.current_state == "battle":
+            self._draw_bottom_center_battle(c)
+
+    # --- TOP LEFT: ENEMY DATA (box area: 22-341 x, 20-219 y) ---
+    def _draw_top_left_enemy(self, c):
+        x, y = 32, 28
+        e = self.enemy
+        elem_col = ELEMENT_COLORS.get(e["element"], "#ffffff")
+
+        c.create_text(x, y + 10, anchor="w",
+                      text=f"⚔️ BOUT {self.fight_idx + 1}/10 // ARENA OPPONENT",
+                      fill="#94a3b8", font=("Courier", 9, "bold"))
+
+        c.create_text(x, y + 32, anchor="w",
+                      text=e["name"].upper(),
+                      fill="#ffffff", font=("Courier", 18, "bold"))
+
+        star_str = "★" * e["stars"] + "☆" * (5 - e["stars"])
+        c.create_text(x, y + 50, anchor="w",
+                      text=f"{star_str} {e['element']} // {e['role'].upper()}",
+                      fill=elem_col, font=("Courier", 10, "bold"))
+
+        # HP Bar
+        bar_x, bar_y, bar_w, bar_h = x, y + 64, 290, 14
+        hp_ratio = max(0.0, e["hp"] / e["max_hp"])
+        c.create_rectangle(bar_x, bar_y, bar_x + bar_w, bar_y + bar_h,
+                           fill="#0b121e", outline="#444444")
+        c.create_rectangle(bar_x, bar_y, bar_x + int(bar_w * hp_ratio), bar_y + bar_h,
+                           fill=elem_col, outline="")
+        c.create_text(bar_x + 6, bar_y + 7, anchor="w",
+                      text=f"HP: {max(0, int(e['hp']))} / {e['max_hp']}",
+                      fill="#ffffff", font=("Courier", 8, "bold"))
+
+        # Stats
+        c.create_text(x, y + 96, anchor="w",
+                      text=f"ATK {e['attack']}  |  DEF {e['defense']}  |  SPD {e['speed']}",
+                      fill="#cbd5e1", font=("Courier", 9))
+
+        # Burst
+        c.create_text(x, y + 118, anchor="w",
+                      text=f"BURST: {e['burst_name']}",
+                      fill="#f59e0b", font=("Courier", 9, "bold"))
+
+        # Lore
+        lore_text = e.get("lore", e["title"])
+        if len(lore_text) > 50:
+            lore_text = lore_text[:48] + "…"
+        c.create_text(x, y + 138, anchor="w",
+                      text=lore_text,
+                      fill="#94a3b8", font=("Courier", 8, "italic"))
+
+    # --- TOP LEFT: PETRA DATA ---
+    def _draw_top_left_petra(self, c):
+        x, y = 32, 28
+
+        c.create_text(x, y + 10, anchor="w",
+                      text="🌿 INFIRMARY REST SANCTUARY",
+                      fill="#4ade80", font=("Courier", 9, "bold"))
+
+        c.create_text(x, y + 32, anchor="w",
+                      text="PETRA (UNIT 017)",
+                      fill="#ffffff", font=("Courier", 18, "bold"))
+
+        c.create_text(x, y + 50, anchor="w",
+                      text="★☆☆☆☆ EARTH // HEALER & APOTHECARY",
+                      fill="#22c55e", font=("Courier", 10, "bold"))
+
+        # Petra quote box
+        c.create_rectangle(x, y + 65, x + 290, y + 115,
+                           fill="#0a1e14", outline="#22c55e")
+        c.create_text(x + 10, y + 80, anchor="w",
+                      text='"Rest here, gladiator. My herbs',
+                      fill="#d1fae5", font=("Courier", 9, "italic"))
+        c.create_text(x + 10, y + 95, anchor="w",
+                      text='will heal your wounds."',
+                      fill="#d1fae5", font=("Courier", 9, "italic"))
+
+        c.create_text(x, y + 132, anchor="w",
+                      text="RESTORES 100% FULL HP",
+                      fill="#facc15", font=("Courier", 9, "bold"))
+
+        c.create_text(x, y + 150, anchor="w",
+                      text="Petra is never fought in the arena.",
+                      fill="#94a3b8", font=("Courier", 8))
+
+    # --- BOTTOM LEFT: PLAYER DATA (box area: 20-231 x, 252-431 y) ---
+    def _draw_bottom_left_player(self, c):
+        x, y = 28, 260
+        p = self.player
+
+        c.create_text(x, y + 10, anchor="w",
+                      text="🛡️ GLADIATOR // YOU",
+                      fill="#38bdf8", font=("Courier", 9, "bold"))
+
+        # HP Bar
+        bar_x, bar_y, bar_w, bar_h = x, y + 22, 196, 12
+        hp_ratio = max(0.0, p.hp / p.max_hp)
+        hp_col = "#22c55e" if hp_ratio > 0.5 else ("#facc15" if hp_ratio > 0.25 else "#ef4444")
+        c.create_rectangle(bar_x, bar_y, bar_x + bar_w, bar_y + bar_h,
+                           fill="#0b121e", outline="#444444")
+        c.create_rectangle(bar_x, bar_y, bar_x + int(bar_w * hp_ratio), bar_y + bar_h,
+                           fill=hp_col, outline="")
+        c.create_text(bar_x + 4, bar_y + 6, anchor="w",
+                      text=f"HP: {max(0, int(p.hp))} / {p.max_hp}",
+                      fill="#ffffff", font=("Courier", 8, "bold"))
+
+        # Burst Gauge
+        by = y + 48
+        burst_col = "#f59e0b" if p.burst_gauge >= 100 else "#38bdf8"
+        burst_label = f"BURST: {p.burst_gauge}% {'[READY!]' if p.burst_gauge >= 100 else ''}"
+        c.create_text(x, by, anchor="w",
+                      text=burst_label,
+                      fill=burst_col, font=("Courier", 8, "bold"))
+
+        bg_x, bg_y, bg_w, bg_h = x, by + 6, 196, 8
+        c.create_rectangle(bg_x, bg_y, bg_x + bg_w, bg_y + bg_h,
+                           fill="#0b121e", outline="#444444")
+        c.create_rectangle(bg_x, bg_y, bg_x + int(bg_w * (p.burst_gauge / 100)), bg_y + bg_h,
+                           fill=burst_col, outline="")
+
+        # Core Stats
+        c.create_text(x, y + 78, anchor="w",
+                      text=f"ATK: {p.attack}  DEF: {p.defense}",
+                      fill="#cbd5e1", font=("Courier", 9))
+        c.create_text(x, y + 96, anchor="w",
+                      text=f"SPD: {p.speed}  GOLD: {p.gold}",
+                      fill="#cbd5e1", font=("Courier", 9))
+
+        # Progress
+        c.create_text(x, y + 118, anchor="w",
+                      text=f"BOUTS WON: {self.fight_idx}/10",
+                      fill="#facc15", font=("Courier", 9, "bold"))
+
+        if self.guarding:
+            c.create_text(x, y + 138, anchor="w",
+                          text="[DEFENSE GUARD ACTIVE]",
+                          fill="#38bdf8", font=("Courier", 8, "bold"))
+
+    # --- BOTTOM CENTER: BATTLE ACTIONS (box area: 252-467 x, 275-431 y) ---
+    def _draw_bottom_center_battle(self, c):
+        bx, bw = 262, 196
+
+        # Attack
+        c.create_rectangle(bx, 282, bx + bw, 318, fill="#0e1626", outline="#00ffcc")
+        c.create_text(bx + bw // 2, 294, text="[1] ATTACK",
+                      fill="#00ffcc", font=("Courier", 10, "bold"))
+        c.create_text(bx + bw // 2, 310, text="Strike enemy (+25% Burst)",
+                      fill="#94a3b8", font=("Courier", 7))
+
+        # Defend
+        c.create_rectangle(bx, 326, bx + bw, 362, fill="#0e1626", outline="#38bdf8")
+        c.create_text(bx + bw // 2, 338, text="[2] DEFEND",
+                      fill="#38bdf8", font=("Courier", 10, "bold"))
+        c.create_text(bx + bw // 2, 354, text="Guard (50% DMG, +15% Burst)",
+                      fill="#94a3b8", font=("Courier", 7))
+
+        # Burst Heal
+        burst_col = "#f59e0b" if self.player.burst_gauge >= 100 else "#475569"
+        c.create_rectangle(bx, 370, bx + bw, 418, fill="#0e1626", outline=burst_col)
+        c.create_text(bx + bw // 2, 386, text="[3] BURST HEAL ⚡",
+                      fill=burst_col, font=("Courier", 10, "bold"))
+        c.create_text(bx + bw // 2, 404, text="2.2x DMG + Heals 250 HP!",
+                      fill="#94a3b8" if self.player.burst_gauge >= 100 else "#475569",
+                      font=("Courier", 7))
+
+    # --- BOTTOM CENTER: INFIRMARY ACTION ---
+    def _draw_bottom_center_infirmary(self, c):
+        bx, bw = 262, 196
+        c.create_rectangle(bx, 320, bx + bw, 376, fill="#0e1626", outline="#4ade80", width=2)
+        c.create_text(bx + bw // 2, 340, text="[1] REST & RECOVER",
+                      fill="#4ade80", font=("Courier", 10, "bold"))
+        c.create_text(bx + bw // 2, 358, text="Heal 100% HP & Enter Arena",
+                      fill="#94a3b8", font=("Courier", 7))
+
+    # --- BOTTOM RIGHT: LOG (box area: 488-699 x, 252-431 y) ---
+    def _draw_bottom_right_log(self, c):
+        x, y = 496, 260
+        c.create_text(x, y + 10, anchor="w",
+                      text="📜 ARENA LOG",
+                      fill="#94a3b8", font=("Courier", 9, "bold"))
+
+        # We show the last few log lines from the Text widget
+        try:
+            self.log_box.config(state="normal")
+            content = self.log_box.get("1.0", "end").strip().split("\n")
+            self.log_box.config(state="disabled")
+            recent = content[-5:] if len(content) >= 5 else content
+            for i, line in enumerate(recent):
+                text = line[:28] + "…" if len(line) > 28 else line
+                c.create_text(x, y + 30 + i * 16, anchor="w",
+                              text=text,
+                              fill="#cbd5e1", font=("Courier", 7))
+        except Exception:
+            pass
 
     def update_status(self):
         p = self.player
@@ -387,7 +593,6 @@ class GladiatorsArena:
             text=f"GAUNTLET: {round_display}  |  "
                  f"HP: {max(0, int(p.hp))}/{p.max_hp}  |  "
                  f"BURST: {p.burst_gauge}%  |  "
-                 f"POTIONS: {p.potions}/{p.max_potions}  |  "
                  f"GOLD: {p.gold} 💰"
         )
 
@@ -426,9 +631,9 @@ class GladiatorsArena:
         self.current_state = "battle"
 
         self.say("=== WELCOME TO THE GLADIATORS ARENA GAUNTLET ===")
-        self.say("Survive 10 grueling bouts against Narm's strongest arena champions.")
-        self.say("Every 3 fights, rest in the infirmary with Herbalist Petra (Unit 017) to restore HP.")
-        self.say("Conquer the sands and defeat Queen Qin to claim the arena crown!\n")
+        self.say("Survive 10 grueling bouts. Every 3 fights, rest with Petra.")
+        self.say("Burst heals you for 250 HP and deals 2.2x damage!")
+        self.say("Conquer the sands and defeat Queen Qin!\n")
 
         self.start_current_fight()
 
@@ -456,9 +661,8 @@ class GladiatorsArena:
         }
 
         self.say(f"--- [BOUT {self.fight_idx + 1} / 10] ---")
-        self.say(f"An opponent enters the arena: {self.enemy['name']} ({self.enemy['stars']}★ {self.enemy['element']} {self.enemy['role']})!")
-        self.say(f"Lore: \"{self.enemy['lore']}\"")
-        self.say(f"Enemy Stats: HP {self.enemy['hp']} | ATK {self.enemy['attack']} | DEF {self.enemy['defense']}\n")
+        self.say(f"{self.enemy['name']} ({self.enemy['stars']}★ {self.enemy['element']} {self.enemy['role']}) enters!")
+        self.say(f"HP {self.enemy['hp']} | ATK {self.enemy['attack']} | DEF {self.enemy['defense']}\n")
 
         self.fight_menu()
 
@@ -469,12 +673,11 @@ class GladiatorsArena:
         choices = [
             ("Attack", lambda: self.combat_action("attack")),
             ("Defend", lambda: self.combat_action("defend")),
-            (f"Potion ({self.player.potions})", lambda: self.combat_action("potion"))
         ]
 
         # Burst option available if gauge is full (100%)
         if self.player.burst_gauge >= 100:
-            choices.append(("💥 BURST (100%)", lambda: self.combat_action("burst")))
+            choices.append(("💥 BURST HEAL (100%)", lambda: self.combat_action("burst")))
 
         self.set_choices(choices)
 
@@ -483,7 +686,6 @@ class GladiatorsArena:
         self.guarding = False
 
         if action == "attack":
-            # Real damage formula reflecting ATK vs DEF
             variance = random.uniform(0.9, 1.15)
             dmg = max(35, int((p.attack * variance) - (e["defense"] * 0.35)))
             is_crit = random.random() < 0.15
@@ -496,24 +698,25 @@ class GladiatorsArena:
             self.say(f"You strike {e['name']} for {dmg} damage! (Burst +25%)")
 
         elif action == "burst":
+            if p.burst_gauge < 100:
+                return
             p.burst_gauge = 0
             dmg = int(p.attack * 2.2)
             e["hp"] -= dmg
-            self.say(f"💥 CHALLENGER BURST: YOU UNLEASH A SEISMIC BLOW!")
-            self.say(f"Direct armor penetration! {e['name']} suffers {dmg} massive damage!")
+
+            # Burst heals player for 250 HP
+            heal_amt = 250
+            actual_heal = min(heal_amt, p.max_hp - p.hp)
+            p.hp += actual_heal
+
+            self.say(f"💥 CHALLENGER BURST: SEISMIC BLOW for {dmg} DMG!")
+            if actual_heal > 0:
+                self.say(f"✨ Burst Vitality: Restored +{actual_heal} HP!")
 
         elif action == "defend":
             self.guarding = True
             p.burst_gauge = min(100, p.burst_gauge + 15)
-            self.say("🛡️ You assume an iron guard. Incoming damage halved; burst charged +15%!")
-
-        elif action == "potion":
-            if p.potions <= 0:
-                self.say("⚠️ Out of healing potions! You lose your opening.")
-            else:
-                p.potions -= 1
-                healed = p.heal(600)
-                self.say(f"🧪 You drink an apothecary vial and recover {healed} HP.")
+            self.say("🛡️ Iron guard: damage halved, burst +15%!")
 
         # Check enemy defeat
         if e["hp"] <= 0:
@@ -526,7 +729,6 @@ class GladiatorsArena:
         p, e = self.player, self.enemy
         self.enemy_turns += 1
 
-        # Enemy Burst every 4 turns
         if self.enemy_turns % 4 == 0:
             raw_dmg = int(e["attack"] * 1.6)
             dmg = max(40, int(raw_dmg - p.defense * 0.35))
@@ -534,9 +736,7 @@ class GladiatorsArena:
                 dmg //= 2
             p.hp -= dmg
             p.burst_gauge = min(100, p.burst_gauge + 20)
-            self.say(f"⚡ {e['name']} activates BURST: [{e['burst_name']}]!")
-            self.say(f"{e['burst_desc']}")
-            self.say(f"The attack batters your defenses for {dmg} damage!")
+            self.say(f"⚡ {e['name']} BURST: [{e['burst_name']}] for {dmg}!")
         else:
             variance = random.uniform(0.85, 1.15)
             dmg = max(25, int((e["attack"] * variance) - (p.defense * 0.4)))
@@ -556,16 +756,13 @@ class GladiatorsArena:
         bounty = 40 + self.fight_idx * 15
         self.player.gold += bounty
         self.player.bouts_won += 1
-        self.say(f"\n🎉 VICTORY! You defeated {e['name']}!")
-        self.say(f"Bounty rewarded: +{bounty} Gold.\n")
+        self.say(f"\n🎉 VICTORY! Defeated {e['name']}! (+{bounty} Gold)\n")
 
         self.fight_idx += 1
 
-        # Check if entire gauntlet cleared (10 fights)
         if self.fight_idx >= len(GAUNTLET_FIGHTS):
             return self.victory()
 
-        # Check if every 3 fights: enter Infirmary!
         if self.fight_idx % 3 == 0:
             self.set_choices([("Enter Infirmary", self.enter_infirmary)])
         else:
@@ -578,9 +775,8 @@ class GladiatorsArena:
         self.update_status()
 
         stop_num = self.fight_idx // 3
-        self.say(f"\n=== 🌿 GLADIATORS INFIRMARY (REST STOP {stop_num}/3) ===")
-        self.say("Herbalist Petra (Unit 017) welcomes you warmly:")
-        self.say("\"Rest here, gladiator. The sand is fierce, but my roots and medicinal poultices will mend your flesh and spirit.\"")
+        self.say(f"\n=== 🌿 INFIRMARY (REST STOP {stop_num}/3) ===")
+        self.say('Petra: "Rest here, gladiator. My roots will mend you."')
 
         self.set_choices([
             ("Rest & Heal", self.heal_at_infirmary),
@@ -589,9 +785,9 @@ class GladiatorsArena:
 
     def heal_at_infirmary(self):
         p = self.player
-        healed, refilled = p.full_restore()
-        self.say(f"✨ Petra tends your wounds! You recovered {healed} HP and refilled {refilled} Potions.")
-        self.say("Your vigor is fully restored. The crowd is clamoring for your next fight!")
+        healed = p.full_restore()
+        self.say(f"✨ Petra restores {healed} HP! Full HP!")
+        self.say("Your vigor is restored. The crowd awaits!")
         self.update_status()
         self.set_choices([("Enter Next Bout", self.start_current_fight)])
 
@@ -599,7 +795,7 @@ class GladiatorsArena:
     def game_over(self):
         self.update_status()
         self.say("\n💀 YOU COLLAPSE UPON THE ARENA SANDS... GAME OVER.")
-        self.say(f"You survived {self.player.bouts_won} bouts and earned {self.player.gold} gold.")
+        self.say(f"Survived {self.player.bouts_won} bouts, earned {self.player.gold} gold.")
         self.set_choices([
             ("Restart Gauntlet", self.new_game),
             ("Quit", self.root.destroy)
@@ -608,11 +804,10 @@ class GladiatorsArena:
     def victory(self):
         self.update_status()
         p = self.player
-        final_score = p.gold + p.hp + p.potions * 100
-        self.say("\n🏆 GLORY TO THE NEW ARENA SUPREME CHAMPION!")
-        self.say("You defeated Queen Qin and conquered all 10 bouts of the Gladiators Arena!")
-        self.say(f"Final Gold: {p.gold} | Remaining HP: {p.hp} | Score: {final_score}")
-        self.say("The colosseum stands and roars in your honor!")
+        final_score = p.gold + p.hp
+        self.say("\n🏆 SUPREME ARENA CHAMPION!")
+        self.say("You defeated Queen Qin and conquered all 10 bouts!")
+        self.say(f"Gold: {p.gold} | HP: {p.hp} | Score: {final_score}")
         self.set_choices([
             ("Play Again", self.new_game),
             ("Quit", self.root.destroy)
