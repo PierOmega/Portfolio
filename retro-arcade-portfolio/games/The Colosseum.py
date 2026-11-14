@@ -228,8 +228,8 @@ ELEMENT_COLORS = {
 
 class Player:
     def __init__(self):
-        self.max_hp = 1600
-        self.hp = 1600
+        self.max_hp = 2000
+        self.hp = 2000
         self.attack = 240
         self.defense = 160
         self.speed = 170
