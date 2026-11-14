@@ -943,11 +943,13 @@ const App = {
     return this.characters.filter(hero => {
       // Element / faction filter
       if (this.activeHeroFilter !== 'all') {
-        if (this.activeHeroFilter === 'player') {
+        if (this.activeHeroFilter === 'narm-wars' || this.activeHeroFilter === 'narm') {
+          if (hero.faction !== 'player' && hero.faction !== 'enemy') return false;
+        } else if (this.activeHeroFilter === 'player') {
           if (hero.faction !== 'player') return false;
         } else if (this.activeHeroFilter === 'enemy') {
           if (hero.faction !== 'enemy') return false;
-        } else if (this.activeHeroFilter === 'gladiator') {
+        } else if (this.activeHeroFilter === 'gladiator' || this.activeHeroFilter === 'arena') {
           const isGlad = hero.faction === 'gladiator' ||
             (typeof hero.lore === 'object' && (hero.lore.it?.includes('gladiatori') || hero.lore.en?.includes('gladiator'))) ||
             (typeof hero.lore === 'string' && hero.lore.includes('gladiatori'));
