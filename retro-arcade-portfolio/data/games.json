@@ -67,7 +67,7 @@
     "plays": 0,
     "loc": 480,
     "github": "https://github.com/PierOmega/Portfolio",
-    "path": "games/gladiators-arena/index.html",
+    "path": "games/gladiators-arena/index.html?v=2.0",
     "description": "Step into the blood-soaked sands of the Gladiators Arena. Face 10 formidable opponents—from the iron cyborg Bram to the mountain giantess Bouldra—resting in Herbalist Petra's infirmary every 3 fights, and defeat Queen Qin to claim the crown!",
     "controls": "Mouse click or keys [1-3] for actions: Attack, Defend, Challenger Burst (deals heavy damage and heals). Rest at the infirmary every 3 fights to restore full HP.",
     "specs": {

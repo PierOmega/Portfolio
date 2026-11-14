@@ -641,7 +641,8 @@ const App = {
         clearInterval(interval);
         setTimeout(() => {
           preloader.style.display = 'none';
-          iframe.src = game.path;
+          const sep = game.path.includes('?') ? '&' : '?';
+          iframe.src = game.path + sep + 't=' + Date.now();
           this.startPlayerTimer();
         }, 300);
       }
