@@ -202,11 +202,10 @@ const App = {
       });
     }
 
-    const brandLogo = document.getElementById('brand-logo-btn');
-    if (brandLogo) {
-      brandLogo.addEventListener('click', () => {
-        this.openModal('modal-about-me');
-        this.playTone(550, 'triangle', 0.06);
+    const trailerBtn = document.getElementById('trailer-btn');
+    if (trailerBtn) {
+      trailerBtn.addEventListener('click', () => {
+        this.playTone(600, 'triangle', 0.08);
       });
     }
 
