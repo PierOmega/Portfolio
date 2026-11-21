@@ -36,6 +36,7 @@ const Telemetry = {
       if (!data || data.type !== 'ARCADE_TELEMETRY_EVENT') return;
 
       if (data.event === 'SESSION_START') {
+        if (window.App) window.App.currentSessionRecorded = false;
         this.emit('session_start', data);
       } else if (data.event === 'SESSION_END') {
         this.recordSession(data);
@@ -68,6 +69,9 @@ const Telemetry = {
     // Increment play count on game if present in app state
     if (window.App && typeof window.App.incrementPlayCount === 'function') {
       window.App.incrementPlayCount(session.gameId);
+      if (window.App.currentGame && window.App.currentGame.id === session.gameId) {
+        window.App.currentSessionRecorded = true;
+      }
     }
 
     // Try sending to backend server if online

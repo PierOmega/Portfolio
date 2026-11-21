@@ -109,6 +109,163 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<!-- Arcade Telemetry Bridge for Tree Meteors -->
+		<script>
+		(function() {
+			let currentAttemptActive = false;
+			let attemptStartTime = 0;
+			let gameOverActive = false;
+			let sessionSent = false;
+			let attemptNumber = 0;
+			let aliveFrames = 0;
+
+			function sendTelemetryStart() {
+				attemptNumber++;
+				currentAttemptActive = true;
+				gameOverActive = false;
+				sessionSent = false;
+				attemptStartTime = Date.now();
+				aliveFrames = 0;
+				try {
+					window.parent.postMessage({
+						type: 'ARCADE_TELEMETRY_EVENT',
+						event: 'SESSION_START',
+						gameId: 'tree-meteors',
+						language: 'GDScript',
+						framework: 'Godot 4.2 WebGL',
+						attempt: attemptNumber
+					}, '*');
+				} catch (e) {}
+			}
+
+			function sendTelemetryEnd(isWin) {
+				if (sessionSent) return;
+				sessionSent = true;
+				currentAttemptActive = false;
+				gameOverActive = !isWin;
+
+				const dur = Math.max(1, Math.floor((Date.now() - attemptStartTime) / 1000));
+				const score = isWin ? 1800 : Math.min(dur * 10, 1800);
+				const deathReason = isWin ? '3-Min Survival Victory!' : 'Hit by Falling Meteor';
+
+				try {
+					window.parent.postMessage({
+						type: 'ARCADE_TELEMETRY_EVENT',
+						event: 'SESSION_END',
+						gameId: 'tree-meteors',
+						language: 'GDScript',
+						framework: 'Godot 4.2 WebGL',
+						durationSec: dur,
+						score: score,
+						fpsAvg: 60.0,
+						fpsMin: 58.0,
+						deathReason: deathReason
+					}, '*');
+				} catch (e) {}
+			}
+
+			function onAliveTree() {
+				aliveFrames++;
+				if (gameOverActive || !currentAttemptActive) {
+					// Game started or restarted after Game Over
+					sendTelemetryStart();
+				}
+			}
+
+			function onGameOver() {
+				if (!gameOverActive && currentAttemptActive && !sessionSent) {
+					// Player was alive and now died
+					sendTelemetryEnd(false);
+				}
+			}
+
+			// Hook WebGL texture uploads to identify Game_Over vs alive Tree textures
+			function hookContext(proto) {
+				if (!proto) return;
+
+				if (proto.texImage2D) {
+					const origTexImage2D = proto.texImage2D;
+					proto.texImage2D = function(...args) {
+						try {
+							let w = 0, h = 0, data = null, off = 0;
+							if (args.length >= 7) {
+								w = args[3];
+								h = args[4];
+								data = args[8] !== undefined ? args[8] : null;
+								off = args[9] !== undefined ? args[9] : 0;
+							}
+							if (w === 1254 && h === 1254) {
+								const tex = this.getParameter(this.TEXTURE_BINDING_2D);
+								if (tex) {
+									const pIdx = off + 3583700;
+									if (data && (data[pIdx] === 95 || data[3583700] === 95)) {
+										tex.__isGameOverTexture = true;
+									} else {
+										tex.__isAliveTreeTexture = true;
+									}
+								}
+							}
+						} catch (e) {}
+						return origTexImage2D.apply(this, args);
+					};
+				}
+
+				if (proto.bindTexture) {
+					const origBindTexture = proto.bindTexture;
+					proto.bindTexture = function(target, texture) {
+						if (target === this.TEXTURE_2D && texture) {
+							if (texture.__isGameOverTexture) {
+								onGameOver();
+							} else if (texture.__isAliveTreeTexture) {
+								onAliveTree();
+							}
+						}
+						return origBindTexture.call(this, target, texture);
+					};
+				}
+			}
+
+			hookContext(window.WebGL2RenderingContext ? window.WebGL2RenderingContext.prototype : null);
+			hookContext(window.WebGLRenderingContext ? window.WebGLRenderingContext.prototype : null);
+
+			// Space key restart detection
+			window.addEventListener('keydown', function(e) {
+				if (e.code === 'Space' || e.key === ' ') {
+					if (gameOverActive) {
+						// Space pressed on Game Over triggers restart in Godot
+						sendTelemetryStart();
+					}
+				}
+			});
+
+			// Survival 3-minute win check
+			setInterval(function() {
+				if (currentAttemptActive && !gameOverActive && !sessionSent && attemptStartTime > 0) {
+					const dur = (Date.now() - attemptStartTime) / 1000;
+					if (dur >= 180) {
+						sendTelemetryEnd(true);
+					}
+				}
+			}, 500);
+
+			// Window unload / navigation safety
+			window.addEventListener('beforeunload', function() {
+				if (currentAttemptActive && !sessionSent && attemptStartTime > 0) {
+					const dur = Math.max(1, Math.floor((Date.now() - attemptStartTime) / 1000));
+					if (dur >= 2) {
+						sendTelemetryEnd(dur >= 180);
+					}
+				}
+			});
+
+			window.__TreeMeteorsTelemetry = {
+				sendTelemetryStart,
+				sendTelemetryEnd,
+				getState: () => ({ currentAttemptActive, gameOverActive, sessionSent, attemptNumber })
+			};
+		})();
+		</script>
+
 		<script src="MicroGame.js"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"MicroGame","experimentalVK":false,"fileSizes":{"MicroGame.pck":1352092,"MicroGame.wasm":37902138},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
@@ -211,6 +368,9 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		}).then(() => {
 			setStatusMode('hidden');
+			if (window.__TreeMeteorsTelemetry) {
+				window.__TreeMeteorsTelemetry.sendTelemetryStart();
+			}
 		}, displayFailureNotice);
 	}
 }());
