@@ -17,6 +17,8 @@ from starlette.applications import Starlette
 from starlette.routing import Route, Mount
 from starlette.responses import JSONResponse, Response, FileResponse
 from starlette.staticfiles import StaticFiles
+from starlette.middleware import Middleware
+from starlette.middleware.base import BaseHTTPMiddleware
 import uvicorn
 import pandas as pd
 import mimetypes
@@ -151,6 +153,16 @@ async def add_analysis(request):
     except Exception as e:
         return JSONResponse({'error': str(e)}, status_code=500)
 
+class NoCacheMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        response = await call_next(request)
+        path = request.url.path.lower()
+        if path.endswith(('.html', '.js', '.json', '.css')) or path == '/' or path == '':
+            response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+            response.headers['Pragma'] = 'no-cache'
+            response.headers['Expires'] = '0'
+        return response
+
 routes = [
     Route('/api/telemetry', record_telemetry, methods=['POST']),
     Route('/api/telemetry/stats', get_stats, methods=['GET']),
@@ -160,7 +172,7 @@ routes = [
     Mount('/', app=StaticFiles(directory=BASE_DIR, html=True), name='static')
 ]
 
-app = Starlette(routes=routes)
+app = Starlette(routes=routes, middleware=[Middleware(NoCacheMiddleware)])
 
 if __name__ == '__main__':
     host = os.environ.get('HOST', '0.0.0.0')

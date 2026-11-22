@@ -6,7 +6,7 @@
   <title>PierGames // Flash Games & Statistics</title>
   <link rel="icon" type="image/png" href="assets/Pier.png">
   <link rel="apple-touch-icon" href="assets/Pier.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261122_v5">
   <!-- Chart.js for Interactive Telemetry Visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -55,7 +55,27 @@
     <div class="languages-banner-inner">
       <span class="languages-banner-label">LANGUAGES SHOWCASE:</span>
       <div class="languages-banner-list" id="languages-banner-list">
-        <!-- Rendered by app.js -->
+        <div class="lang-pill" data-lang="GDScript" style="--lang-color: #a855f7">
+          <span class="lang-pill-icon">🤖</span>
+          <div class="lang-pill-info">
+            <span class="lang-pill-name">GDScript</span>
+            <span class="lang-pill-engine">Godot Web</span>
+          </div>
+        </div>
+        <div class="lang-pill" data-lang="Python" style="--lang-color: #ff007f">
+          <span class="lang-pill-icon">🐍</span>
+          <div class="lang-pill-info">
+            <span class="lang-pill-name">Python</span>
+            <span class="lang-pill-engine">Pygame-CE / WASM</span>
+          </div>
+        </div>
+        <div class="lang-pill" data-lang="R" style="--lang-color: #2563eb">
+          <span class="lang-pill-icon">📊</span>
+          <div class="lang-pill-info">
+            <span class="lang-pill-name">R</span>
+            <span class="lang-pill-engine">RStudio / Web</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -95,7 +115,6 @@
             <option value="Raycasting">3D / Raycasting</option>
             <option value="Roguelike">Roguelike</option>
             <option value="Terminal Cryptography">Terminal Cryptography</option>
-            <option value="Ecological Simulation">Ecological Simulation</option>
           </select>
 
           <select id="sort-games" class="retro-select">
@@ -632,9 +651,9 @@
   </footer>
 
   <!-- Core Scripts -->
-  <script src="telemetry.js?v=20261114c"></script>
-  <script src="analytics.js?v=20261114c"></script>
-  <script src="app.js?v=20261114c"></script>
+  <script src="telemetry.js?v=20261122_v5"></script>
+  <script src="analytics.js?v=20261122_v5"></script>
+  <script src="app.js?v=20261122_v5"></script>
 
   <script>
     // Initialize analytics after DOM loads

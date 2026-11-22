@@ -308,10 +308,11 @@ const App = {
       { name: 'Go', icon: '🐹', engine: 'Ebitengine', color: '#06b6d4' }
     ];
 
-    // Only show languages that have active games in the vault
+    // Only show languages that have active games in the vault (fallback to active trio: GDScript, Python, R)
     const activeLanguages = languages.filter(l => this.games.some(g => g.language.toLowerCase() === l.name.toLowerCase()));
+    const displayLanguages = activeLanguages.length > 0 ? activeLanguages : languages.slice(0, 3);
 
-    banner.innerHTML = activeLanguages.map(l => `
+    banner.innerHTML = displayLanguages.map(l => `
       <div class="lang-pill" data-lang="${l.name}" style="--lang-color: ${l.color}">
         <span class="lang-pill-icon">${l.icon}</span>
         <div class="lang-pill-info">
