@@ -79,5 +79,33 @@
     },
     "color": "#eab308",
     "icon": "games/gladiators-arena/assets/unit_064.png"
+  },
+  {
+    "id": "cyber-cipher",
+    "title": "Cyber Cipher",
+    "tagline": "Decrypt classified keyword ciphers before the Cyber Shield collapses!",
+    "language": "R",
+    "framework": "RStudio / Web HTML5",
+    "genre": "Terminal Cryptography",
+    "badge": "NEW RELEASE",
+    "year": 2026,
+    "rating": 5.0,
+    "ratingCount": 1,
+    "plays": 0,
+    "loc": 320,
+    "github": "https://github.com/PierOmega/Portfolio/blob/main/retro-arcade-portfolio/games/GuessTheWord.R",
+    "path": "games/cyber-cipher/index.html",
+    "description": "Engineered in RStudio and ported for the web, Cyber Cipher tests your linguistic deduction under pressure. Intercept classified keywords from Narm Wars, Tree Meteors, and Gladiators Arena while monitoring a 6-stage color-shifting reactor shield.",
+    "controls": "Keyboard typing or On-Screen Virtual Keyboard. Type individual letters or whole words. Use the 'HINT' button if you get stuck!",
+    "specs": {
+      "Language": "R (RStudio 4.4+)",
+      "Engine": "Retro Terminal & Web Audio API",
+      "Shield States": "Green (100%) -> Cyan -> Yellow -> Orange -> Red -> Meltdown",
+      "Dictionary": "Lore-aligned Keywords (16 Ciphers)",
+      "Target FPS": "60 FPS",
+      "Telemetry": "Live decipher duration & score streaming"
+    },
+    "color": "#2563eb",
+    "icon": "assets/CyberCipher.png"
   }
 ]

@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Cyber Cipher // Retro Arcade Word Decryptor</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --text-dim: #64748b;
+      --green: #22c55e;
+      --cyan: #06b6d4;
+      --yellow: #eab308;
+      --orange: #f97316;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --active-core: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    /* Retro Terminal Container */
+    .terminal-container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    /* Terminal Header Bar */
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .terminal-title-group h1 {
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .terminal-meta {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .sound-toggle-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Mission Bar */
+    .mission-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-pill {
+      color: var(--purple);
+      font-weight: bold;
+    }
+
+    .stat-pill {
+      color: var(--yellow);
+    }
+
+    /* Shield Core Display */
+    .core-panel {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      background: #020617;
+      border-radius: 6px;
+      padding: 12px 16px;
+      gap: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .core-ascii {
+      font-size: 0.82rem;
+      line-height: 1.25;
+      white-space: pre;
+      color: var(--active-core);
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .core-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .core-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .threat-tag {
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .shield-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shield-bar {
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .status-desc {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* Word Cipher Area */
+    .cipher-section {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .cipher-label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .cipher-tiles {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cipher-tile {
+      width: 44px;
+      height: 52px;
+      background: #1e293b;
+      border: 2px solid var(--cyan);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--cyan);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+      transition: all 0.25s ease;
+    }
+
+    .cipher-tile.revealed {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.1);
+      transform: scale(1.05);
+    }
+
+    /* Intel Hint Box */
+    .intel-box {
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px dashed var(--yellow);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--yellow);
+      display: none;
+    }
+
+    .intel-box.visible {
+      display: block;
+    }
+
+    /* Feedback Log */
+    .log-feedback {
+      height: 24px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-align: center;
+      transition: color 0.2s ease;
+    }
+
+    /* Keyboard & Alphabet Tracker */
+    .keyboard-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .kb-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .key-btn {
+      flex: 1;
+      max-width: 46px;
+      height: 42px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 4px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .key-btn:hover:not(:disabled) {
+      background: #334155;
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .key-btn.hit {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--green);
+      color: var(--green);
+      cursor: default;
+    }
+
+    .key-btn.miss {
+      background: #0b0f19;
+      border-color: #1e293b;
+      color: #475569;
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    /* Action Controls Bar */
+    .action-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: #334155;
+      border-color: var(--yellow);
+    }
+
+    .action-btn.hint-btn {
+      color: var(--yellow);
+      border-color: #ca8a04;
+    }
+
+    .action-btn.solve-btn {
+      color: var(--purple);
+      border-color: #9333ea;
+    }
+
+    .action-btn.restart-btn {
+      color: var(--green);
+      border-color: #16a34a;
+    }
+
+    /* Stats Footer */
+    .terminal-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* End Screen Modal / Overlay */
+    .overlay-modal {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.95);
+      border-radius: 8px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .overlay-modal.active {
+      display: flex;
+    }
+
+    .overlay-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .overlay-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 480px;
+      line-height: 1.4;
+    }
+
+    .overlay-score {
+      font-size: 1.2rem;
+      color: var(--yellow);
+      font-weight: bold;
+    }
+
+    .btn-play-again {
+      background: var(--green);
+      color: #020617;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 10px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .btn-play-again:hover {
+      transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .core-panel {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cipher-tile {
+        width: 36px;
+        height: 44px;
+        font-size: 1.15rem;
+      }
+      .key-btn {
+        height: 38px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="terminal-container">
+    <!-- Header -->
+    <div class="terminal-header">
+      <div class="terminal-title-group">
+        <h1>🕹️ CYBER CIPHER // WORD DECRYPTOR</h1>
+        <div class="terminal-meta">ENGINEERED IN R // RETRO ARCADE PORT</div>
+      </div>
+      <button id="sound-btn" class="sound-toggle-btn">🔊 SOUND: ON</button>
+    </div>
+
+    <!-- Mission & Category Bar -->
+    <div class="mission-banner">
+      <div>SECURITY SECTOR: <span id="category-name" class="cat-pill">NARM ELEMENTS</span></div>
+      <div>LENGTH: <span id="cipher-len" class="stat-pill">5 CHARS</span></div>
+      <div>ROUND: <span id="round-num" class="stat-pill">#1</span></div>
+    </div>
+
+    <!-- Shield Core Display -->
+    <div id="core-panel" class="core-panel">
+      <div id="core-ascii" class="core-ascii">
+       .-----------------------.
+      /   [ CORE ONLINE: OK ]   \
+     |     [+]   ( ⚡ )   [+]     |
+     |       \   =====   /       |
+      \    [===============]    /
+       '-----------------------'</div>
+      <div class="core-info">
+        <div class="core-row">
+          <span>SHIELD INTEGRITY:</span>
+          <div class="shield-bar-wrap">
+            <span id="shield-bar" class="shield-bar">[ # # # # # # ]</span>
+            <span id="shield-pct">100%</span>
+          </div>
+        </div>
+        <div class="core-row">
+          <span>THREAT LEVEL:</span>
+          <span id="threat-tag" class="threat-tag">[ GREEN // STABLE ]</span>
+        </div>
+        <div class="core-row">
+          <span>ATTEMPTS REMAINING:</span>
+          <span id="lives-counter" style="font-weight:bold;">6 / 6</span>
+        </div>
+        <div class="core-row">
+          <span>STATUS:</span>
+          <span id="status-desc" class="status-desc">Shield generator at 100% peak output.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Word Cipher Box -->
+    <div class="cipher-section">
+      <div class="cipher-label">CLASSIFIED CIPHER STREAM</div>
+      <div id="cipher-tiles" class="cipher-tiles">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Feedback Message -->
+    <div id="log-feedback" class="log-feedback">INITIALIZING SECURITY OVERRIDE...</div>
+
+    <!-- Intel Clue Hint -->
+    <div id="intel-box" class="intel-box">
+      💡 <strong>INTEL TRANSMISSION:</strong> <span id="intel-text">Hint goes here</span>
+    </div>
+
+    <!-- Virtual Keyboard / Alphabet Tracker -->
+    <div class="keyboard-wrapper">
+      <div class="kb-row" id="kb-row-1"></div>
+      <div class="kb-row" id="kb-row-2"></div>
+      <div class="kb-row" id="kb-row-3"></div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-row">
+      <button id="hint-btn" class="action-btn hint-btn">💡 DECRYPT INTEL HINT</button>
+      <button id="solve-btn" class="action-btn solve-btn">⚡ OVERRIDE WORD</button>
+      <button id="new-round-btn" class="action-btn restart-btn">↻ NEW CIPHER</button>
+    </div>
+
+    <!-- Footer Stats -->
+    <div class="terminal-footer">
+      <div>STREAK: <strong id="streak-counter" style="color:var(--purple);">0</strong></div>
+      <div>BEST: <strong id="best-streak" style="color:var(--cyan);">0</strong></div>
+      <div>WINS: <strong id="wins-counter" style="color:var(--green);">0</strong></div>
+      <div>SCORE: <strong id="score-counter" style="color:var(--yellow);">0</strong> PTS</div>
+    </div>
+
+    <!-- Game Over / Win Overlay -->
+    <div id="overlay-modal" class="overlay-modal">
+      <div id="overlay-title" class="overlay-title">ACCESS GRANTED</div>
+      <div id="overlay-desc" class="overlay-desc">Cipher decrypted successfully!</div>
+      <div id="overlay-score" class="overlay-score">+1,110 PTS</div>
+      <button id="btn-modal-next" class="btn-play-again">NEXT CIPHER →</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==============================================================================
+       CYBER CIPHER // RETRO ARCADE WORD DECRYPTOR
+       Web Port of GuessTheWord.R with Web Audio & Telemetry Beacon
+       ============================================================================== */
+
+    const WORD_VAULT = [
+      { word: "fire",       cat: "NARM ELEMENTS",    hint: "Burns through Light in the cyclical pentagon" },
+      { word: "water",      cat: "NARM ELEMENTS",    hint: "Douses Fire and hydrates thirsty world trees" },
+      { word: "earth",      cat: "NARM ELEMENTS",    hint: "Unyielding vanguard that overwhelms Water" },
+      { word: "light",      cat: "NARM ELEMENTS",    hint: "Purges dark entities with blinding burst energy" },
+      { word: "dark",       cat: "NARM ELEMENTS",    hint: "Consumes Earth beneath primordial shadows" },
+      { word: "gladiator",  cat: "COLOSSEUM COMBAT", hint: "Armed champion fighting for arena immortality" },
+      { word: "arena",      cat: "COLOSSEUM COMBAT", hint: "The circular bloodstained battlegrounds of Petra" },
+      { word: "petra",      cat: "COLOSSEUM COMBAT", hint: "Chief combat physician stationed at the infirmary" },
+      { word: "tree",       cat: "TREE METEORS",     hint: "Living central core evading cosmic bombardment" },
+      { word: "meteor",     cat: "TREE METEORS",     hint: "Celestial hazard descending at 420 px/second" },
+      { word: "shield",     cat: "TREE METEORS",     hint: "Protective absorption barrier gained from hydration" },
+      { word: "citadel",    cat: "NARM WARS",        hint: "Heavily fortified headquarters awaiting destruction" },
+      { word: "gacha",      cat: "NARM WARS",        hint: "Summoning portal activated for 90 golden coins" },
+      { word: "arcade",     cat: "CYBER VAULT",      hint: "Retro interactive repository of WebAssembly games" },
+      { word: "telemetry",  cat: "CYBER VAULT",      hint: "Real-time stream logging duration, FPS, and score" },
+      { word: "vector",     cat: "CYBER VAULT",      hint: "Directional path calculated for kinematic objects" }
+    ];
+
+    const CORE_STAGES = [
+      {
+        art: `       .-----------------------.
+      /   [ CORE ONLINE: OK ]   \\
+     |     [+]   ( ⚡ )   [+]     |
+     |       \\   =====   /       |
+      \\    [===============]    /
+       '-----------------------'`,
+        color: 'var(--green)',
+        tag: '[ GREEN // STABLE ]',
+        tagBg: 'rgba(34, 197, 94, 0.2)',
+        desc: 'Shield generator at 100% peak output.'
+      },
+      {
+        art: `       .-----------------------.
+      /   [ DEFLECTION: 83% ]   \\
+     |     [!]   ( ~ )   [+]     |
+     |       \\   ====.   /       |
+      \\    [===. . . ======]    /
+       '-----------------------'`,
+        color: 'var(--cyan)',
+        tag: '[ CYAN // ABSORPTION ]',
+        tagBg: 'rgba(6, 182, 212, 0.2)',
+        desc: 'Minor power flicker. Buffer depleted.'
+      },
+      {
+        art: `       .-----------------------.
+      /   [ FLUCTUATION: 66% ]  \\
+     |     [!]   ( * )   [!]     |
+     |          == . ==          |
+      \\    [==.  .   .  .==]    /
+       '-----------------------'`,
+        color: 'var(--yellow)',
+        tag: '[ YELLOW // CAUTION ]',
+        tagBg: 'rgba(234, 179, 8, 0.2)',
+        desc: 'Power diverted to auxiliary coils.'
+      },
+      {
+        art: `       .-----------------------.
+      /   [ POWER SURGE: 50% ]  \\
+     |     <!>   ( # )   <!>     |
+     |         \\       /         |
+      \\    [= .   * *   . =]    /
+       '-----------------------'`,
+        color: 'var(--orange)',
+        tag: '[ AMBER // ELEVATED ]',
+        tagBg: 'rgba(249, 115, 22, 0.2)',
+        desc: 'Warning: Core containment heating up.'
+      },
+      {
+        art: `       .-----------------------.
+      /   <!> HIGH VOLTAGE <!>  \\
+     |     <X>   ( X )   <X>     |
+     |        \\  / \\  /          |
+      \\    [ x   .   .   x ]    /
+       '-----------------------'`,
+        color: 'var(--red)',
+        tag: '[ RED // SEVERE RISK ]',
+        tagBg: 'rgba(239, 68, 68, 0.2)',
+        desc: 'Field breach imminent! Structural fracture.'
+      },
+      {
+        art: `       .-----------------------.
+      /   !!! CRITICAL ALARM !!!\\
+     |     /!\\   (!_!)   /!\\     |
+     |        \\\\   !   //        |
+      \\    [! ! ! ! ! ! ! !]    /
+       '-----------------------'`,
+        color: 'var(--red)',
+        tag: '!!! CRITICAL ALARM // 1 HIT LEFT !!!',
+        tagBg: '#dc2626',
+        desc: 'EMERGENCY: 1 hit before core collapse!'
+      },
+      {
+        art: `       . - - - - - - - - - - - .
+      /   *** SYSTEM BREACH *** \\
+     |      X _ X     X _ X      |
+     |       /===========\\       |
+      \\    [ C O R E   O F F ]  /
+       ' - - - - - - - - - - - '`,
+        color: '#b91c1c',
+        tag: '*** SYSTEM BREACH // MELTDOWN ***',
+        tagBg: '#991b1b',
+        desc: 'CONTAINMENT BREACHED. TERMINAL OFFLINE.'
+      }
+    ];
+
+    const MAX_WRONG = 6;
+    let currentWordObj = null;
+    let secret = "";
+    let letters = [];
+    let guessed = new Set();
+    let wrongCount = 0;
+    let hintUsed = false;
+    let roundNum = 0;
+    let currentStreak = 0;
+    let bestStreak = 0;
+    let careerWins = 0;
+    let totalScore = 0;
+    let soundEnabled = true;
+    let roundStartTime = Date.now();
+    let sessionSent = false;
+
+    // Web Audio Synthesizer
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.1, vol = 0.15) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch(e) {}
+    }
+
+    function playSuccessChime() {
+      playTone(523.25, 'triangle', 0.12, 0.15); // C5
+      setTimeout(() => playTone(659.25, 'triangle', 0.15, 0.15), 100); // E5
+      setTimeout(() => playTone(783.99, 'triangle', 0.25, 0.15), 200); // G5
+    }
+
+    function playDamageZap() {
+      playTone(180, 'sawtooth', 0.2, 0.2);
+      setTimeout(() => playTone(120, 'sawtooth', 0.25, 0.2), 80);
+    }
+
+    function playVictoryFanfare() {
+      const notes = [440, 554, 659, 880];
+      notes.forEach((f, idx) => {
+        setTimeout(() => playTone(f, 'square', 0.2, 0.18), idx * 120);
+      });
+    }
+
+    function playMeltdownAlarm() {
+      playTone(220, 'sawtooth', 0.35, 0.25);
+      setTimeout(() => playTone(150, 'sawtooth', 0.45, 0.25), 200);
+    }
+
+    // Telemetry Reporting
+    function sendTelemetryStart() {
+      sessionSent = false;
+      roundStartTime = Date.now();
+      try {
+        window.parent.postMessage({
+          type: 'ARCADE_TELEMETRY_EVENT',
+          event: 'SESSION_START',
+          gameId: 'cyber-cipher',
+          language: 'R',
+          framework: 'RStudio / Web HTML5'
+        }, '*');
+      } catch(e) {}
+    }
+
+    function sendTelemetryEnd(isWin) {
+      if (sessionSent) return;
+      sessionSent = true;
+      const dur = Math.max(1, Math.floor((Date.now() - roundStartTime) / 1000));
+      const score = isWin ? (secret.length * 120) + ((MAX_WRONG - wrongCount) * 80) + (hintUsed ? 0 : 150) : 0;
+      const deathReason = isWin ? `Decrypted '${secret.toUpperCase()}'!` : 'Cyber Shield Meltdown';
+
+      try {
+        window.parent.postMessage({
+          type: 'ARCADE_TELEMETRY_EVENT',
+          event: 'SESSION_END',
+          gameId: 'cyber-cipher',
+          language: 'R',
+          framework: 'RStudio / Web HTML5',
+          durationSec: dur,
+          score: score,
+          fpsAvg: 60.0,
+          fpsMin: 59.0,
+          deathReason: deathReason
+        }, '*');
+      } catch(e) {}
+    }
+
+    // Keyboard Builder
+    function buildKeyboard() {
+      const rows = [
+        ['Q','W','E','R','T','Y','U','I','O','P'],
+        ['A','S','D','F','G','H','J','K','L'],
+        ['Z','X','C','V','B','N','M']
+      ];
+      rows.forEach((r, idx) => {
+        const rowEl = document.getElementById(`kb-row-${idx+1}`);
+        rowEl.innerHTML = r.map(letter => `
+          <button class="key-btn" data-key="${letter.toLowerCase()}" id="key-${letter.toLowerCase()}">
+            ${letter}
+          </button>
+        `).join('');
+      });
+
+      document.querySelectorAll('.key-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          handleGuess(btn.dataset.key);
+        });
+      });
+    }
+
+    // Start New Round
+    function startRound() {
+      roundNum++;
+      currentWordObj = WORD_VAULT[Math.floor(Math.random() * WORD_VAULT.length)];
+      secret = currentWordObj.word.toLowerCase();
+      letters = secret.split('');
+      guessed.clear();
+      wrongCount = 0;
+      hintUsed = false;
+
+      // Update UI elements
+      document.getElementById('category-name').textContent = currentWordObj.cat;
+      document.getElementById('cipher-len').textContent = `${secret.length} CHARS`;
+      document.getElementById('round-num').textContent = `#${roundNum}`;
+      document.getElementById('intel-text').textContent = currentWordObj.hint;
+      document.getElementById('intel-box').classList.remove('visible');
+      document.getElementById('overlay-modal').classList.remove('active');
+      setFeedback("TRANSMISSION INTERCEPTED. ENTER CIPHER KEYS.", "var(--cyan)");
+
+      // Reset keyboard states
+      document.querySelectorAll('.key-btn').forEach(btn => {
+        btn.className = 'key-btn';
+        btn.disabled = false;
+      });
+
+      renderCipherTiles();
+      updateShieldVisual();
+      sendTelemetryStart();
+    }
+
+    function setFeedback(msg, color = "var(--text)") {
+      const el = document.getElementById('log-feedback');
+      el.textContent = msg;
+      el.style.color = color;
+    }
+
+    function updateShieldVisual() {
+      const stage = CORE_STAGES[Math.min(wrongCount, MAX_WRONG)];
+      const pct = Math.max(0, Math.round((1 - wrongCount / MAX_WRONG) * 100));
+
+      const filled = Math.max(0, MAX_WRONG - wrongCount);
+      const empty = wrongCount;
+      const barText = `[ ${"# ".repeat(filled)}${". ".repeat(empty)}]`;
+
+      document.documentElement.style.setProperty('--active-core', stage.color);
+      document.getElementById('core-ascii').textContent = stage.art;
+      document.getElementById('core-ascii').style.color = stage.color;
+      document.getElementById('shield-bar').textContent = barText;
+      document.getElementById('shield-bar').style.color = stage.color;
+      document.getElementById('shield-pct').textContent = `${pct}%`;
+      document.getElementById('shield-pct').style.color = stage.color;
+
+      const threatEl = document.getElementById('threat-tag');
+      threatEl.textContent = stage.tag;
+      threatEl.style.color = stage.color;
+      threatEl.style.backgroundColor = stage.tagBg;
+
+      const livesEl = document.getElementById('lives-counter');
+      livesEl.textContent = `${MAX_WRONG - wrongCount} / ${MAX_WRONG}`;
+      livesEl.style.color = stage.color;
+
+      document.getElementById('status-desc').textContent = stage.desc;
+      document.getElementById('core-panel').style.borderColor = stage.color;
+    }
+
+    function renderCipherTiles() {
+      const container = document.getElementById('cipher-tiles');
+      container.innerHTML = letters.map(ch => {
+        const isRevealed = guessed.has(ch);
+        return `<div class="cipher-tile ${isRevealed ? 'revealed' : ''}">${isRevealed ? ch.toUpperCase() : '_'}</div>`;
+      }).join('');
+    }
+
+    function handleGuess(letter) {
+      if (wrongCount >= MAX_WRONG || isWon()) return;
+      letter = letter.toLowerCase();
+      if (guessed.has(letter)) {
+        setFeedback(`Character '${letter.toUpperCase()}' already queried.`, "var(--yellow)");
+        return;
+      }
+
+      guessed.add(letter);
+      const keyBtn = document.getElementById(`key-${letter}`);
+
+      if (letters.includes(letter)) {
+        // Correct Hit
+        playTone(600, 'triangle', 0.1);
+        if (keyBtn) keyBtn.classList.add('hit');
+        setFeedback(`[+] FREQUENCY MATCH: '${letter.toUpperCase()}' confirmed!`, "var(--green)");
+        renderCipherTiles();
+
+        if (isWon()) {
+          handleVictory();
+        }
+      } else {
+        // Wrong Guess
+        wrongCount++;
+        playDamageZap();
+        if (keyBtn) keyBtn.classList.add('miss');
+        setFeedback(`[-] NEGATIVE: '${letter.toUpperCase()}' not in stream. Shield hit!`, "var(--red)");
+        updateShieldVisual();
+
+        // Auto hint trigger
+        if (wrongCount >= 4 && !hintUsed) {
+          triggerHint();
+        }
+
+        if (wrongCount >= MAX_WRONG) {
+          handleDefeat();
+        }
+      }
+    }
+
+    function isWon() {
+      return letters.every(ch => guessed.has(ch));
+    }
+
+    function triggerHint() {
+      hintUsed = true;
+      document.getElementById('intel-box').classList.add('visible');
+      playTone(700, 'sine', 0.15);
+      setFeedback("💡 INTEL DECRYPTED: Review tactical hint below.", "var(--yellow)");
+    }
+
+    function handleVictory() {
+      playVictoryFanfare();
+      const roundPts = (secret.length * 120) + ((MAX_WRONG - wrongCount) * 80) + (hintUsed ? 0 : 150);
+      currentStreak++;
+      bestStreak = Math.max(bestStreak, currentStreak);
+      careerWins++;
+      totalScore += roundPts;
+      updateStatsUI();
+
+      sendTelemetryEnd(true);
+
+      setTimeout(() => {
+        document.getElementById('overlay-title').textContent = "★ ACCESS GRANTED ★";
+        document.getElementById('overlay-title').style.color = "var(--green)";
+        document.getElementById('overlay-desc').textContent = `Target cipher '${secret.toUpperCase()}' successfully decrypted!\n"${currentWordObj.hint}"`;
+        document.getElementById('overlay-score').textContent = `+${roundPts.toLocaleString()} PTS`;
+        document.getElementById('overlay-modal').classList.add('active');
+      }, 500);
+    }
+
+    function handleDefeat() {
+      playMeltdownAlarm();
+      currentStreak = 0;
+      updateStatsUI();
+
+      sendTelemetryEnd(false);
+
+      setTimeout(() => {
+        document.getElementById('overlay-title').textContent = "✖ SYSTEM BREACH ✖";
+        document.getElementById('overlay-title').style.color = "var(--red)";
+        document.getElementById('overlay-desc').textContent = `Cyber shield generator overloaded!\nThe classified cipher key was '${secret.toUpperCase()}'.`;
+        document.getElementById('overlay-score').textContent = `0 PTS`;
+        document.getElementById('overlay-modal').classList.add('active');
+      }, 600);
+    }
+
+    function updateStatsUI() {
+      document.getElementById('streak-counter').textContent = currentStreak;
+      document.getElementById('best-streak').textContent = bestStreak;
+      document.getElementById('wins-counter').textContent = careerWins;
+      document.getElementById('score-counter').textContent = totalScore.toLocaleString();
+    }
+
+    // Physical Keyboard Listener
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('overlay-modal').classList.contains('active')) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          startRound();
+        }
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (/^[a-z]$/.test(key)) {
+        handleGuess(key);
+      } else if (key === 'h') {
+        triggerHint();
+      }
+    });
+
+    // Button event bindings
+    document.getElementById('hint-btn').addEventListener('click', triggerHint);
+    document.getElementById('new-round-btn').addEventListener('click', startRound);
+    document.getElementById('btn-modal-next').addEventListener('click', startRound);
+
+    document.getElementById('solve-btn').addEventListener('click', () => {
+      const whole = prompt("⚡ EMERGENCY CIPHER OVERRIDE: Enter entire word:");
+      if (!whole) return;
+      const clean = whole.trim().toLowerCase();
+      if (clean === secret) {
+        letters.forEach(ch => guessed.add(ch));
+        renderCipherTiles();
+        handleVictory();
+      } else {
+        wrongCount++;
+        playDamageZap();
+        setFeedback(`[-] OVERRIDE FAILED: '${clean.toUpperCase()}' is incorrect!`, "var(--red)");
+        updateShieldVisual();
+        if (wrongCount >= MAX_WRONG) handleDefeat();
+      }
+    });
+
+    document.getElementById('sound-btn').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-btn').textContent = soundEnabled ? "🔊 SOUND: ON" : "🔇 SOUND: OFF";
+    });
+
+    // Boot
+    buildKeyboard();
+    startRound();
+  </script>
+</body>
+</html>

@@ -285,7 +285,8 @@ const App = {
       { name: 'Rust', icon: '🦀', engine: 'Bevy / WASM', color: '#f97316' },
       { name: 'TypeScript', icon: '⚡', engine: 'Canvas / WebGL', color: '#00ffcc' },
       { name: 'C++', icon: '⚙️', engine: 'Raylib / Emscripten', color: '#3b82f6' },
-      { name: 'Go', icon: '🐹', engine: 'Ebitengine', color: '#06b6d4' }
+      { name: 'Go', icon: '🐹', engine: 'Ebitengine', color: '#06b6d4' },
+      { name: 'R', icon: '📊', engine: 'RStudio / Web', color: '#2563eb' }
     ];
 
     // Only show languages that have active games in the vault
@@ -543,6 +544,15 @@ const App = {
         ecosystem: ['Godot Engine 4', 'GDScript', 'GLSL ES 3.0'],
         color: '#a855f7',
         gamesCount: this.games.filter(g => g.language === 'GDScript').length
+      },
+      {
+        name: 'R',
+        icon: '📊',
+        focus: 'Statistical Computing & Terminal Game Ports',
+        description: 'Building interactive terminal experiences in RStudio with ANSI-driven visuals, then porting to browser-ready HTML5 with Web Audio synthesis and real-time telemetry.',
+        ecosystem: ['R 4.6+', 'RStudio', 'ANSI Terminal', 'Web Audio API'],
+        color: '#2563eb',
+        gamesCount: this.games.filter(g => g.language === 'R').length
       }
     ];
 
