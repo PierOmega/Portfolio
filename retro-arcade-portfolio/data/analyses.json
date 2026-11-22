@@ -1,5 +1,39 @@
 [
   {
+    "id": "tree-meteors-cascade-dynamics",
+    "title": "Kinematic Trajectories & Dynamic Spawning Rates in Tree Meteors",
+    "subtitle": "Deconstructing meteor acceleration curves, hydration droplet mechanics, and shield growth algorithms",
+    "badge": "ENGINE STUDY",
+    "featuredLanguage": "GDScript / Godot 4",
+    "date": "Nov 22, 2026",
+    "readTime": "5 min read",
+    "author": "Pier // PierTube",
+    "heroStat": "180s / 20 Water",
+    "heroStatLabel": "Dual Win Condition Threshold",
+    "abstract": "An architectural breakdown of the procedural meteor cascade and hydration collection loops in Tree Meteors. Examining falling speed acceleration, spawn interval decay over 180 seconds, shield radius growth, and collision detection.",
+    "metrics": [
+      { "label": "Max Fall Velocity", "value": "420 px/s" },
+      { "label": "Hydration Goal", "value": "20 Drops" },
+      { "label": "Survival Threshold", "value": "180 Seconds" },
+      { "label": "Collision Hitbox", "value": "22px Radius" }
+    ],
+    "sections": [
+      {
+        "heading": "1. Meteor Cascade & Interval Scaling",
+        "content": "Meteors spawn across a randomized horizontal distribution along the viewport width. To produce an escalating difficulty curve, the spawn interval progressively decays as survival time increases, transitioning from a leisurely early-game dodge sequence into a dense bullet-hell cascade. Each meteor entity is tracked via an Array structure, updating position per frame based on delta time."
+      },
+      {
+        "heading": "2. Water Droplet Generation & Shield Growth",
+        "content": "Interspersed among descending meteors are hydration droplets. Collecting a water droplet increments the tree's hydration gauge toward the 20-drop maximum. Each collection expands the tree's protective canopy and triggers temporary shield absorption rings, allowing the player to sustain an impact without an instant Game Over."
+      },
+      {
+        "heading": "3. Collision Resolution & Dual Win Vectors",
+        "content": "Circular Euclidean distance checks determine collision validity: Player Radius (20px) + Meteor Radius (22px). Victory is achieved through two distinct strategic vectors: surviving the onslaught for a full 180 seconds (3 minutes) or demonstrating precision mobility by securing all 20 water droplets to attain maximum growth."
+      }
+    ],
+    "tags": ["TreeMeteors", "GDScript", "GodotEngine", "Kinematics", "Procedural"]
+  },
+  {
     "id": "narm-wars-elemental-balance",
     "title": "Pentagonal Elemental Advantage & Gacha Balancing in Narm Wars",
     "subtitle": "Simulating damage scaling, party synergy, and RNG pull curves in tactical lane battles",
