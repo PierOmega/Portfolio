@@ -158,13 +158,32 @@ const App = {
 
     // Language Filter dropdown
     const filterLang = document.getElementById('filter-language');
+    const updateQuickLangBtns = (val) => {
+      document.querySelectorAll('.quick-lang-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang.toLowerCase() === val.toLowerCase());
+      });
+    };
     if (filterLang) {
       filterLang.addEventListener('change', (e) => {
         this.activeLangFilter = e.target.value;
+        updateQuickLangBtns(this.activeLangFilter);
         this.renderGameGrid();
         this.playTone(480, 'sine', 0.04);
       });
     }
+
+    // Quick Language Filter buttons
+    const quickBtns = document.querySelectorAll('.quick-lang-btn');
+    quickBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        this.activeLangFilter = lang;
+        if (filterLang) filterLang.value = lang;
+        updateQuickLangBtns(lang);
+        this.renderGameGrid();
+        this.playTone(480, 'sine', 0.04);
+      });
+    });
 
     // Genre Filter dropdown
     const filterGenre = document.getElementById('filter-genre');
@@ -282,11 +301,11 @@ const App = {
     const languages = [
       { name: 'GDScript', icon: '🤖', engine: 'Godot Web', color: '#a855f7' },
       { name: 'Python', icon: '🐍', engine: 'Pygame-CE / WASM', color: '#ff007f' },
+      { name: 'R', icon: '📊', engine: 'RStudio / Web', color: '#2563eb' },
       { name: 'Rust', icon: '🦀', engine: 'Bevy / WASM', color: '#f97316' },
       { name: 'TypeScript', icon: '⚡', engine: 'Canvas / WebGL', color: '#00ffcc' },
       { name: 'C++', icon: '⚙️', engine: 'Raylib / Emscripten', color: '#3b82f6' },
-      { name: 'Go', icon: '🐹', engine: 'Ebitengine', color: '#06b6d4' },
-      { name: 'R', icon: '📊', engine: 'RStudio / Web', color: '#2563eb' }
+      { name: 'Go', icon: '🐹', engine: 'Ebitengine', color: '#06b6d4' }
     ];
 
     // Only show languages that have active games in the vault
@@ -308,6 +327,9 @@ const App = {
         this.activeLangFilter = (this.activeLangFilter === lang) ? 'all' : lang;
         const select = document.getElementById('filter-language');
         if (select) select.value = this.activeLangFilter;
+        document.querySelectorAll('.quick-lang-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang.toLowerCase() === this.activeLangFilter.toLowerCase());
+        });
         this.renderGameGrid();
         this.switchTab('games');
         this.playTone(550, 'triangle', 0.06);
@@ -557,7 +579,7 @@ const App = {
     ];
 
     // Only show languages that have active games
-    const activeLangs = langs.filter(l => this.games.some(g => g.language.toLowerCase() === l.name.toLowerCase()));
+    const activeLangs = langs.filter(l => this.games.some(g => l.name.toLowerCase().includes(g.language.toLowerCase()) || g.language.toLowerCase() === l.name.toLowerCase()));
 
     showcaseContainer.innerHTML = activeLangs.map(l => `
       <div class="lang-showcase-card" style="--accent-lang: ${l.color}">

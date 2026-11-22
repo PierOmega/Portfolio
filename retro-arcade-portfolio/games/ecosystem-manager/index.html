@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMatrix: The Biosphere Protocol // R Simulation Port</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --border: #1f293d;
+      --text: #e2e8f0;
+      --text-muted: #64748b;
+      --green: #10b981;
+      --cyan: #06b6d4;
+      --magenta: #ec4899;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --font-mono: 'Courier New', Courier, monospace;
+      --font-ui: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+      user-select: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .header-bar {
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    .stat-pill {
+      background: #172033;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #24324f;
+    }
+
+    /* Simulation Canvas Viewport */
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      background: #050811;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    canvas#biosphere-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .viewport-overlay {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(11, 17, 32, 0.8);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 14px 16px;
+      background: #0d1424;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-card {
+      background: #131b2e;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-bar-bg {
+      height: 8px;
+      background: #090e1a;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    /* Chart & Log area */
+    .chart-log-row {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      min-height: 140px;
+    }
+
+    .chart-box {
+      flex: 1.2;
+      padding: 10px 14px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-title {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    canvas#history-chart {
+      width: 100%;
+      height: 100px;
+    }
+
+    .log-box {
+      flex: 1;
+      padding: 10px 14px;
+      overflow-y: auto;
+      max-height: 140px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .log-item {
+      margin-bottom: 4px;
+      color: #94a3b8;
+    }
+
+    .log-item.alert { color: var(--red); font-weight: bold; }
+    .log-item.event { color: var(--amber); }
+    .log-item.action { color: var(--cyan); }
+
+    /* Action Controls */
+    .actions-panel {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      background: var(--panel);
+    }
+
+    .action-btn {
+      background: #162035;
+      border: 1px solid #223254;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 10px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: #1e2c49;
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .action-btn .cost {
+      font-size: 10px;
+      color: var(--amber);
+    }
+
+    .action-btn.advance {
+      background: #064e3b;
+      border-color: #059669;
+      color: #6ee7b7;
+    }
+
+    .action-btn.advance:hover {
+      background: #047857;
+    }
+
+    /* Modal / GameOver Overlay */
+    .modal-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 8, 17, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: #111827;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      max-width: 480px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .restart-btn {
+      margin-top: 16px;
+      background: var(--cyan);
+      color: #000;
+      font-weight: bold;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header-bar">
+      <div class="header-title">🌿 ECOMATRIX // BIOSPHERE PROTOCOL (R ENGINE)</div>
+      <div class="header-stats">
+        <div class="stat-pill" id="season-display">SEASON: 1 / 20</div>
+        <div class="stat-pill" id="credits-display" style="color:var(--amber);">CREDITS: 600 EC</div>
+        <div class="stat-pill" id="stability-display" style="color:var(--green);">STABILITY: 100%</div>
+      </div>
+    </div>
+
+    <!-- Viewport -->
+    <div class="viewport-wrap">
+      <canvas id="biosphere-canvas"></canvas>
+      <div class="viewport-overlay" id="weather-overlay">CLIMATE: 22°C // OPTIMAL ATMOSPHERE</div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>FLORA CANOPY</span>
+          <span id="flora-val">500 kg/m²</span>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar-fill" id="flora-bar" style="width:50%; background:var(--green);"></div></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>HERBIVORES</span>
+          <span id="herb-val">60 heads</span>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar-fill" id="herb-bar" style="width:30%; background:var(--cyan);"></div></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>PREDATORS</span>
+          <span id="pred-val">12 wolves</span>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar-fill" id="pred-bar" style="width:24%; background:var(--magenta);"></div></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>WATER TABLE</span>
+          <span id="water-val">80%</span>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar-fill" id="water-bar" style="width:80%; background:var(--blue);"></div></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-head">
+          <span>SOIL NPK</span>
+          <span id="soil-val">75%</span>
+        </div>
+        <div class="metric-bar-bg"><div class="metric-bar-fill" id="soil-bar" style="width:75%; background:var(--amber);"></div></div>
+      </div>
+    </div>
+
+    <!-- Chart & Log -->
+    <div class="chart-log-row">
+      <div class="chart-box">
+        <div class="chart-title">POPULATION DYNAMICS (LOTKA-VOLTERRA SAMPLING)</div>
+        <canvas id="history-chart"></canvas>
+      </div>
+      <div class="log-box" id="event-log">
+        <div class="log-item">Biosphere Dome initialized. Equilibrium systems nominal.</div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-panel">
+      <button class="action-btn" id="btn-flora">
+        <span>🌱 Seed Flora</span>
+        <span class="cost">-75 EC</span>
+      </button>
+      <button class="action-btn" id="btn-herb">
+        <span>🦌 Release Gazelles</span>
+        <span class="cost">-120 EC</span>
+      </button>
+      <button class="action-btn" id="btn-pred">
+        <span>🐺 Tag Predators</span>
+        <span class="cost">-150 EC</span>
+      </button>
+      <button class="action-btn" id="btn-water">
+        <span>💧 Cloud Seeding</span>
+        <span class="cost">-90 EC</span>
+      </button>
+      <button class="action-btn" id="btn-soil">
+        <span>🍂 Enrich Nutrients</span>
+        <span class="cost">-80 EC</span>
+      </button>
+      <button class="action-btn advance" id="btn-next">
+        <span>▶ NEXT SEASON</span>
+        <span style="font-size:10px;">Simulate Cycle</span>
+      </button>
+    </div>
+
+    <!-- End Game Modal -->
+    <div class="modal-overlay" id="end-modal">
+      <div class="modal-card">
+        <div class="modal-title" id="modal-title">MISSION COMPLETE</div>
+        <p id="modal-desc" style="color:#94a3b8; font-size:13px; line-height:1.6;"></p>
+        <button class="restart-btn" id="btn-restart">REBOOT SIMULATION</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Telemetry Reporting
+    function reportTelemetry(eventType, details = {}) {
+      try {
+        window.parent.postMessage({
+          type: 'ARCADE_TELEMETRY_EVENT',
+          gameId: 'ecosystem-manager',
+          event: eventType,
+          data: details
+        }, '*');
+      } catch(e) {}
+    }
+
+    // Web Audio Synthesizer
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playBeep(freq, dur = 0.08, type = 'sine') {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch(e) {}
+    }
+
+    // Simulation State
+    let state = {
+      season: 1,
+      maxSeasons: 20,
+      credits: 600,
+      stability: 100,
+      flora: 500,
+      herbivores: 60,
+      predators: 12,
+      water: 80,
+      soil: 75,
+      temp: 22,
+      weather: "Clear Skies",
+      history: {
+        seasons: [1],
+        flora: [500],
+        herbivores: [60],
+        predators: [12]
+      }
+    };
+
+    // Canvas Visualizer
+    const bCanvas = document.getElementById('biosphere-canvas');
+    const bCtx = bCanvas.getContext('2d');
+    const hCanvas = document.getElementById('history-chart');
+    const hCtx = hCanvas.getContext('2d');
+
+    function resizeCanvas() {
+      bCanvas.width = bCanvas.parentElement.clientWidth;
+      bCanvas.height = bCanvas.parentElement.clientHeight;
+      hCanvas.width = hCanvas.parentElement.clientWidth;
+      hCanvas.height = hCanvas.parentElement.clientHeight - 30;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Animated Entities
+    let particles = [];
+    for (let i = 0; i < 40; i++) {
+      particles.push({
+        x: Math.random() * 800,
+        y: Math.random() * 200,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: Math.random() * 0.5 + 0.2,
+        size: Math.random() * 2 + 1
+      });
+    }
+
+    function renderSimulation() {
+      const w = bCanvas.width;
+      const h = bCanvas.height;
+      bCtx.clearRect(0, 0, w, h);
+
+      // Sky gradient
+      const skyGrad = bCtx.createLinearGradient(0, 0, 0, h);
+      if (state.weather.includes('Drought')) {
+        skyGrad.addColorStop(0, '#311b0e');
+        skyGrad.addColorStop(1, '#1c1917');
+      } else if (state.weather.includes('Monsoon')) {
+        skyGrad.addColorStop(0, '#0f172a');
+        skyGrad.addColorStop(1, '#1e293b');
+      } else {
+        skyGrad.addColorStop(0, '#06202a');
+        skyGrad.addColorStop(1, '#090d16');
+      }
+      bCtx.fillStyle = skyGrad;
+      bCtx.fillRect(0, 0, w, h);
+
+      // Sun / Heat Orb
+      bCtx.beginPath();
+      bCtx.arc(w - 70, 50, 24, 0, Math.PI * 2);
+      bCtx.fillStyle = state.weather.includes('Drought') ? '#f97316' : '#fde047';
+      bCtx.shadowColor = '#facc15';
+      bCtx.shadowBlur = 15;
+      bCtx.fill();
+      bCtx.shadowBlur = 0;
+
+      // Ground Terrain (Elevation represents soil/water)
+      bCtx.fillStyle = '#14532d';
+      bCtx.beginPath();
+      bCtx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 30) {
+        let elev = Math.sin(x * 0.02) * 12 + Math.cos(x * 0.05) * 6;
+        bCtx.lineTo(x, h - 50 + elev);
+      }
+      bCtx.lineTo(w, h);
+      bCtx.fill();
+
+      // Trees based on Flora Biomass
+      const treeCount = Math.min(25, Math.floor(state.flora / 40));
+      for (let i = 0; i < treeCount; i++) {
+        let tx = (i / treeCount) * (w - 60) + 30;
+        let ty = h - 55 + Math.sin(tx * 0.02) * 10;
+        // Trunk
+        bCtx.fillStyle = '#78350f';
+        bCtx.fillRect(tx - 2, ty - 18, 4, 18);
+        // Foliage
+        bCtx.fillStyle = '#10b981';
+        bCtx.beginPath();
+        bCtx.arc(tx, ty - 22, 10, 0, Math.PI * 2);
+        bCtx.fill();
+      }
+
+      // Herbivores (Gazelles / dots)
+      const herbCount = Math.min(20, Math.floor(state.herbivores / 5));
+      for (let i = 0; i < herbCount; i++) {
+        let hx = ((i * 37) % (w - 80)) + 40;
+        let hy = h - 45 + Math.sin(hx * 0.02) * 8;
+        bCtx.fillStyle = '#38bdf8';
+        bCtx.fillRect(hx, hy - 8, 8, 6);
+        // Antlers
+        bCtx.fillRect(hx + 5, hy - 12, 2, 4);
+      }
+
+      // Predators (Wolves)
+      const predCount = Math.min(10, Math.floor(state.predators / 2));
+      for (let i = 0; i < predCount; i++) {
+        let px = ((i * 73 + 50) % (w - 80)) + 40;
+        let py = h - 46 + Math.sin(px * 0.02) * 8;
+        bCtx.fillStyle = '#ec4899';
+        bCtx.fillRect(px, py - 9, 10, 7);
+        // Snout
+        bCtx.fillRect(px + 8, py - 6, 4, 3);
+      }
+
+      // Atmospheric Particles (Rain / Spores / Dust)
+      bCtx.fillStyle = state.weather.includes('Monsoon') ? '#38bdf8' : (state.weather.includes('Drought') ? '#d97706' : '#a7f3d0');
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y > h) { p.y = 0; p.x = Math.random() * w; }
+        bCtx.fillRect(p.x, p.y, p.size, p.size * (state.weather.includes('Monsoon') ? 3 : 1));
+      });
+
+      requestAnimationFrame(renderSimulation);
+    }
+    requestAnimationFrame(renderSimulation);
+
+    // Draw Population History Chart
+    function drawChart() {
+      const w = hCanvas.width;
+      const h = hCanvas.height;
+      hCtx.clearRect(0, 0, w, h);
+
+      const hist = state.history;
+      if (hist.seasons.length < 2) return;
+
+      const len = hist.seasons.length;
+      const stepX = w / (Math.max(20, len) - 1);
+
+      function plotLine(data, maxVal, color) {
+        hCtx.strokeStyle = color;
+        hCtx.lineWidth = 2;
+        hCtx.beginPath();
+        for (let i = 0; i < len; i++) {
+          let x = i * stepX;
+          let y = h - (data[i] / maxVal) * (h - 10) - 5;
+          if (i === 0) hCtx.moveTo(x, y);
+          else hCtx.lineTo(x, y);
+        }
+        hCtx.stroke();
+      }
+
+      // Grid Lines
+      hCtx.strokeStyle = '#1e293b';
+      hCtx.lineWidth = 1;
+      hCtx.strokeRect(0, 0, w, h);
+
+      plotLine(hist.flora, 1000, '#10b981');     // Flora
+      plotLine(hist.herbivores, 200, '#06b6d4'); // Herbivores
+      plotLine(hist.predators, 50, '#ec4899');   // Predators
+    }
+
+    function addLog(text, type = 'normal') {
+      const box = document.getElementById('event-log');
+      const item = document.createElement('div');
+      item.className = 'log-item ' + type;
+      item.textContent = `[S${state.season}] ${text}`;
+      box.prepend(item);
+    }
+
+    function updateUI() {
+      document.getElementById('season-display').textContent = `SEASON: ${state.season} / ${state.maxSeasons}`;
+      document.getElementById('credits-display').textContent = `CREDITS: ${Math.round(state.credits)} EC`;
+      document.getElementById('stability-display').textContent = `STABILITY: ${Math.round(state.stability)}%`;
+
+      document.getElementById('flora-val').textContent = `${Math.round(state.flora)} kg/m²`;
+      document.getElementById('flora-bar').style.width = `${Math.min(100, (state.flora / 1000) * 100)}%`;
+
+      document.getElementById('herb-val').textContent = `${Math.round(state.herbivores)} heads`;
+      document.getElementById('herb-bar').style.width = `${Math.min(100, (state.herbivores / 200) * 100)}%`;
+
+      document.getElementById('pred-val').textContent = `${Math.round(state.predators)} wolves`;
+      document.getElementById('pred-bar').style.width = `${Math.min(100, (state.predators / 50) * 100)}%`;
+
+      document.getElementById('water-val').textContent = `${Math.round(state.water)}%`;
+      document.getElementById('water-bar').style.width = `${state.water}%`;
+
+      document.getElementById('soil-val').textContent = `${Math.round(state.soil)}%`;
+      document.getElementById('soil-bar').style.width = `${state.soil}%`;
+
+      document.getElementById('weather-overlay').textContent = `CLIMATE: ${Math.round(state.temp)}°C // ${state.weather.toUpperCase()}`;
+
+      // Disable buttons if insufficient credits
+      document.getElementById('btn-flora').disabled = state.credits < 75;
+      document.getElementById('btn-herb').disabled = state.credits < 120;
+      document.getElementById('btn-pred').disabled = state.credits < 150;
+      document.getElementById('btn-water').disabled = state.credits < 90;
+      document.getElementById('btn-soil').disabled = state.credits < 80;
+
+      drawChart();
+    }
+
+    // Advance Season Simulation Step
+    function advanceSeason() {
+      // 1. Weather Event Roll
+      const roll = Math.random();
+      if (roll < 0.15) {
+        state.weather = "Severe Drought";
+        state.water = Math.max(10, state.water - 35);
+        state.temp += 6;
+        addLog("ALERT: Severe drought scorched the valley! Water reservoirs down.", "alert");
+        playBeep(220, 0.2, 'sawtooth');
+      } else if (roll < 0.25) {
+        state.weather = "Monsoon Rain";
+        state.water = Math.min(100, state.water + 40);
+        state.temp = Math.max(14, state.temp - 4);
+        addLog("WEATHER: Monsoon rains replenished hydrological basins.", "event");
+        playBeep(440, 0.15, 'triangle');
+      } else {
+        state.weather = "Clear Skies";
+        state.temp = Math.round(20 + Math.random() * 5);
+      }
+
+      // 2. Flora Dynamics
+      const carryingCap = (state.soil * 6) + (state.water * 5);
+      const floraGrowth = 0.35 * (state.water / 100) * (state.soil / 100);
+      const consumption = 1.4 * state.herbivores;
+      state.flora = Math.max(0, state.flora + (floraGrowth * state.flora * (1 - state.flora / carryingCap)) - consumption);
+
+      // 3. Herbivore Dynamics
+      const foodRatio = state.flora > 0 ? Math.min(2.0, state.flora / (state.herbivores * 4 + 1)) : 0;
+      const herbBirth = 0.25 * foodRatio;
+      const herbPredation = 0.9 * state.predators;
+      state.herbivores = Math.max(0, state.herbivores + (herbBirth * state.herbivores) - herbPredation - (0.08 * state.herbivores));
+
+      // 4. Predator Dynamics
+      const preyRatio = state.predators > 0 ? Math.min(2.0, (state.herbivores * 0.4) / (state.predators + 1)) : 0;
+      const predBirth = 0.18 * preyRatio;
+      const predStarvation = preyRatio < 0.5 ? 0.30 * state.predators : 0.08 * state.predators;
+      state.predators = Math.max(0, state.predators + (predBirth * state.predators) - predStarvation);
+
+      // 5. Environmental recovery
+      state.water = Math.max(5, Math.min(100, state.water - 8 + (state.flora > 400 ? 4 : 0)));
+      state.soil = Math.max(10, Math.min(100, state.soil - 4 + (state.herbivores * 0.08)));
+
+      // 6. Stability Index
+      let penalty = 0;
+      if (state.flora < 100) penalty += 25;
+      if (state.herbivores < 10) penalty += 30;
+      if (state.predators < 2) penalty += 20;
+      if (state.water < 20) penalty += 15;
+      const currStab = Math.max(0, 100 - penalty);
+      state.stability = Math.round(0.7 * state.stability + 0.3 * currStab);
+
+      // Reward credits
+      state.credits += Math.round(state.stability * 1.5);
+      state.season++;
+
+      // Log history
+      state.history.seasons.push(state.season);
+      state.history.flora.push(Math.round(state.flora));
+      state.history.herbivores.push(Math.round(state.herbivores));
+      state.history.predators.push(Math.round(state.predators));
+
+      playBeep(520, 0.1);
+
+      // Check GameOver or Win
+      if (state.season > state.maxSeasons || state.stability <= 15) {
+        endSimulation();
+      }
+
+      updateUI();
+    }
+
+    function endSimulation() {
+      const modal = document.getElementById('end-modal');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+
+      modal.style.display = 'flex';
+      const won = state.season > state.maxSeasons && state.stability >= 50;
+
+      if (won) {
+        title.textContent = '🎉 BIOSPHERE EQUILIBRIUM ACHIEVED';
+        title.style.color = 'var(--green)';
+        desc.textContent = `You sustained ecological balance for all 20 seasons! Final Stability: ${state.stability}%. Energy Treasury: ${Math.round(state.credits)} EC. Excellent bio-management!`;
+        playBeep(660, 0.3, 'triangle');
+      } else {
+        title.textContent = '💀 TROPHIC COLLAPSE';
+        title.style.color = 'var(--red)';
+        desc.textContent = `The ecosystem collapsed at Season ${state.season}. Ecological stability dropped to ${state.stability}%. The food web fragmented beyond repair.`;
+        playBeep(180, 0.4, 'sawtooth');
+      }
+
+      reportTelemetry('SESSION_END', {
+        seasons: state.season,
+        stability: state.stability,
+        credits: state.credits,
+        won: won
+      });
+    }
+
+    // Button Binds
+    document.getElementById('btn-flora').addEventListener('click', () => {
+      if (state.credits >= 75) {
+        state.credits -= 75;
+        state.flora = Math.min(1000, state.flora + 180);
+        addLog("Seeded Flora canopy (+180 kg/m²)", "action");
+        playBeep(400);
+        advanceSeason();
+      }
+    });
+
+    document.getElementById('btn-herb').addEventListener('click', () => {
+      if (state.credits >= 120) {
+        state.credits -= 120;
+        state.herbivores += 25;
+        addLog("Released 25 Forest Gazelles into the basin", "action");
+        playBeep(480);
+        advanceSeason();
+      }
+    });
+
+    document.getElementById('btn-pred').addEventListener('click', () => {
+      if (state.credits >= 150) {
+        state.credits -= 150;
+        state.predators += 6;
+        addLog("Tagged and released 6 Shadow Wolves", "action");
+        playBeep(320);
+        advanceSeason();
+      }
+    });
+
+    document.getElementById('btn-water').addEventListener('click', () => {
+      if (state.credits >= 90) {
+        state.credits -= 90;
+        state.water = Math.min(100, state.water + 35);
+        addLog("Atmospheric cloud seeding deployed (+35% Water)", "action");
+        playBeep(560);
+        advanceSeason();
+      }
+    });
+
+    document.getElementById('btn-soil').addEventListener('click', () => {
+      if (state.credits >= 80) {
+        state.credits -= 80;
+        state.soil = Math.min(100, state.soil + 30);
+        addLog("Infused soil with NPK bio-nutrients (+30% Soil)", "action");
+        playBeep(440);
+        advanceSeason();
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      addLog("Observed natural seasonal progression", "event");
+      advanceSeason();
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      document.getElementById('end-modal').style.display = 'none';
+      state = {
+        season: 1, maxSeasons: 20, credits: 600, stability: 100,
+        flora: 500, herbivores: 60, predators: 12, water: 80, soil: 75,
+        temp: 22, weather: "Clear Skies",
+        history: { seasons: [1], flora: [500], herbivores: [60], predators: [12] }
+      };
+      document.getElementById('event-log').innerHTML = '<div class="log-item">Biosphere Dome rebooted. Baseline equilibrium restored.</div>';
+      updateUI();
+      reportTelemetry('SESSION_START');
+    });
+
+    // Initial Start
+    updateUI();
+    reportTelemetry('SESSION_START');
+  </script>
+</body>
+</html>

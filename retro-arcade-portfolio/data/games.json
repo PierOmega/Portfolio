@@ -107,5 +107,60 @@
     },
     "color": "#2563eb",
     "icon": "assets/CyberCipher.png"
+  },
+  {
+    "id": "ecosystem-manager",
+    "title": "EcoMatrix: Biosphere",
+    "tagline": "Balance flora, herbivores, predators, and climate across 20 seasons of Lotka-Volterra dynamics!",
+    "language": "R",
+    "framework": "RStudio / Web HTML5",
+    "genre": "Ecological Simulation",
+    "badge": "NEW RELEASE",
+    "year": 2026,
+    "rating": 5.0,
+    "ratingCount": 1,
+    "plays": 0,
+    "loc": 280,
+    "github": "https://github.com/PierOmega/Portfolio/blob/main/retro-arcade-portfolio/games/EcosystemManager.R",
+    "path": "games/ecosystem-manager/index.html",
+    "description": "A mathematical biosphere management simulation written in pure R. Guide a delicate ecological dome through severe droughts, spore blooms, and predator-prey trophic oscillations using differential Lotka-Volterra algorithms.",
+    "controls": "On-screen action buttons or interactive R console commands (1-7). Intervene with flora seeding, animal introductions, and cloud irrigation.",
+    "specs": {
+      "Language": "R (RStudio 4.6+)",
+      "Mathematics": "Discrete Lotka-Volterra equations",
+      "Trophic Web": "Producers, Herbivores, Predators, Decomposers",
+      "Target FPS": "60 FPS / Real-time chart",
+      "Telemetry": "Seasonal equilibrium beacon"
+    },
+    "color": "#10b981",
+    "icon": "assets/EcosystemManager.png"
+  },
+  {
+    "id": "markov-roguelike",
+    "title": "Markov Crypt",
+    "tagline": "Conquer 5 floors of procedurally generated crypts governed by Markov transition matrices!",
+    "language": "R",
+    "framework": "RStudio / Web HTML5",
+    "genre": "Roguelike",
+    "badge": "NEW RELEASE",
+    "year": 2026,
+    "rating": 5.0,
+    "ratingCount": 1,
+    "plays": 0,
+    "loc": 340,
+    "github": "https://github.com/PierOmega/Portfolio/blob/main/retro-arcade-portfolio/games/MarkovRoguelike.R",
+    "path": "games/markov-roguelike/index.html",
+    "description": "A stochastic dungeon crawler engineered in R where room topologies, dungeon events, and enemy AI are driven by discrete-time Markov chains. Navigate chambers, cast elemental spells, and vanquish the Markov Arch-Lich.",
+    "controls": "Mouse / On-screen action buttons or terminal commands. Attack with blade, cast Arcane Burst spells, quaff potions, and sample stochastic doorways.",
+    "specs": {
+      "Language": "R (RStudio 4.6+)",
+      "Model": "Discrete-time Markov Transition Matrix P(S'|S)",
+      "Topology": "Stochastic 6-State Room Generator",
+      "AI": "Markov Decision State Machine",
+      "Target FPS": "60 FPS / Turn-based",
+      "Telemetry": "Expedition depth & combat logging"
+    },
+    "color": "#06b6d4",
+    "icon": "assets/MarkovRoguelike.png"
   }
 ]

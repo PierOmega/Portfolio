@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markov Crypt: The Stochastic Roguelike // R Port</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --border: #1f293d;
+      --text: #e2e8f0;
+      --text-muted: #64748b;
+      --green: #10b981;
+      --cyan: #06b6d4;
+      --magenta: #ec4899;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --font-mono: 'Courier New', Courier, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 10px;
+      user-select: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .game-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .player-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+    }
+
+    .stat-pill {
+      background: #172033;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #24324f;
+    }
+
+    /* Game Layout (Grid & Markov Inspector) */
+    .game-layout {
+      display: flex;
+      min-height: 380px;
+    }
+
+    .canvas-wrap {
+      flex: 1.5;
+      background: #050811;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    canvas#dungeon-canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .side-inspector {
+      flex: 1;
+      background: #0d1424;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      max-height: 440px;
+    }
+
+    .section-title {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+    }
+
+    /* Markov Matrix Box */
+    .matrix-box {
+      background: #111a2e;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 10px;
+    }
+
+    .matrix-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 6px;
+      border-radius: 3px;
+      margin-bottom: 2px;
+    }
+
+    .matrix-row.active {
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid var(--cyan);
+      color: #38bdf8;
+      font-weight: bold;
+    }
+
+    /* Combat & Action Log */
+    .combat-log {
+      flex: 1;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 10px;
+      overflow-y: auto;
+      max-height: 120px;
+      line-height: 1.5;
+    }
+
+    .log-entry { margin-bottom: 3px; }
+    .log-player { color: var(--green); }
+    .log-enemy { color: var(--red); }
+    .log-magic { color: var(--magenta); }
+    .log-event { color: var(--amber); }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: #0b1120;
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .game-btn {
+      background: #162035;
+      border: 1px solid #223254;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .game-btn:hover:not(:disabled) {
+      background: #1e2c49;
+      border-color: var(--cyan);
+    }
+
+    .game-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .game-btn.attack { border-color: #ef4444; color: #fca5a5; }
+    .game-btn.magic { border-color: #ec4899; color: #f472b6; }
+    .game-btn.potion { border-color: #10b981; color: #6ee7b7; }
+    .game-btn.traverse { border-color: #06b6d4; color: #38bdf8; }
+
+    /* Modal */
+    .modal-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 8, 17, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: #111827;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      max-width: 440px;
+    }
+
+    .modal-title { font-size: 18px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="game-title">⚔️ MARKOV CRYPT // STOCHASTIC DUNGEON (R ENGINE)</div>
+      <div class="player-stats">
+        <div class="stat-pill" id="stat-floor" style="color:var(--amber);">FLOOR: 1 / 5</div>
+        <div class="stat-pill" id="stat-hp" style="color:var(--green);">HP: 100 / 100</div>
+        <div class="stat-pill" id="stat-mp" style="color:var(--cyan);">MP: 40 / 40</div>
+        <div class="stat-pill" id="stat-gold" style="color:var(--amber);">GOLD: 0</div>
+        <div class="stat-pill" id="stat-potions" style="color:var(--green);">POTIONS: 3</div>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="game-layout">
+      <!-- 2D Canvas Dungeon View -->
+      <div class="canvas-wrap">
+        <canvas id="dungeon-canvas" width="460" height="340"></canvas>
+      </div>
+
+      <!-- Side Markov Inspector & Combat Panel -->
+      <div class="side-inspector">
+        <div class="section-title">CURRENT MARKOV STATE</div>
+        <div class="matrix-box" id="state-desc-box">
+          <div style="color:var(--cyan); font-weight:bold; margin-bottom:4px;" id="room-name-tag">ENTRANCE ARCHWAY</div>
+          <p id="room-lore-tag" style="color:#94a3b8; font-size:10px; line-height:1.4;">Breezy archway echoing with distant whispers.</p>
+        </div>
+
+        <div class="section-title">DOORWAY STOCHASTIC TRANSITION MATRIX P(S' | S)</div>
+        <div class="matrix-box" id="matrix-display">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="section-title">TACTICAL EVENT & COMBAT LOG</div>
+        <div class="combat-log" id="combat-log">
+          <div class="log-entry log-event">Entered Floor 1. Dungeon matrix initialized.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <div class="action-group">
+        <button class="game-btn attack" id="btn-attack">⚔️ Slash (Blade)</button>
+        <button class="game-btn magic" id="btn-magic">✨ Arcane Burst (15 MP)</button>
+        <button class="game-btn potion" id="btn-potion">🧪 Quaff Potion</button>
+      </div>
+      <div class="action-group">
+        <button class="game-btn traverse" id="btn-traverse">🚪 Sample Next Room ▶</button>
+      </div>
+    </div>
+
+    <!-- End Game Modal -->
+    <div class="modal-overlay" id="modal-end">
+      <div class="modal-card">
+        <div class="modal-title" id="modal-title">DUNGEON CLEARED</div>
+        <p id="modal-desc" style="color:#94a3b8; font-size:12px; line-height:1.6;"></p>
+        <button class="game-btn traverse" id="btn-restart" style="margin-top:16px;">NEW EXPEDITION</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Telemetry Reporting
+    function reportTelemetry(eventType, details = {}) {
+      try {
+        window.parent.postMessage({
+          type: 'ARCADE_TELEMETRY_EVENT',
+          gameId: 'markov-roguelike',
+          event: eventType,
+          data: details
+        }, '*');
+      } catch(e) {}
+    }
+
+    // Web Audio Synthesizer
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSound(freq, dur = 0.08, type = 'sine') {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch(e) {}
+    }
+
+    // Markov Model Data
+    const ROOM_NAMES = [
+      "Entrance Gate",
+      "Gloomy Corridor",
+      "Crypt Chamber",
+      "Forgotten Shrine",
+      "Treasure Vault",
+      "Boss Sanctum"
+    ];
+
+    const TRANS_MATRIX = [
+      [0.10, 0.60, 0.20, 0.05, 0.05, 0.00], // From Entrance
+      [0.05, 0.30, 0.40, 0.15, 0.08, 0.02], // From Corridor
+      [0.00, 0.35, 0.30, 0.15, 0.12, 0.08], // From Crypt
+      [0.05, 0.40, 0.25, 0.10, 0.15, 0.05], // From Shrine
+      [0.00, 0.50, 0.30, 0.05, 0.05, 0.10], // From Vault
+      [0.00, 0.10, 0.20, 0.10, 0.20, 0.40]  // From Boss
+    ];
+
+    const AI_STATES = ["Stalking", "Light Strike", "Crushing Blow", "Defensive Stance", "Dark Hex"];
+    const TRANS_AI = [
+      [0.20, 0.50, 0.15, 0.10, 0.05],
+      [0.25, 0.30, 0.25, 0.10, 0.10],
+      [0.40, 0.10, 0.10, 0.30, 0.10],
+      [0.30, 0.40, 0.20, 0.05, 0.05],
+      [0.20, 0.30, 0.20, 0.20, 0.10]
+    ];
+
+    function markovSample(probs) {
+      const r = Math.random();
+      let cum = 0;
+      for (let i = 0; i < probs.length; i++) {
+        cum += probs[i];
+        if (r <= cum) return i;
+      }
+      return probs.length - 1;
+    }
+
+    // Player & Dungeon State
+    let state = {
+      floor: 1,
+      maxFloor: 5,
+      hp: 100, maxHp: 100,
+      mp: 40, maxMp: 40,
+      atk: 18, def: 8,
+      potions: 3,
+      gold: 0,
+      currentRoom: 0, // 0 = Entrance
+      roomsCleared: 0,
+      enemy: null,
+      score: 0
+    };
+
+    // Canvas Renderer
+    const canvas = document.getElementById('dungeon-canvas');
+    const ctx = canvas.getContext('2d');
+    const TILE_SIZE = 20;
+    const GRID_W = 21;
+    const GRID_H = 15;
+
+    let playerX = 10;
+    let playerY = 12;
+
+    function renderDungeon() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const offsetX = (canvas.width - GRID_W * TILE_SIZE) / 2;
+      const offsetY = (canvas.height - GRID_H * TILE_SIZE) / 2;
+
+      // Draw Grid
+      for (let y = 0; y < GRID_H; y++) {
+        for (let x = 0; x < GRID_W; x++) {
+          let isWall = x === 0 || x === GRID_W - 1 || y === 0 || y === GRID_H - 1;
+          let isDoor = (y === 0 || y === GRID_H - 1) && x === Math.floor(GRID_W / 2);
+
+          let px = offsetX + x * TILE_SIZE;
+          let py = offsetY + y * TILE_SIZE;
+
+          if (isDoor) {
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+            ctx.fillStyle = '#000';
+            ctx.fillText('+', px + 6, py + 14);
+          } else if (isWall) {
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+            ctx.strokeStyle = '#0f172a';
+            ctx.strokeRect(px, py, TILE_SIZE, TILE_SIZE);
+          } else {
+            // Floor
+            ctx.fillStyle = '#0b1120';
+            ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(px + 9, py + 9, 2, 2);
+          }
+        }
+      }
+
+      // Pillars / Shrine
+      if (state.currentRoom === 2 || state.currentRoom === 5) {
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(offsetX + 4 * TILE_SIZE, offsetY + 4 * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(offsetX + 16 * TILE_SIZE, offsetY + 4 * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(offsetX + 4 * TILE_SIZE, offsetY + 10 * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(offsetX + 16 * TILE_SIZE, offsetY + 10 * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+      } else if (state.currentRoom === 3) {
+        // Shrine altar
+        ctx.fillStyle = '#06b6d4';
+        ctx.fillRect(offsetX + 10 * TILE_SIZE, offsetY + 7 * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+      }
+
+      // Draw Enemy
+      if (state.enemy && state.enemy.hp > 0) {
+        let ex = offsetX + 10 * TILE_SIZE;
+        let ey = offsetY + 5 * TILE_SIZE;
+        ctx.fillStyle = state.enemy.isBoss ? '#ef4444' : '#ec4899';
+        ctx.beginPath();
+        ctx.arc(ex + 10, ey + 10, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = '10px monospace';
+        ctx.fillText(state.enemy.isBoss ? 'B' : 'E', ex + 7, ey + 13);
+
+        // HP bar above enemy
+        ctx.fillStyle = '#374151';
+        ctx.fillRect(ex - 5, ey - 6, 30, 4);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(ex - 5, ey - 6, 30 * (state.enemy.hp / state.enemy.maxHp), 4);
+      }
+
+      // Draw Player
+      let px = offsetX + playerX * TILE_SIZE;
+      let py = offsetY + playerY * TILE_SIZE;
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath();
+      ctx.arc(px + 10, py + 10, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#000';
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('@', px + 6, py + 14);
+    }
+
+    function addLog(text, type = 'event') {
+      const box = document.getElementById('combat-log');
+      const item = document.createElement('div');
+      item.className = 'log-entry ' + type;
+      item.textContent = text;
+      box.prepend(item);
+    }
+
+    function updateMatrixDisplay() {
+      const box = document.getElementById('matrix-display');
+      const probs = TRANS_MATRIX[state.currentRoom];
+      let html = '';
+      for (let j = 0; j < probs.length; j++) {
+        let pct = Math.round(probs[j] * 100);
+        let active = probs[j] > 0;
+        html += `
+          <div class="matrix-row ${active ? 'active' : ''}">
+            <span>To ${ROOM_NAMES[j]}</span>
+            <span>${pct}%</span>
+          </div>
+        `;
+      }
+      box.innerHTML = html;
+    }
+
+    function spawnEnemy() {
+      const tier = Math.min(4, state.floor - 1 + (state.currentRoom === 5 ? 2 : 0));
+      const names = ["Crypt Skeleton", "Sewer Ghoul", "Narm Marauder", "Wraith Knight", "Markov Arch-Lich"];
+      const hps = [35, 55, 80, 115, 200];
+      const atks = [10, 14, 20, 26, 38];
+
+      return {
+        name: names[tier],
+        hp: hps[tier],
+        maxHp: hps[tier],
+        atk: atks[tier],
+        aiState: 0,
+        isBoss: tier >= 4 || state.currentRoom === 5
+      };
+    }
+
+    function updateUI() {
+      document.getElementById('stat-floor').textContent = `FLOOR: ${state.floor} / ${state.maxFloor}`;
+      document.getElementById('stat-hp').textContent = `HP: ${state.hp} / ${state.maxHp}`;
+      document.getElementById('stat-mp').textContent = `MP: ${state.mp} / ${state.maxMp}`;
+      document.getElementById('stat-gold').textContent = `GOLD: ${state.gold}`;
+      document.getElementById('stat-potions').textContent = `POTIONS: ${state.potions}`;
+
+      document.getElementById('room-name-tag').textContent = `ROOM [${state.currentRoom + 1}]: ${ROOM_NAMES[state.currentRoom].toUpperCase()}`;
+
+      updateMatrixDisplay();
+
+      const inCombat = state.enemy && state.enemy.hp > 0;
+      document.getElementById('btn-attack').disabled = !inCombat;
+      document.getElementById('btn-magic').disabled = !inCombat || state.mp < 15;
+      document.getElementById('btn-potion').disabled = state.potions <= 0 || state.hp >= state.maxHp;
+      document.getElementById('btn-traverse').disabled = inCombat;
+
+      renderDungeon();
+    }
+
+    function traverseRoom() {
+      // Markov Transition
+      state.currentRoom = markovSample(TRANS_MATRIX[state.currentRoom]);
+      state.roomsCleared++;
+
+      playSound(480, 0.1);
+
+      // Encounter
+      if (state.currentRoom !== 0) {
+        if (Math.random() < 0.65 || state.currentRoom === 5) {
+          state.enemy = spawnEnemy();
+          addLog(`⚠ Encounter: A hostile ${state.enemy.name} appeared!`, 'log-enemy');
+          playSound(240, 0.2, 'sawtooth');
+        } else if (state.currentRoom === 3) {
+          // Shrine
+          state.hp = Math.min(state.maxHp, state.hp + 30);
+          state.mp = state.maxMp;
+          addLog("✨ Prayed at Shrine: +30 HP and full Mana restored!", 'log-player');
+          playSound(660, 0.2, 'triangle');
+        } else if (state.currentRoom === 4) {
+          // Vault
+          const chest = Math.round(40 + Math.random() * 60);
+          state.gold += chest;
+          state.score += chest;
+          addLog(`💰 Opened treasure urn: Looted +${chest} Gold!`, 'log-event');
+          playSound(550, 0.15);
+        }
+      }
+
+      // Check stairs descent
+      if (state.currentRoom === 5 || state.roomsCleared % 6 === 0) {
+        if (!state.enemy || state.enemy.hp <= 0) {
+          descendFloor();
+        }
+      }
+
+      updateUI();
+    }
+
+    function descendFloor() {
+      state.floor++;
+      state.currentRoom = 0;
+      state.maxHp += 15;
+      state.hp = state.maxHp;
+      state.atk += 4;
+      addLog(`>>> Descended to Floor ${state.floor}! Leveled up: Max HP +15, ATK +4.`, 'log-player');
+      playSound(700, 0.3, 'triangle');
+
+      if (state.floor > state.maxFloor) {
+        endGame(true);
+      }
+    }
+
+    function enemyTurn() {
+      if (!state.enemy || state.enemy.hp <= 0) return;
+
+      // Markov AI state transition
+      state.enemy.aiState = markovSample(TRANS_AI[state.enemy.aiState]);
+      const st = state.enemy.aiState;
+
+      if (st === 0) {
+        addLog(`${state.enemy.name} stalks in the shadows, waiting for an opening.`, 'log-enemy');
+      } else if (st === 1) {
+        let dmg = Math.max(3, Math.round(state.enemy.atk * 0.9) - state.def);
+        state.hp -= dmg;
+        addLog(`${state.enemy.name} strikes for ${dmg} damage!`, 'log-enemy');
+        playSound(200, 0.15, 'sawtooth');
+      } else if (st === 2) {
+        let dmg = Math.max(6, Math.round(state.enemy.atk * 1.5) - state.def);
+        state.hp -= dmg;
+        addLog(`💥 ${state.enemy.name} deals a CRUSHING BLOW for ${dmg} damage!`, 'log-enemy');
+        playSound(150, 0.25, 'sawtooth');
+      } else if (st === 3) {
+        addLog(`${state.enemy.name} takes a defensive stance.`, 'log-enemy');
+      } else if (st === 4) {
+        let dmg = Math.round(12 + Math.random() * 8);
+        state.hp -= dmg;
+        addLog(`🔮 ${state.enemy.name} casts Dark Hex for ${dmg} magic damage!`, 'log-magic');
+        playSound(280, 0.2, 'square');
+      }
+
+      if (state.hp <= 0) {
+        endGame(false);
+      }
+      updateUI();
+    }
+
+    // Player Combat Actions
+    document.getElementById('btn-attack').addEventListener('click', () => {
+      if (!state.enemy || state.enemy.hp <= 0) return;
+      const crit = Math.random() < 0.25;
+      const base = Math.max(4, Math.round(state.atk * (0.85 + Math.random() * 0.4)));
+      const dmg = crit ? Math.round(base * 1.8) : base;
+
+      state.enemy.hp -= dmg;
+      addLog(`You slash with your blade for ${dmg} damage${crit ? ' (CRITICAL!)' : ''}!`, 'log-player');
+      playSound(crit ? 580 : 420, 0.1, 'square');
+
+      if (state.enemy.hp <= 0) {
+        defeatEnemy();
+      } else {
+        setTimeout(enemyTurn, 400);
+      }
+      updateUI();
+    });
+
+    document.getElementById('btn-magic').addEventListener('click', () => {
+      if (!state.enemy || state.enemy.hp <= 0 || state.mp < 15) return;
+      state.mp -= 15;
+      const dmg = Math.round(30 + Math.random() * 16);
+      state.enemy.hp -= dmg;
+      addLog(`You cast Arcane Burst for ${dmg} elemental damage!`, 'log-magic');
+      playSound(620, 0.2, 'triangle');
+
+      if (state.enemy.hp <= 0) {
+        defeatEnemy();
+      } else {
+        setTimeout(enemyTurn, 400);
+      }
+      updateUI();
+    });
+
+    document.getElementById('btn-potion').addEventListener('click', () => {
+      if (state.potions <= 0) return;
+      state.potions--;
+      const heal = Math.min(state.maxHp - state.hp, 40);
+      state.hp += heal;
+      addLog(`Drank Crimson Potion: Restored +${heal} HP!`, 'log-player');
+      playSound(520, 0.15, 'sine');
+      updateUI();
+    });
+
+    document.getElementById('btn-traverse').addEventListener('click', () => {
+      traverseRoom();
+    });
+
+    function defeatEnemy() {
+      const bounty = Math.round((15 + Math.random() * 30) * state.floor);
+      state.gold += bounty;
+      state.score += bounty * 2;
+      addLog(`✔ Vanquished ${state.enemy.name}! Looted ${bounty} Gold.`, 'log-player');
+      state.mp = Math.min(state.maxMp, state.mp + 10);
+
+      if (Math.random() < 0.35) {
+        state.potions++;
+        addLog("Found a dropped health potion!", 'log-event');
+      }
+
+      state.enemy = null;
+      playSound(660, 0.2, 'triangle');
+
+      if (state.currentRoom === 5) {
+        descendFloor();
+      }
+      updateUI();
+    }
+
+    function endGame(won) {
+      const modal = document.getElementById('modal-end');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+
+      modal.style.display = 'flex';
+      if (won) {
+        title.textContent = '🏆 MARKOV CRYPT CONQUERED';
+        title.style.color = 'var(--green)';
+        desc.textContent = `You cleared all 5 floors of the stochastic dungeon! Final Score: ${state.score} | Total Gold: ${state.gold} | Rooms Traversed: ${state.roomsCleared}.`;
+        playSound(750, 0.4, 'triangle');
+      } else {
+        title.textContent = '💀 DEFEAT IN THE CRYPT';
+        title.style.color = 'var(--red)';
+        desc.textContent = `You perished on Floor ${state.floor} in the ${ROOM_NAMES[state.currentRoom]}. Collected ${state.gold} Gold.`;
+        playSound(140, 0.5, 'sawtooth');
+      }
+
+      reportTelemetry('SESSION_END', {
+        won: won,
+        floor: state.floor,
+        score: state.score,
+        gold: state.gold
+      });
+    }
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      document.getElementById('modal-end').style.display = 'none';
+      state = {
+        floor: 1, maxFloor: 5,
+        hp: 100, maxHp: 100,
+        mp: 40, maxMp: 40,
+        atk: 18, def: 8,
+        potions: 3, gold: 0,
+        currentRoom: 0, roomsCleared: 0,
+        enemy: null, score: 0
+      };
+      document.getElementById('combat-log').innerHTML = '<div class="log-entry log-event">New expedition started. Dungeon matrix initialized.</div>';
+      updateUI();
+      reportTelemetry('SESSION_START');
+    });
+
+    // Start
+    updateUI();
+    reportTelemetry('SESSION_START');
+  </script>
+</body>
+</html>
