@@ -20,7 +20,6 @@
       "Language": "GDScript",
       "Engine": "Godot 4.2 WebGL",
       "Rendering": "WebGL2 / WASM (Single Thread)",
-      "Target FPS": "60 FPS",
       "Telemetry": "Live survival duration & session logger"
     },
     "color": "#8b5cf6",
@@ -47,7 +46,6 @@
       "Language": "Python",
       "Engine": "Pygame-CE (Community Edition)",
       "Elements": "Fire, Water, Earth, Light, Dark",
-      "Target FPS": "60 FPS",
       "Telemetry": "Live victory & tactical session logger"
     },
     "color": "#ff007f",
@@ -74,7 +72,6 @@
       "Language": "Python",
       "Engine": "Tkinter GUI & Web HTML5",
       "Combat": "Turn-based Gauntlet (10 Bouts + 3 Infirmaries)",
-      "Target FPS": "60 FPS",
       "Telemetry": "Live colosseum survival & bounty logger"
     },
     "color": "#eab308",
@@ -102,7 +99,6 @@
       "Engine": "Retro Terminal & Web Audio API",
       "Shield States": "Green (100%) -> Cyan -> Yellow -> Orange -> Red -> Meltdown",
       "Dictionary": "Lore-aligned Keywords (16 Ciphers)",
-      "Target FPS": "60 FPS",
       "Telemetry": "Live decipher duration & score streaming"
     },
     "color": "#2563eb",

@@ -370,7 +370,7 @@ const App = {
           <div class="hero-screen-inner" style="border-color: ${featured.color}">
             <div class="hero-screen-icon">${this.renderIcon(featured.icon, featured.title, 'hero-icon-img')}</div>
             <div class="hero-screen-specs">
-              <div>TARGET: ${(featured.specs && featured.specs['Target FPS']) || '60 FPS'}</div>
+              <div>STACK: ${featured.framework || 'HTML5'}</div>
               <div>LOC: ${featured.loc || 450} LINES</div>
               <div>TELEMETRY: ACTIVE</div>
             </div>
@@ -639,7 +639,9 @@ const App = {
     // Populate Tech Specs
     const specsContainer = document.getElementById('player-tech-specs');
     if (specsContainer && game.specs) {
-      specsContainer.innerHTML = Object.entries(game.specs).map(([k, v]) => `
+      specsContainer.innerHTML = Object.entries(game.specs)
+        .filter(([k]) => !k.toLowerCase().includes('fps'))
+        .map(([k, v]) => `
         <div class="spec-row">
           <span class="spec-label">${k}:</span>
           <span class="spec-val">${v}</span>
@@ -710,9 +712,6 @@ const App = {
           language: this.currentGame.language,
           framework: this.currentGame.framework,
           durationSec: elapsed,
-          score: Math.min(elapsed * 10, 1800),
-          fpsAvg: 60.0,
-          fpsMin: 58.0,
           deathReason: elapsed >= 180 ? '3-Min Survival Victory!' : 'Session Complete'
         });
       }
