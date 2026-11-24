@@ -169,29 +169,30 @@
           <div class="kpi-sub">Leading play frequency</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--neon-green)">
-          <div class="kpi-title">Frame Pacing Leader</div>
-          <div class="kpi-value" id="stat-lead-fps">GDScript (60 FPS)</div>
-          <div class="kpi-sub">Frame rate stability</div>
-        </div>
-        <div class="kpi-card" style="--kpi-color: var(--neon-purple)">
-          <div class="kpi-title">Peak High Score</div>
-          <div class="kpi-value" id="stat-high-score">0 pts</div>
-          <div class="kpi-sub">Highest record across titles</div>
+          <div class="kpi-title">Tree Meteors Record</div>
+          <div class="kpi-value" id="stat-tree-best-survival">180s (Victory)</div>
+          <div class="kpi-sub">Best survival duration</div>
         </div>
         <div class="kpi-card" style="--kpi-color: var(--neon-blue)">
-          <div class="kpi-title">Longest Survival</div>
+          <div class="kpi-title">Longest Continuous Run</div>
           <div class="kpi-value" id="stat-longest-session">0s</div>
-          <div class="kpi-sub">Longest continuous run</div>
+          <div class="kpi-sub">Across all arcade titles</div>
         </div>
         <div class="kpi-card" style="--kpi-color: #10b981">
           <div class="kpi-title">Narm Wars Win Rate</div>
           <div class="kpi-value" id="stat-win-rate">0%</div>
           <div class="kpi-sub">Citadel victories vs defeats</div>
         </div>
+        <div class="kpi-card" style="--kpi-color: var(--neon-purple)">
+          <div class="kpi-title">Games In Vault</div>
+          <div class="kpi-value" id="stat-vault-titles">4 Titles</div>
+          <div class="kpi-sub">Godot, Python & R Stacks</div>
+        </div>
       </div>
 
       <!-- Charts Grid -->
       <div class="charts-grid">
+        <!-- 1. Language Breakdown -->
         <div class="chart-panel">
           <div class="chart-panel-header">
             <span class="chart-panel-title">Session Distribution by Language</span>
@@ -202,36 +203,7 @@
           </div>
         </div>
 
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">Performance Benchmark (Avg FPS by Stack)</span>
-            <span class="chart-panel-tag">FPS STABILITY</span>
-          </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-fps-benchmark"></canvas>
-          </div>
-        </div>
-
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">Player Survival & Retention Curve</span>
-            <span class="chart-panel-tag">RETENTION</span>
-          </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-retention"></canvas>
-          </div>
-        </div>
-
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">Score Distribution Histogram</span>
-            <span class="chart-panel-tag">DIFFICULTY</span>
-          </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-score-dist"></canvas>
-          </div>
-        </div>
-
+        <!-- 2. Plays by Game Title -->
         <div class="chart-panel">
           <div class="chart-panel-header">
             <span class="chart-panel-title">Plays by Game Title</span>
@@ -242,13 +214,69 @@
           </div>
         </div>
 
+        <!-- 3. Player Survival & Retention Curve -->
         <div class="chart-panel">
           <div class="chart-panel-header">
-            <span class="chart-panel-title">Session Outcomes & Victory Breakdown</span>
-            <span class="chart-panel-tag">OUTCOMES</span>
+            <span class="chart-panel-title">Player Survival & Retention Curve</span>
+            <span class="chart-panel-tag">RETENTION</span>
           </div>
           <div class="chart-container-inner">
-            <canvas id="chart-outcome-breakdown"></canvas>
+            <canvas id="chart-retention"></canvas>
+          </div>
+        </div>
+
+        <!-- 4. Top 5 Survival Times // Tree Meteors (Replaces Damage/Score Graph) -->
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">🌲 Top 5 Survival Times // Tree Meteors</span>
+            <span class="chart-panel-tag">LEADERBOARD</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-tree-survival"></canvas>
+          </div>
+        </div>
+
+        <!-- 5. Tree Meteors Outcomes -->
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">🌲 Tree Meteors // Endings Breakdown</span>
+            <span class="chart-panel-tag">GODOT WEB</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-outcome-tree-meteors"></canvas>
+          </div>
+        </div>
+
+        <!-- 6. Narm Wars Outcomes -->
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">⚔️ Narm Wars // Endings Breakdown</span>
+            <span class="chart-panel-tag">PYGAME-CE</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-outcome-narm-wars"></canvas>
+          </div>
+        </div>
+
+        <!-- 7. Gladiators Arena Outcomes -->
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">🏟️ Gladiators Arena // Endings Breakdown</span>
+            <span class="chart-panel-tag">PYGAME-CE</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-outcome-gladiators-arena"></canvas>
+          </div>
+        </div>
+
+        <!-- 8. Cyber Cipher Outcomes -->
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">🔒 Cyber Cipher // Endings Breakdown</span>
+            <span class="chart-panel-tag">RSTUDIO WEB</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-outcome-cyber-cipher"></canvas>
           </div>
         </div>
       </div>
@@ -614,7 +642,7 @@
           <div>
             <h4 style="color: #fff; font-family: var(--font-retro); font-size: 12px; margin-bottom: 4px;">🎯 What Is Tracked</h4>
             <p style="color: var(--text-muted); margin: 0;">
-              Anonymous session telemetry only: game duration, player scores, FPS pacing, and match results (victories/defeats). No personal identification, names, email addresses, or IP addresses are collected.
+              Anonymous session telemetry only: game duration, survival times, and match results (victories/defeats). No personal identification, names, email addresses, or IP addresses are collected.
             </p>
           </div>
 
@@ -651,9 +679,9 @@
   </footer>
 
   <!-- Core Scripts -->
-  <script src="telemetry.js?v=20261122_v5"></script>
-  <script src="analytics.js?v=20261122_v5"></script>
-  <script src="app.js?v=20261122_v5"></script>
+  <script src="telemetry.js?v=20261124_data"></script>
+  <script src="analytics.js?v=20261124_data"></script>
+  <script src="app.js?v=20261124_data"></script>
 
   <script>
     // Initialize analytics after DOM loads

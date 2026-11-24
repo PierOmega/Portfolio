@@ -95,19 +95,34 @@ async def get_stats(request):
                 'avgDurationSec': 0,
                 'topLanguage': 'None',
                 'languageBreakdown': {},
-                'avgFpsByLang': {}
+                'treeMeteorsTop5': [],
+                'treeBestSurvival': 180
             })
 
         lang_counts = df['language'].value_counts()
         top_lang = lang_counts.index[0] if len(lang_counts) > 0 else 'None'
+
+        tree_df = df[df['gameId'] == 'tree-meteors'] if 'gameId' in df.columns else pd.DataFrame()
+        tree_top5 = []
+        tree_best = 180
+        if not tree_df.empty:
+            sorted_tree = tree_df.sort_values(by='durationSec', ascending=False)
+            tree_best = int(sorted_tree['durationSec'].iloc[0])
+            for _, r in sorted_tree.head(5).iterrows():
+                tree_top5.append({
+                    'durationSec': int(r.get('durationSec', 0)),
+                    'deathReason': str(r.get('deathReason', 'Session Finished')),
+                    'timestamp': str(r.get('timestamp', ''))
+                })
 
         stats = {
             'totalSessions': int(len(df)),
             'totalHours': round(float(df['durationSec'].sum() / 3600), 1),
             'avgDurationSec': int(df['durationSec'].mean()),
             'topLanguage': str(top_lang),
-            'languageBreakdown': lang_counts.to_dict(),
-            'avgFpsByLang': df.groupby('language')['fpsAvg'].mean().round(1).to_dict()
+            'treeMeteorsTop5': tree_top5,
+            'treeBestSurvival': tree_best,
+            'languageBreakdown': lang_counts.to_dict()
         }
         return JSONResponse(stats)
     except Exception as e:
@@ -118,7 +133,9 @@ async def export_csv(request):
         conn = sqlite3.connect(DB_PATH)
         df = pd.read_sql_query('SELECT * FROM sessions ORDER BY timestamp DESC', conn)
         conn.close()
-        csv_data = df.to_csv(index=False)
+        columns = ['sessionId', 'gameId', 'language', 'framework', 'timestamp', 'durationSec', 'deathReason', 'browser', 'device']
+        available = [c for c in columns if c in df.columns]
+        csv_data = df[available].to_csv(index=False)
         return Response(csv_data, media_type='text/csv', headers={'Content-Disposition': 'attachment; filename=telemetry_export.csv'})
     except Exception as e:
         return Response(str(e), status_code=500)

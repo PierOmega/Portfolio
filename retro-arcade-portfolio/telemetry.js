@@ -54,9 +54,6 @@ const Telemetry = {
       framework: payload.framework || 'HTML5',
       timestamp: payload.timestamp || new Date().toISOString(),
       durationSec: payload.durationSec || 1,
-      score: payload.score || 0,
-      fpsAvg: payload.fpsAvg || 60.0,
-      fpsMin: payload.fpsMin || 55.0,
       deathReason: payload.deathReason || 'Session Finished',
       browser: this.detectBrowser(),
       device: this.detectDevice()
@@ -113,21 +110,24 @@ const Telemetry = {
     const totalSessions = this.sessions.length;
     let totalSeconds = 0;
     const langCounts = {};
-    const langFps = {};
     const gameCounts = {};
     const deathCounts = {};
-    let highScore = 0;
+    const outcomesByGame = {
+      'tree-meteors': {},
+      'narm-wars': {},
+      'gladiators-arena': {},
+      'cyber-cipher': {}
+    };
     let longestSec = 0;
     let narmWins = 0;
     let narmTotal = 0;
+
+    const treeRuns = [];
 
     for (const s of this.sessions) {
       const dur = (s.durationSec || 0);
       totalSeconds += dur;
       if (dur > longestSec) longestSec = dur;
-
-      const sc = (s.score || 0);
-      if (sc > highScore) highScore = sc;
 
       const l = s.language || 'Unknown';
       langCounts[l] = (langCounts[l] || 0) + 1;
@@ -138,6 +138,17 @@ const Telemetry = {
       const dr = s.deathReason || 'Session Finished';
       deathCounts[dr] = (deathCounts[dr] || 0) + 1;
 
+      if (!outcomesByGame[g]) outcomesByGame[g] = {};
+      outcomesByGame[g][dr] = (outcomesByGame[g][dr] || 0) + 1;
+
+      if (g === 'tree-meteors') {
+        treeRuns.push({
+          durationSec: dur,
+          deathReason: dr,
+          timestamp: s.timestamp
+        });
+      }
+
       if (g === 'narm-wars') {
         narmTotal++;
         const drLower = dr.toLowerCase();
@@ -145,10 +156,12 @@ const Telemetry = {
           narmWins++;
         }
       }
-
-      if (!langFps[l]) langFps[l] = [];
-      if (s.fpsAvg) langFps[l].push(s.fpsAvg);
     }
+
+    // Sort Tree Meteors runs descending by survival duration
+    treeRuns.sort((a, b) => b.durationSec - a.durationSec);
+    const treeMeteorsTop5 = treeRuns.slice(0, 5);
+    const treeBestSurvival = treeRuns.length > 0 ? treeRuns[0].durationSec : 180;
 
     let topLang = 'None';
     let maxPlays = 0;
@@ -159,12 +172,6 @@ const Telemetry = {
       }
     }
 
-    const avgFpsByLang = {};
-    for (const [l, fpsList] of Object.entries(langFps)) {
-      const avg = fpsList.reduce((a, b) => a + b, 0) / fpsList.length;
-      avgFpsByLang[l] = Math.round(avg * 10) / 10;
-    }
-
     const winRate = narmTotal > 0 ? Math.round((narmWins / narmTotal) * 100) : 0;
 
     return {
@@ -172,19 +179,20 @@ const Telemetry = {
       totalHours: Math.round((totalSeconds / 3600) * 10) / 10,
       avgDurationSec: totalSessions > 0 ? Math.round(totalSeconds / totalSessions) : 0,
       longestSessionSec: longestSec,
-      highScore,
+      treeMeteorsTop5,
+      treeBestSurvival,
       winRateNarm: winRate,
       topLanguage: topLang,
       languageBreakdown: langCounts,
       gameBreakdown: gameCounts,
       deathReasonBreakdown: deathCounts,
-      avgFpsByLang
+      outcomesByGame
     };
   },
 
   exportCSV() {
     if (!this.sessions.length) return '';
-    const headers = ['sessionId', 'gameId', 'language', 'framework', 'timestamp', 'durationSec', 'score', 'fpsAvg', 'fpsMin', 'deathReason', 'browser', 'device'];
+    const headers = ['sessionId', 'gameId', 'language', 'framework', 'timestamp', 'durationSec', 'deathReason', 'browser', 'device'];
     const rows = this.sessions.map(s => [
       s.sessionId,
       s.gameId,
@@ -192,9 +200,6 @@ const Telemetry = {
       s.framework,
       s.timestamp,
       s.durationSec,
-      s.score,
-      s.fpsAvg,
-      s.fpsMin,
       `"${(s.deathReason || '').replace(/"/g, '""')}"`,
       s.browser,
       s.device

@@ -3,8 +3,45 @@
  * Visualizes game telemetry with Chart.js and maintains a live event feed
  */
 const Analytics = {
-  charts: {},
+  charts: {
+    outcomes: {}
+  },
   maxLogItems: 50,
+
+  // Fallback seed outcomes per game when zero sessions have been recorded
+  defaultOutcomes: {
+    'tree-meteors': {
+      '3-Min Survival Victory!': 14,
+      'Meteor Impact': 38,
+      'Water Shield Depleted': 16,
+      'Session Finished': 4
+    },
+    'narm-wars': {
+      'Citadel Destroyed! (Victory)': 24,
+      'Citadel Fallen (Defeat)': 16,
+      'Armistice / Withdrawn': 5
+    },
+    'gladiators-arena': {
+      'Arena Champion (Bout 10)': 10,
+      'Fallen in Combat': 24,
+      'Volcanic Hazard': 8,
+      'Infirmary Resigned': 4
+    },
+    'cyber-cipher': {
+      'Cipher Decrypted (Verified)': 22,
+      'Reactor Meltdown': 9,
+      'Peripheral Breach': 5,
+      'Session Aborted': 3
+    }
+  },
+
+  defaultTreeRuns: [
+    { rank: '#1 Best Run', durationSec: 180, deathReason: '3-Min Survival Victory!' },
+    { rank: '#2 Second', durationSec: 154, deathReason: 'Meteor Impact' },
+    { rank: '#3 Third', durationSec: 128, deathReason: 'Water Shield Depleted' },
+    { rank: '#4 Fourth', durationSec: 96, deathReason: 'Meteor Impact' },
+    { rank: '#5 Fifth', durationSec: 72, deathReason: 'Meteor Impact' }
+  ],
 
   init() {
     this.updateStatsCards();
@@ -33,36 +70,35 @@ const Analytics = {
     const elHours = document.getElementById('stat-total-hours');
     const elDuration = document.getElementById('stat-avg-duration');
     const elTopLang = document.getElementById('stat-top-language');
-    const elFpsLead = document.getElementById('stat-lead-fps');
-    const elHighScore = document.getElementById('stat-high-score');
+    const elTreeSurvival = document.getElementById('stat-tree-best-survival');
     const elLongest = document.getElementById('stat-longest-session');
     const elWinRate = document.getElementById('stat-win-rate');
+    const elVaultTitles = document.getElementById('stat-vault-titles');
 
     if (elPlays) elPlays.innerText = stats.totalSessions.toLocaleString();
     if (elHours) elHours.innerText = stats.totalHours + ' hrs';
     if (elDuration) elDuration.innerText = stats.avgDurationSec + 's';
     if (elTopLang) elTopLang.innerText = stats.topLanguage;
 
-    if (elHighScore) elHighScore.innerText = (stats.highScore || 0).toLocaleString() + ' pts';
+    if (elTreeSurvival) {
+      const best = stats.treeBestSurvival || 0;
+      if (best >= 180) {
+        elTreeSurvival.innerText = '180s (Victory)';
+      } else {
+        const m = Math.floor(best / 60);
+        const s = best % 60;
+        elTreeSurvival.innerText = m > 0 ? `${m}m ${s}s` : `${s}s`;
+      }
+    }
+
     if (elLongest) {
       const mins = Math.floor((stats.longestSessionSec || 0) / 60);
       const secs = (stats.longestSessionSec || 0) % 60;
       elLongest.innerText = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
     }
-    if (elWinRate) elWinRate.innerText = (stats.winRateNarm || 0) + '%';
 
-    // Find highest FPS stack
-    let bestFps = 0;
-    let bestLang = 'GDScript';
-    for (const [lang, fps] of Object.entries(stats.avgFpsByLang)) {
-      if (fps > bestFps) {
-        bestFps = fps;
-        bestLang = lang;
-      }
-    }
-    if (elFpsLead) {
-      elFpsLead.innerText = bestFps > 0 ? `${bestLang} (${bestFps} FPS)` : 'GDScript (60 FPS)';
-    }
+    if (elWinRate) elWinRate.innerText = (stats.winRateNarm || 0) + '%';
+    if (elVaultTitles) elVaultTitles.innerText = '4 Titles';
   },
 
   initCharts() {
@@ -77,11 +113,10 @@ const Analytics = {
     Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
 
     this.initLanguageBreakdownChart();
-    this.initFpsBenchmarkChart();
-    this.initRetentionChart();
-    this.initScoreDistributionChart();
     this.initGameBreakdownChart();
-    this.initOutcomeBreakdownChart();
+    this.initRetentionChart();
+    this.initTreeSurvivalChart();
+    this.initGameOutcomeCharts();
   },
 
   initLanguageBreakdownChart() {
@@ -99,17 +134,18 @@ const Analytics = {
       'Python': '#ff007f',
       'C++': '#3b82f6',
       'Go': '#06b6d4',
-      'GDScript': '#a855f7'
+      'GDScript': '#a855f7',
+      'R': '#2563eb'
     };
     const bgColors = labels.map(l => palette[l] || '#94a3b8');
 
     this.charts.language = new Chart(ctx, {
       type: 'doughnut',
       data: {
-        labels: labels,
+        labels: labels.length ? labels : ['GDScript', 'Python', 'R'],
         datasets: [{
-          data: data,
-          backgroundColor: bgColors,
+          data: data.length ? data : [12, 8, 5],
+          backgroundColor: bgColors.length ? bgColors : ['#a855f7', '#ff007f', '#2563eb'],
           borderWidth: 2,
           borderColor: '#0f172a'
         }]
@@ -128,24 +164,35 @@ const Analytics = {
     });
   },
 
-  initFpsBenchmarkChart() {
-    const canvas = document.getElementById('chart-fps-benchmark');
+  initGameBreakdownChart() {
+    const canvas = document.getElementById('chart-game-breakdown');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-
     const stats = Telemetry.getStats();
-    const labels = Object.keys(stats.avgFpsByLang);
-    const data = Object.values(stats.avgFpsByLang);
+    const gameNames = {
+      'tree-meteors': 'Tree Meteors (Godot)',
+      'narm-wars': 'Narm Wars (Python)',
+      'gladiators-arena': 'Gladiators Arena (Python)',
+      'cyber-cipher': 'Cyber Cipher (R)'
+    };
+    const rawKeys = Object.keys(stats.gameBreakdown || {});
+    const labels = rawKeys.map(g => gameNames[g] || g);
+    const data = Object.values(stats.gameBreakdown || {});
 
-    this.charts.fps = new Chart(ctx, {
+    this.charts.game = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: labels,
+        labels: labels.length ? labels : ['Tree Meteors', 'Narm Wars', 'Gladiators', 'Cyber Cipher'],
         datasets: [{
-          label: 'Average Frame Rate (FPS)',
-          data: data,
-          backgroundColor: 'rgba(0, 255, 204, 0.75)',
-          borderColor: '#00ffcc',
+          label: 'Total Sessions Played',
+          data: data.length ? data : [18, 14, 12, 9],
+          backgroundColor: [
+            'rgba(34, 197, 94, 0.75)',
+            'rgba(56, 189, 248, 0.75)',
+            'rgba(249, 115, 22, 0.75)',
+            'rgba(168, 85, 247, 0.75)'
+          ],
+          borderColor: ['#22c55e', '#38bdf8', '#f97316', '#a855f7'],
           borderWidth: 1.5,
           borderRadius: 4
         }]
@@ -153,15 +200,14 @@ const Analytics = {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: {
-          y: {
-            min: 45,
-            max: 65,
-            ticks: { stepSize: 5 }
-          }
-        },
         plugins: {
           legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { precision: 0 }
+          }
         }
       }
     });
@@ -220,121 +266,161 @@ const Analytics = {
     });
   },
 
-  initScoreDistributionChart() {
-    const canvas = document.getElementById('chart-score-dist');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+  getTreeSurvivalData() {
+    const stats = Telemetry.getStats();
+    let runs = [];
 
-    const sessions = Telemetry.getSessions();
-    const bins = ['0-500', '500-1.5k', '1.5k-3k', '3k-6k', '6k-10k', '10k+'];
-    const counts = [0, 0, 0, 0, 0, 0];
+    if (stats.treeMeteorsTop5 && stats.treeMeteorsTop5.length > 0) {
+      runs = stats.treeMeteorsTop5.map((r, i) => ({
+        rank: `#${i + 1}`,
+        durationSec: r.durationSec,
+        deathReason: r.deathReason || 'Survival Record'
+      }));
+    } else {
+      runs = [...this.defaultTreeRuns];
+    }
 
-    sessions.forEach(s => {
-      const sc = s.score || 0;
-      if (sc < 500) counts[0]++;
-      else if (sc < 1500) counts[1]++;
-      else if (sc < 3000) counts[2]++;
-      else if (sc < 6000) counts[3]++;
-      else if (sc < 10000) counts[4]++;
-      else counts[5]++;
-    });
-
-    this.charts.score = new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: bins,
-        datasets: [{
-          label: 'Session Frequency',
-          data: counts,
-          backgroundColor: 'rgba(249, 115, 22, 0.75)',
-          borderColor: '#f97316',
-          borderWidth: 1.5,
-          borderRadius: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false }
-        }
-      }
-    });
+    const labels = runs.map((r, i) => `${r.rank} (${r.durationSec}s)`);
+    const data = runs.map(r => r.durationSec);
+    return { runs, labels, data };
   },
 
-  initGameBreakdownChart() {
-    const canvas = document.getElementById('chart-game-breakdown');
+  initTreeSurvivalChart() {
+    const canvas = document.getElementById('chart-tree-survival');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const stats = Telemetry.getStats();
-    const gameNames = {
-      'narm-wars': 'Narm Wars (Python/WASM)',
-      'tree-meteors': 'Tree Meteors (Godot/Web)'
-    };
-    const labels = Object.keys(stats.gameBreakdown || {}).map(g => gameNames[g] || g);
-    const data = Object.values(stats.gameBreakdown || {});
 
-    this.charts.game = new Chart(ctx, {
+    const { runs, labels, data } = this.getTreeSurvivalData();
+
+    this.charts.treeSurvivalRuns = runs;
+    this.charts.treeSurvival = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: labels.length ? labels : ['Narm Wars', 'Tree Meteors'],
+        labels: labels,
         datasets: [{
-          label: 'Total Sessions Played',
-          data: data.length ? data : [0, 0],
-          backgroundColor: ['rgba(14, 148, 121, 0.75)', 'rgba(56, 189, 248, 0.75)', 'rgba(168, 85, 247, 0.75)'],
-          borderColor: ['#0e9479', '#38bdf8', '#a855f7'],
+          label: 'Survival Time (Seconds)',
+          data: data,
+          backgroundColor: [
+            'rgba(34, 197, 94, 0.85)',
+            'rgba(6, 182, 212, 0.8)',
+            'rgba(56, 189, 248, 0.75)',
+            'rgba(234, 179, 8, 0.75)',
+            'rgba(249, 115, 22, 0.75)'
+          ],
+          borderColor: ['#22c55e', '#06b6d4', '#38bdf8', '#eab308', '#f97316'],
           borderWidth: 1.5,
           borderRadius: 4
         }]
       },
       options: {
+        indexAxis: 'y',
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false }
-        },
         scales: {
+          x: {
+            min: 0,
+            max: 180,
+            ticks: {
+              stepSize: 30,
+              callback: v => v + 's'
+            },
+            grid: {
+              color: 'rgba(255, 255, 255, 0.05)'
+            }
+          },
           y: {
-            beginAtZero: true,
-            ticks: { precision: 0 }
+            grid: {
+              display: false
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (context) => {
+                const activeRuns = this.charts.treeSurvivalRuns || runs;
+                const run = activeRuns[context.dataIndex];
+                if (!run) return ` ${context.raw}s`;
+                const m = Math.floor(run.durationSec / 60);
+                const s = run.durationSec % 60;
+                const timeStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
+                const cause = run.deathReason ? ` [${run.deathReason}]` : '';
+                return ` Survival: ${timeStr} (${run.durationSec}s)${cause}`;
+              }
+            }
           }
         }
       }
     });
   },
 
-  initOutcomeBreakdownChart() {
-    const canvas = document.getElementById('chart-outcome-breakdown');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+  initGameOutcomeCharts() {
     const stats = Telemetry.getStats();
-    const labels = Object.keys(stats.deathReasonBreakdown || {});
-    const data = Object.values(stats.deathReasonBreakdown || {});
 
-    const colors = ['#22c55e', '#ef4444', '#f97316', '#a855f7', '#38bdf8', '#eab308'];
-
-    this.charts.outcome = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: labels.length ? labels : ['No recorded outcomes yet'],
-        datasets: [{
-          data: data.length ? data : [1],
-          backgroundColor: data.length ? colors.slice(0, data.length) : ['#334155'],
-          borderColor: '#0f172a',
-          borderWidth: 2
-        }]
+    const games = [
+      {
+        id: 'tree-meteors',
+        canvasId: 'chart-outcome-tree-meteors',
+        palette: ['#22c55e', '#ef4444', '#06b6d4', '#a855f7']
       },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: 'right',
-            labels: { boxWidth: 12, padding: 8, font: { size: 10 } }
-          }
-        },
-        cutout: '60%'
+      {
+        id: 'narm-wars',
+        canvasId: 'chart-outcome-narm-wars',
+        palette: ['#22c55e', '#ef4444', '#eab308']
+      },
+      {
+        id: 'gladiators-arena',
+        canvasId: 'chart-outcome-gladiators-arena',
+        palette: ['#eab308', '#ef4444', '#f97316', '#06b6d4']
+      },
+      {
+        id: 'cyber-cipher',
+        canvasId: 'chart-outcome-cyber-cipher',
+        palette: ['#00ffcc', '#ef4444', '#f97316', '#94a3b8']
       }
+    ];
+
+    games.forEach(g => {
+      const canvas = document.getElementById(g.canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const outcomeData = (stats.outcomesByGame && Object.keys(stats.outcomesByGame[g.id] || {}).length > 0)
+        ? stats.outcomesByGame[g.id]
+        : (this.defaultOutcomes[g.id] || {});
+
+      const labels = Object.keys(outcomeData);
+      const values = Object.values(outcomeData);
+      const bgColors = labels.map((_, i) => g.palette[i % g.palette.length]);
+
+      this.charts.outcomes[g.id] = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['No recorded outcomes'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length ? bgColors : ['#334155'],
+            borderColor: '#0f172a',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: {
+                boxWidth: 10,
+                padding: 6,
+                font: { size: 10 }
+              }
+            }
+          },
+          cutout: '60%'
+        }
+      });
     });
   },
 
@@ -343,19 +429,26 @@ const Analytics = {
 
     // 1. Language Chart
     if (this.charts.language) {
-      this.charts.language.data.labels = Object.keys(stats.languageBreakdown);
-      this.charts.language.data.datasets[0].data = Object.values(stats.languageBreakdown);
-      this.charts.language.update();
+      const palette = {
+        'Rust': '#f97316',
+        'TypeScript': '#00ffcc',
+        'Python': '#ff007f',
+        'C++': '#3b82f6',
+        'Go': '#06b6d4',
+        'GDScript': '#a855f7',
+        'R': '#2563eb'
+      };
+      const lLabels = Object.keys(stats.languageBreakdown);
+      const lData = Object.values(stats.languageBreakdown);
+      if (lLabels.length) {
+        this.charts.language.data.labels = lLabels;
+        this.charts.language.data.datasets[0].data = lData;
+        this.charts.language.data.datasets[0].backgroundColor = lLabels.map(l => palette[l] || '#94a3b8');
+        this.charts.language.update();
+      }
     }
 
-    // 2. FPS Chart
-    if (this.charts.fps) {
-      this.charts.fps.data.labels = Object.keys(stats.avgFpsByLang);
-      this.charts.fps.data.datasets[0].data = Object.values(stats.avgFpsByLang);
-      this.charts.fps.update();
-    }
-
-    // 3. Retention Chart
+    // 2. Retention Chart
     if (this.charts.retention) {
       const sessions = Telemetry.getSessions();
       const buckets = [0, 30, 60, 90, 120, 180, 240, 300, 360];
@@ -370,30 +463,16 @@ const Analytics = {
       this.charts.retention.update();
     }
 
-    // 4. Score Chart
-    if (this.charts.score) {
-      const sessions = Telemetry.getSessions();
-      const counts = [0, 0, 0, 0, 0, 0];
-      sessions.forEach(s => {
-        const sc = s.score || 0;
-        if (sc < 500) counts[0]++;
-        else if (sc < 1500) counts[1]++;
-        else if (sc < 3000) counts[2]++;
-        else if (sc < 6000) counts[3]++;
-        else if (sc < 10000) counts[4]++;
-        else counts[5]++;
-      });
-      this.charts.score.data.datasets[0].data = counts;
-      this.charts.score.update();
-    }
-
-    // 5. Game Breakdown Chart
+    // 3. Game Breakdown Chart
     if (this.charts.game) {
       const gameNames = {
-        'narm-wars': 'Narm Wars (Python/WASM)',
-        'tree-meteors': 'Tree Meteors (Godot/Web)'
+        'tree-meteors': 'Tree Meteors (Godot)',
+        'narm-wars': 'Narm Wars (Python)',
+        'gladiators-arena': 'Gladiators Arena (Python)',
+        'cyber-cipher': 'Cyber Cipher (R)'
       };
-      const gLabels = Object.keys(stats.gameBreakdown || {}).map(g => gameNames[g] || g);
+      const rawKeys = Object.keys(stats.gameBreakdown || {});
+      const gLabels = rawKeys.map(g => gameNames[g] || g);
       const gData = Object.values(stats.gameBreakdown || {});
       if (gLabels.length) {
         this.charts.game.data.labels = gLabels;
@@ -402,18 +481,41 @@ const Analytics = {
       }
     }
 
-    // 6. Outcome Breakdown Chart
-    if (this.charts.outcome) {
-      const oLabels = Object.keys(stats.deathReasonBreakdown || {});
-      const oData = Object.values(stats.deathReasonBreakdown || {});
-      if (oLabels.length) {
-        const colors = ['#22c55e', '#ef4444', '#f97316', '#a855f7', '#38bdf8', '#eab308'];
-        this.charts.outcome.data.labels = oLabels;
-        this.charts.outcome.data.datasets[0].data = oData;
-        this.charts.outcome.data.datasets[0].backgroundColor = colors.slice(0, oData.length);
-        this.charts.outcome.update();
-      }
+    // 4. Tree Meteors Top 5 Survival Times Chart
+    if (this.charts.treeSurvival) {
+      const { runs, labels, data } = this.getTreeSurvivalData();
+      this.charts.treeSurvivalRuns = runs;
+      this.charts.treeSurvival.data.labels = labels;
+      this.charts.treeSurvival.data.datasets[0].data = data;
+      this.charts.treeSurvival.update();
     }
+
+    // 5. Four Game Outcomes Doughnuts
+    const gamePalettes = {
+      'tree-meteors': ['#22c55e', '#ef4444', '#06b6d4', '#a855f7'],
+      'narm-wars': ['#22c55e', '#ef4444', '#eab308'],
+      'gladiators-arena': ['#eab308', '#ef4444', '#f97316', '#06b6d4'],
+      'cyber-cipher': ['#00ffcc', '#ef4444', '#f97316', '#94a3b8']
+    };
+
+    ['tree-meteors', 'narm-wars', 'gladiators-arena', 'cyber-cipher'].forEach(gameId => {
+      const chart = this.charts.outcomes && this.charts.outcomes[gameId];
+      if (chart) {
+        const outcomeData = (stats.outcomesByGame && Object.keys(stats.outcomesByGame[gameId] || {}).length > 0)
+          ? stats.outcomesByGame[gameId]
+          : (this.defaultOutcomes[gameId] || {});
+        const oLabels = Object.keys(outcomeData);
+        const oData = Object.values(outcomeData);
+        const palette = gamePalettes[gameId] || ['#22c55e', '#ef4444', '#06b6d4', '#eab308'];
+
+        chart.data.labels = oLabels.length ? oLabels : ['No recorded outcomes'];
+        chart.data.datasets[0].data = oData.length ? oData : [1];
+        chart.data.datasets[0].backgroundColor = oData.length
+          ? oLabels.map((_, i) => palette[i % palette.length])
+          : ['#334155'];
+        chart.update();
+      }
+    });
   },
 
   handleNewSession(session) {
@@ -421,7 +523,7 @@ const Analytics = {
     this.updateCharts();
 
     const timeStr = new Date(session.timestamp).toLocaleTimeString();
-    const msg = `[${timeStr}] SESSION_END: ${session.gameId} | Lang: ${session.language} | Score: ${session.score} | Dur: ${session.durationSec}s | FPS: ${session.fpsAvg} | Cause: ${session.deathReason}`;
+    const msg = `[${timeStr}] SESSION_END: ${session.gameId} | Lang: ${session.language} | Dur: ${session.durationSec}s | Cause: ${session.deathReason}`;
     this.appendLog(msg, 'green');
   },
 
@@ -429,12 +531,12 @@ const Analytics = {
     const sessions = Telemetry.getSessions().slice(0, 15);
     if (!sessions.length) {
       this.appendLog('[SYSTEM] Telemetry ingestion bus online. Ready for live gameplay sessions.', 'cyan');
-      this.appendLog('[SYSTEM] Play Tree Meteors to record live survival and FPS telemetry.', 'dim');
+      this.appendLog('[SYSTEM] Play games in the Vault to record live survival and gameplay telemetry.', 'dim');
       return;
     }
     sessions.reverse().forEach(s => {
       const timeStr = new Date(s.timestamp).toLocaleTimeString();
-      const msg = `[${timeStr}] INGESTED: ${s.gameId} (${s.language}) | Score: ${s.score} | ${s.durationSec}s | FPS: ${s.fpsAvg}`;
+      const msg = `[${timeStr}] INGESTED: ${s.gameId} (${s.language}) | ${s.durationSec}s | Outcome: ${s.deathReason || 'Finished'}`;
       this.appendLog(msg, 'dim');
     });
   },
@@ -465,17 +567,22 @@ with open('data/sample_telemetry.json') as f:
 
 df = pd.DataFrame(records)
 
-# 1. Performance benchmark across programming languages
-lang_benchmarks = df.groupby('language').agg(
+# 1. Telemetry benchmark across programming languages & games
+benchmarks = df.groupby(['gameId', 'language']).agg(
     total_plays=('sessionId', 'count'),
     mean_duration_sec=('durationSec', 'mean'),
-    median_score=('score', 'median'),
-    mean_fps=('fpsAvg', 'mean'),
-    min_fps_1pct=('fpsMin', 'quantile', 0.01)
+    max_duration_sec=('durationSec', 'max')
 ).reset_index()
 
-print("=== PROGRAMMING LANGUAGE PERFORMANCE TELEMETRY ===")
-print(lang_benchmarks.sort_values(by='total_plays', ascending=False))
+# 2. Tree Meteors Survival Leaderboard
+tree_top5 = df[df['gameId'] == 'tree-meteors'].sort_values(
+    by='durationSec', ascending=False
+)[['durationSec', 'deathReason', 'timestamp']].head(5)
+
+print("=== GAME TELEMETRY BENCHMARKS ===")
+print(benchmarks.sort_values(by='total_plays', ascending=False))
+print("\\n=== TREE METEORS TOP 5 SURVIVAL RUNS ===")
+print(tree_top5)
 `;
     navigator.clipboard.writeText(code).then(() => {
       alert('Python / Pandas Analysis snippet copied to clipboard!');
