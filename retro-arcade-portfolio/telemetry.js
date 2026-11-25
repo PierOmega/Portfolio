@@ -116,7 +116,8 @@ const Telemetry = {
       'tree-meteors': {},
       'narm-wars': {},
       'gladiators-arena': {},
-      'cyber-cipher': {}
+      'cyber-cipher': {},
+      'elaras-quest': {}
     };
     let longestSec = 0;
     let narmWins = 0;

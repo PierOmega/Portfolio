@@ -535,14 +535,17 @@ body {
 }
 
 .hero-screen-icon img {
-  width: 76px;
+  max-width: 156px;
+  min-width: 76px;
   height: 76px;
+  width: auto;
   object-fit: contain;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 }
 
 .inline-icon-img {
-  width: 16px;
+  width: auto;
+  max-width: 34px;
   height: 16px;
   object-fit: contain;
   vertical-align: middle;
@@ -709,8 +712,10 @@ body {
 }
 
 .game-card-icon img {
-  width: 68px;
-  height: 68px;
+  max-width: 148px;
+  min-width: 68px;
+  height: 76px;
+  width: auto;
   object-fit: contain;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
 }

@@ -1273,5 +1273,39 @@
       "damageMultiplier": 1.2,
       "gaugeCost": 45
     }
+   },
+   {
+    "id": "unit_066",
+    "name": "Thorne",
+    "element": "fire",
+    "stars": 2,
+    "role": "debuffer",
+    "lore": "Alchimista, crea fiori fiammeggianti che bruciano chiunque si avvicini. È il mentore di Elara",
+    "spriteAssetPath": "assets/images/units/unit_066.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 700, "attack": 110, "defense": 80, "speed": 120 },
+    "burst": {
+      "name": "Fiore Ustionante",
+      "description": "Infligge lievi danni ad un nemico con elevata probabilità di bruciarlo.",
+      "damageMultiplier": 1.1,
+      "gaugeCost": 35
+    }
+  },
+   {
+    "id": "unit_067",
+    "name": "Elara",
+    "element": "water",
+    "stars": 3,
+    "role": "debuffer",
+    "lore": "Apprendista alchimista di Thorne. Addormenta gli avversari con l'aiuto del suo spirito acquatico",
+    "spriteAssetPath": "assets/images/units/unit_067.png",
+    "nextEvolutionId": null,
+    "baseStats": { "hp": 1000, "attack": 140, "defense": 100, "speed": 120 },
+    "burst": {
+      "name": "Bolle dei sogni",
+      "description": "Infligge lievi danni ad un nemico con elevata probabilità di addormentarlo.",
+      "damageMultiplier": 1.2,
+      "gaugeCost": 35
+    }
   }
 ]

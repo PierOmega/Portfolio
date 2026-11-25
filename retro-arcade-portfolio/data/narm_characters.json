@@ -898,5 +898,95 @@
       "gaugeCost": 70
     },
     "defaultWeapon": "Scettro della Corona"
+  },
+  {
+    "id": "unit_066",
+    "displayNo": "066",
+    "name": "Thorne",
+    "fullName": "Master Thorne",
+    "element": "FIRE",
+    "stars": 2,
+    "role": {
+      "en": "DEBUFFER",
+      "it": "DEBUFFER",
+      "fr": "DEBUFFER",
+      "de": "DEBUFFER"
+    },
+    "faction": "player",
+    "spriteUrl": "games/narm-wars/assets/unit_066.png",
+    "baseStats": {
+      "hp": 700,
+      "attack": 110,
+      "defense": 80,
+      "speed": 120
+    },
+    "lore": {
+      "en": "Master alchemist who conjures flaming blossoms that scorch anyone who draws near. He is Elara's mentor.",
+      "it": "Alchimista, crea fiori fiammeggianti che bruciano chiunque si avvicini. È il mentore di Elara.",
+      "fr": "Alchimiste qui crée des fleurs enflammées brûlant quiconque s'approche. Il est le mentor d'Elara.",
+      "de": "Alchemist, der flammende Blüten beschwört, die jeden verbrennen, der sich nähert. Er ist Elaras Mentor."
+    },
+    "burst": {
+      "name": {
+        "en": "Scorching Blossom",
+        "it": "Fiore Ustionante",
+        "fr": "Fleur Brûlante",
+        "de": "Sengende Blüte"
+      },
+      "description": {
+        "en": "Inflicts minor damage to an enemy with a high chance of burn.",
+        "it": "Infligge lievi danni ad un nemico con elevata probabilità di bruciarlo.",
+        "fr": "Inflige de légers dégâts avec une forte chance de brûlure.",
+        "de": "Fügt leichten Schaden mit hoher Verbrennungschance zu."
+      },
+      "damageMultiplier": 1.1,
+      "gaugeCost": 35
+    },
+    "defaultWeapon": "Spada di Legno"
+  },
+  {
+    "id": "unit_067",
+    "displayNo": "067",
+    "name": "Elara",
+    "fullName": "Elara",
+    "element": "WATER",
+    "stars": 3,
+    "role": {
+      "en": "DEBUFFER",
+      "it": "DEBUFFER",
+      "fr": "DEBUFFER",
+      "de": "DEBUFFER"
+    },
+    "faction": "player",
+    "spriteUrl": "games/narm-wars/assets/unit_067.png",
+    "baseStats": {
+      "hp": 1000,
+      "attack": 140,
+      "defense": 100,
+      "speed": 120
+    },
+    "lore": {
+      "en": "Thorne's apprentice alchemist. Puts opponents to sleep with the guidance of her aquatic spirit.",
+      "it": "Apprendista alchimista di Thorne. Addormenta gli avversari con l'aiuto del suo spirito acquatico.",
+      "fr": "Apprentie alchimiste de Thorne. Endort ses adversaires avec l'aide de son esprit aquatique.",
+      "de": "Thornes Alchemielehrling. Versetzt Gegner mit Hilfe ihres Wassergeists in Schlaf."
+    },
+    "burst": {
+      "name": {
+        "en": "Dream Bubbles",
+        "it": "Bolle dei sogni",
+        "fr": "Bulles de Rêve",
+        "de": "Traumblasen"
+      },
+      "description": {
+        "en": "Inflicts minor damage to an enemy with a high chance of sleep.",
+        "it": "Infligge lievi danni ad un nemico con elevata probabilità di addormentarlo.",
+        "fr": "Inflige de légers dégâts avec une forte chance d'endormissement.",
+        "de": "Fügt leichten Schaden mit hoher Einschlafchance zu."
+      },
+      "damageMultiplier": 1.2,
+      "gaugeCost": 35
+    },
+    "defaultWeapon": "Spada di Legno"
   }
 ]

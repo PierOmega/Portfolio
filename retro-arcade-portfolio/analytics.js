@@ -32,6 +32,10 @@ const Analytics = {
       'Reactor Meltdown': 9,
       'Peripheral Breach': 5,
       'Session Aborted': 3
+    },
+    'elaras-quest': {
+      'Awakening Potion Brewed!': 16,
+      'Session Complete': 4
     }
   },
 
@@ -98,7 +102,7 @@ const Analytics = {
     }
 
     if (elWinRate) elWinRate.innerText = (stats.winRateNarm || 0) + '%';
-    if (elVaultTitles) elVaultTitles.innerText = '4 Titles';
+    if (elVaultTitles) elVaultTitles.innerText = '5 Titles';
   },
 
   initCharts() {
@@ -135,17 +139,18 @@ const Analytics = {
       'C++': '#3b82f6',
       'Go': '#06b6d4',
       'GDScript': '#a855f7',
-      'R': '#2563eb'
+      'R': '#2563eb',
+      'HTML': '#22c55e'
     };
     const bgColors = labels.map(l => palette[l] || '#94a3b8');
 
     this.charts.language = new Chart(ctx, {
       type: 'doughnut',
       data: {
-        labels: labels.length ? labels : ['GDScript', 'Python', 'R'],
+        labels: labels.length ? labels : ['GDScript', 'Python', 'R', 'HTML'],
         datasets: [{
-          data: data.length ? data : [12, 8, 5],
-          backgroundColor: bgColors.length ? bgColors : ['#a855f7', '#ff007f', '#2563eb'],
+          data: data.length ? data : [12, 8, 5, 4],
+          backgroundColor: bgColors.length ? bgColors : ['#a855f7', '#ff007f', '#2563eb', '#22c55e'],
           borderWidth: 2,
           borderColor: '#0f172a'
         }]
@@ -173,7 +178,8 @@ const Analytics = {
       'tree-meteors': 'Tree Meteors (Godot)',
       'narm-wars': 'Narm Wars (Python)',
       'gladiators-arena': 'Gladiators Arena (Python)',
-      'cyber-cipher': 'Cyber Cipher (R)'
+      'cyber-cipher': 'Cyber Cipher (R)',
+      'elaras-quest': "Elara's Quest (HTML)"
     };
     const rawKeys = Object.keys(stats.gameBreakdown || {});
     const labels = rawKeys.map(g => gameNames[g] || g);
@@ -182,17 +188,18 @@ const Analytics = {
     this.charts.game = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: labels.length ? labels : ['Tree Meteors', 'Narm Wars', 'Gladiators', 'Cyber Cipher'],
+        labels: labels.length ? labels : ['Tree Meteors', 'Narm Wars', 'Gladiators', 'Cyber Cipher', "Elara's Quest"],
         datasets: [{
           label: 'Total Sessions Played',
-          data: data.length ? data : [18, 14, 12, 9],
+          data: data.length ? data : [18, 14, 12, 9, 8],
           backgroundColor: [
             'rgba(34, 197, 94, 0.75)',
             'rgba(56, 189, 248, 0.75)',
             'rgba(249, 115, 22, 0.75)',
-            'rgba(168, 85, 247, 0.75)'
+            'rgba(168, 85, 247, 0.75)',
+            'rgba(234, 179, 8, 0.75)'
           ],
-          borderColor: ['#22c55e', '#38bdf8', '#f97316', '#a855f7'],
+          borderColor: ['#22c55e', '#38bdf8', '#f97316', '#a855f7', '#eab308'],
           borderWidth: 1.5,
           borderRadius: 4
         }]
@@ -378,6 +385,11 @@ const Analytics = {
         id: 'cyber-cipher',
         canvasId: 'chart-outcome-cyber-cipher',
         palette: ['#00ffcc', '#ef4444', '#f97316', '#94a3b8']
+      },
+      {
+        id: 'elaras-quest',
+        canvasId: 'chart-outcome-elaras-quest',
+        palette: ['#22c55e', '#00bfff', '#f97316', '#94a3b8']
       }
     ];
 
@@ -436,7 +448,8 @@ const Analytics = {
         'C++': '#3b82f6',
         'Go': '#06b6d4',
         'GDScript': '#a855f7',
-        'R': '#2563eb'
+        'R': '#2563eb',
+        'HTML': '#22c55e'
       };
       const lLabels = Object.keys(stats.languageBreakdown);
       const lData = Object.values(stats.languageBreakdown);
@@ -469,7 +482,8 @@ const Analytics = {
         'tree-meteors': 'Tree Meteors (Godot)',
         'narm-wars': 'Narm Wars (Python)',
         'gladiators-arena': 'Gladiators Arena (Python)',
-        'cyber-cipher': 'Cyber Cipher (R)'
+        'cyber-cipher': 'Cyber Cipher (R)',
+        'elaras-quest': "Elara's Quest (HTML)"
       };
       const rawKeys = Object.keys(stats.gameBreakdown || {});
       const gLabels = rawKeys.map(g => gameNames[g] || g);
@@ -490,15 +504,16 @@ const Analytics = {
       this.charts.treeSurvival.update();
     }
 
-    // 5. Four Game Outcomes Doughnuts
+    // 5. Game Outcomes Doughnuts (1 per game)
     const gamePalettes = {
       'tree-meteors': ['#22c55e', '#ef4444', '#06b6d4', '#a855f7'],
       'narm-wars': ['#22c55e', '#ef4444', '#eab308'],
       'gladiators-arena': ['#eab308', '#ef4444', '#f97316', '#06b6d4'],
-      'cyber-cipher': ['#00ffcc', '#ef4444', '#f97316', '#94a3b8']
+      'cyber-cipher': ['#00ffcc', '#ef4444', '#f97316', '#94a3b8'],
+      'elaras-quest': ['#22c55e', '#00bfff', '#f97316', '#94a3b8']
     };
 
-    ['tree-meteors', 'narm-wars', 'gladiators-arena', 'cyber-cipher'].forEach(gameId => {
+    ['tree-meteors', 'narm-wars', 'gladiators-arena', 'cyber-cipher', 'elaras-quest'].forEach(gameId => {
       const chart = this.charts.outcomes && this.charts.outcomes[gameId];
       if (chart) {
         const outcomeData = (stats.outcomesByGame && Object.keys(stats.outcomesByGame[gameId] || {}).length > 0)

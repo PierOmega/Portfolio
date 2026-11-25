@@ -302,15 +302,16 @@ const App = {
       { name: 'GDScript', icon: '🤖', engine: 'Godot Web', color: '#a855f7' },
       { name: 'Python', icon: '🐍', engine: 'Pygame-CE / WASM', color: '#ff007f' },
       { name: 'R', icon: '📊', engine: 'RStudio / Web', color: '#2563eb' },
+      { name: 'HTML', icon: '📜', engine: 'Interactive Fiction', color: '#22c55e' },
       { name: 'Rust', icon: '🦀', engine: 'Bevy / WASM', color: '#f97316' },
       { name: 'TypeScript', icon: '⚡', engine: 'Canvas / WebGL', color: '#00ffcc' },
       { name: 'C++', icon: '⚙️', engine: 'Raylib / Emscripten', color: '#3b82f6' },
       { name: 'Go', icon: '🐹', engine: 'Ebitengine', color: '#06b6d4' }
     ];
 
-    // Only show languages that have active games in the vault (fallback to active trio: GDScript, Python, R)
+    // Only show languages that have active games in the vault (fallback to active quartet)
     const activeLanguages = languages.filter(l => this.games.some(g => g.language.toLowerCase() === l.name.toLowerCase()));
-    const displayLanguages = activeLanguages.length > 0 ? activeLanguages : languages.slice(0, 3);
+    const displayLanguages = activeLanguages.length > 0 ? activeLanguages : languages.slice(0, 4);
 
     banner.innerHTML = displayLanguages.map(l => `
       <div class="lang-pill" data-lang="${l.name}" style="--lang-color: ${l.color}">
@@ -576,6 +577,15 @@ const App = {
         ecosystem: ['R 4.6+', 'RStudio', 'ANSI Terminal', 'Web Audio API'],
         color: '#2563eb',
         gamesCount: this.games.filter(g => g.language === 'R').length
+      },
+      {
+        name: 'HTML',
+        icon: '📜',
+        focus: 'Interactive Fiction & Story-Driven Web Engines',
+        description: 'Crafting branching narrative adventures with pure HTML5, CSS animations, vanilla JavaScript state machines, and custom alchemical visuals.',
+        ecosystem: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS'],
+        color: '#22c55e',
+        gamesCount: this.games.filter(g => g.language === 'HTML').length
       }
     ];
 

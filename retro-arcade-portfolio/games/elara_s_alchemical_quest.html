@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Alchemist's Cure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050a15;
+            --forest-dark: #021a14;
+            --magic-green: #22c55e;
+            --magic-glow: #10b98188;
+            --text-main: #e2e8f0;
+            --text-accent: #a7f3d0;
+            --panel-bg: rgba(10, 20, 30, 0.85);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--forest-dark) 100%);
+            color: var(--text-main);
+            font-family: 'Crimson Text', serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Subtle animated background elements */
+        .firefly {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--magic-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px 2px var(--magic-green);
+            animation: float 10s infinite ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            25% { opacity: 0.8; }
+            50% { transform: translateY(-100px) translateX(50px); opacity: 0.2; }
+            75% { opacity: 0.6; }
+        }
+
+        .game-container {
+            max-width: 800px;
+            width: 95%;
+            background: var(--panel-bg);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(2, 26, 20, 0.8), inset 0 0 20px rgba(34, 197, 94, 0.05);
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            min-height: 80vh;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid rgba(34, 197, 94, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--text-accent);
+            text-shadow: 0 0 10px var(--magic-glow);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .inventory-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+            color: #94a3b8;
+            flex-wrap: wrap;
+        }
+
+        .inventory-item {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .inventory-item.active {
+            color: var(--magic-green);
+            border-color: var(--magic-green);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+        }
+
+        .story-area {
+            flex-grow: 1;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border-left: 3px solid var(--magic-green);
+            overflow-y: auto;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .choices-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .choice-btn {
+            background: linear-gradient(90deg, rgba(2, 26, 20, 0.9), rgba(10, 40, 30, 0.9));
+            color: #f1f5f9;
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-btn:hover {
+            background: linear-gradient(90deg, rgba(10, 40, 30, 0.9), rgba(20, 60, 45, 0.9));
+            border-color: var(--magic-green);
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+            transform: translateX(5px);
+        }
+
+        .choice-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.1), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .choice-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Message styling */
+        .system-msg {
+            font-style: italic;
+            color: #cbd5e1;
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .success-msg {
+            color: var(--magic-green);
+            font-weight: bold;
+        }
+
+        .danger-msg {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative background elements -->
+    <div id="fireflies-container"></div>
+
+    <div class="game-container">
+        <header>
+            <h1>The Alchemist's Cure</h1>
+            <div class="inventory-bar" id="inventory-display">
+                <div class="inventory-item" id="inv-moonflower">🥀 Moonflower</div>
+                <div class="inventory-item" id="inv-silversap">💧 Silver Sap</div>
+                <div class="inventory-item" id="inv-emberberry">🔥 Ember Berry</div>
+            </div>
+        </header>
+
+        <div class="story-area" id="story-text">
+            <!-- Text injected by JS -->
+        </div>
+
+        <div class="choices-area" id="choices-container">
+            <!-- Buttons injected by JS -->
+        </div>
+    </div>
+
+    <script>
+        // --- Visual Effects ---
+        function createFireflies() {
+            const container = document.getElementById('fireflies-container');
+            for(let i=0; i<15; i++) {
+                const fly = document.createElement('div');
+                fly.className = 'firefly';
+                fly.style.left = Math.random() * 100 + 'vw';
+                fly.style.top = Math.random() * 100 + 'vh';
+                fly.style.animationDelay = Math.random() * 10 + 's';
+                fly.style.animationDuration = (8 + Math.random() * 10) + 's';
+                container.appendChild(fly);
+            }
+        }
+        createFireflies();
+
+        // --- Game State ---
+        let state = {
+            inventory: {
+                moonflower: false,
+                silversap: false,
+                emberberry: false
+            },
+            flags: {
+                riddleFailed: false,
+                beastAwake: false,
+                knowsBerryLocation: false
+            },
+            currentNode: 'start'
+        };
+
+        // --- Story Graph ---
+        const story = {
+            'start': {
+                text: "The wooden floorboards creak beneath your boots. Elara, you look at Master Thorne. He just assigned you your final test to become a real alchemist. You need to craft the Awakeing potion. You need to find three rare ingredients from the Whispering Woods: a <strong>Moonflower</strong>, a vial of <strong>Silver Sap</strong>, and a single <strong>Ember Berry</strong>.<br><br>You adjust the leather satchel on your shoulder. The woods are perilous, but you are ready.",
+                choices: [
+                    { text: "Enter the Whispering Woods.", next: 'crossroads' }
+                ]
+            },
+            
+            'crossroads': {
+                text: "You stand at the edge of the Whispering Woods. The ancient trees seem to lean in, their leaves rustling with secrets. Three paths diverge before you.<br><br>To your left, the bark of the trees gleams with a strange metallic sheen. Straight ahead, the air shimmers with unusual heat. To your right, the canopy thickens, plunging the path into deep, twilight shadows.",
+                choices: [
+                    { text: "Take the left path (The Silver Grove).", next: 'silver_grove' },
+                    { text: "Take the center path (The Smoldering Crag).", next: 'smoldering_crag' },
+                    { text: "Take the right path (The Shadowed Hollow).", next: 'shadowed_hollow' },
+                    { text: "Return to the cottage.", next: 'cottage_return' }
+                ]
+            },
+
+            // --- SILVER SAP QUESTLINE ---
+            'silver_grove': {
+                text: (s) => s.inventory.silversap 
+                    ? "The Silver Grove is quiet now. The spectral guardian bows its head in respect as you pass. You already have the sap." 
+                    : "You step into a grove of weeping willows with leaves of spun silver. In the center stands the Elder Tree, heavy with glowing, viscous sap. As you approach with your empty vial, the air coalesces into a shimmering, faceless Guardian Spirit.<br><br>\"Halt, mortal,\" it echoes in your mind. \"To take the lifeblood of the forest, you must prove your wisdom. Answer my riddle: <em>I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?</em>\"",
+                choices: [
+                    { text: "Return to the crossroads.", next: 'crossroads', condition: (s) => s.inventory.silversap },
+                    { text: "Answer: 'A ghost.'", next: 'grove_wrong', condition: (s) => !s.inventory.silversap },
+                    { text: "Answer: 'An echo.'", next: 'grove_right', condition: (s) => !s.inventory.silversap },
+                    { text: "Answer: 'A leaf.'", next: 'grove_wrong', condition: (s) => !s.inventory.silversap },
+                    { text: "Flee back to the crossroads.", next: 'crossroads', condition: (s) => !s.inventory.silversap }
+                ]
+            },
+            'grove_wrong': {
+                text: "The Guardian Spirit shakes its ethereal head. \"Incorrect. Your mind is clouded. Leave this place until clarity finds you.\"<br><br><span class='danger-msg'>A gentle but irresistible force pushes you out of the grove.</span>",
+                choices: [
+                    { text: "Return to the crossroads.", next: 'crossroads' }
+                ]
+            },
+            'grove_right': {
+                text: "The Guardian bows gracefully. \"Wisdom guides your tongue. You may take what you need.\"<br><br>The spirit fades into the wind. You carefully hold your vial beneath a severed root and collect the shimmering, starlit liquid.<br><br><span class='success-msg'>Obtained: Silver Sap!</span>",
+                onEnter: (s) => { s.inventory.silversap = true; },
+                choices: [
+                    { text: "Return to the crossroads.", next: 'crossroads' }
+                ]
+            },
+
+            // --- EMBER BERRY QUESTLINE ---
+            'smoldering_crag': {
+                text: (s) => s.inventory.emberberry
+                    ? "The heat is still oppressive, but the island where the Ember Berry grew is now bare. Best not to linger in this heat."
+                    : "The temperature spikes drastically. You navigate jagged obsidian rocks until you see a little island surrounded by lava. In the center of it grows a solitary, ash-black bush. Hanging from it is a single glowing red Ember Berry.<br><br>The heat is too intense to simply wade across. You must find a way over.",
+                choices: [
+                    { text: "Return to the crossroads.", next: 'crossroads', condition: (s) => s.inventory.emberberry },
+                    { text: "Attempt to leap across the narrowest gap.", next: 'crag_leap', condition: (s) => !s.inventory.emberberry },
+                    { text: "Look around for something to bridge the gap.", next: 'crag_search', condition: (s) => !s.inventory.emberberry },
+                    { text: "Retreat to the crossroads.", next: 'crossroads', condition: (s) => !s.inventory.emberberry }
+                ]
+            },
+            'crag_leap': {
+                text: "You take a running start and jump! But the heat drains your stamina faster than you realized. You land just short, your boot sinking into boiling lava. <span class='danger-msg'>Pain shoots up your leg as you scramble back. You cannot make that jump.</span>",
+                choices: [
+                    { text: "Try another way.", next: 'smoldering_crag' }
+                ]
+            },
+            'crag_search': {
+                text: "You inspect the perimeter. Not far away, you spot a large, petrified ironwood trunk, resilient to heat.<br><br>With considerable effort, you push the heavy trunk until it topples over the gap, creating a sturdy bridge.",
+                choices: [
+                    { text: "Cross the log and harvest the berry.", next: 'crag_harvest' }
+                ]
+            },
+            'crag_harvest': {
+                text: "You carefully walk across the ironwood log, the heat singeing your cloak. Using heavy leather gloves, you pluck the fiery fruit and drop it safely into a fireproof pouch.<br><br><span class='success-msg'>Obtained: Ember Berry!</span>",
+                onEnter: (s) => { s.inventory.emberberry = true; },
+                choices: [
+                    { text: "Carefully return to the crossroads.", next: 'crossroads' }
+                ]
+            },
+
+            // --- MOONFLOWER QUESTLINE ---
+            'shadowed_hollow': {
+                text: (s) => s.inventory.moonflower
+                    ? "The Hollow is utterly dark, but it feels peaceful now. The beast slumbers on. You have no reason to risk waking it again."
+                    : (s.flags.beastAwake 
+                        ? "You are back in the Hollow. The massive Shadow-Stalker is awake, pacing angrily near the flower. Its glowing red eyes dart around the darkness."
+                        : "You step into near-total darkness. The canopy blocks out the sky completely. You hear deep, rhythmic breathing echoing through the gloom. As your eyes adjust, you spot a single beam of ambient magic illuminating a closed pale bud—a Moonflower.<br><br>Between you and the flower sleeps a massive, panther-like creature made of living shadows."),
+                choices: [
+                    { text: "Return to the crossroads.", next: 'crossroads', condition: (s) => s.inventory.moonflower },
+                    
+                    // Beast asleep choices
+                    { text: "Attempt to sneak past the sleeping beast.", next: 'hollow_sneak', condition: (s) => !s.inventory.moonflower && !s.flags.beastAwake },
+                    { text: "Use your alchemical flash-powder to blind it.", next: 'hollow_flash', condition: (s) => !s.inventory.moonflower && !s.flags.beastAwake },
+                    
+                    // Beast awake choices
+                    { text: "Throw a piece of dried meat to distract it.", next: 'hollow_distract', condition: (s) => !s.inventory.moonflower && s.flags.beastAwake },
+                    { text: "Try to run past it (Dangerous!).", next: 'hollow_run', condition: (s) => !s.inventory.moonflower && s.flags.beastAwake },
+                    
+                    { text: "Leave before you get hurt.", next: 'crossroads', condition: (s) => !s.inventory.moonflower }
+                ]
+            },
+            'hollow_sneak': {
+                text: "You tread lightly, placing each step with agonizing care. You are halfway to the flower when your boot snaps a dry twig. The sound cracks like a whip.<br><br>The breathing stops. Two glowing red eyes snap open. <span class='danger-msg'>The beast is awake!</span> You scramble backward to safety just as it lunges.",
+                onEnter: (s) => { s.flags.beastAwake = true; },
+                choices: [
+                    { text: "Reassess the situation.", next: 'shadowed_hollow' }
+                ]
+            },
+            'hollow_flash': {
+                text: "You pull a small pouch of phosphorus powder from your belt. You strike a spark and toss it. <br><br><em>CRACK-FSSSH!</em><br><br>A blinding white light fills the hollow. The shadow beast shrieks, dissolving into harmless black mist, revealing the flower. However, the Moonflower remains tightly closed. It requires moonlight to bloom.",
+                onEnter: (s) => { s.flags.beastAwake = false; s.flags.beastDefeated = true; },
+                choices: [
+                    { text: "Inspect the flower.", next: 'hollow_bloom' }
+                ]
+            },
+            'hollow_distract': {
+                text: "You toss some dried rations into the far corner of the cave. The beast sniffs the air, then bounds over to investigate, leaving the flower temporarily unguarded.<br><br>You rush forward. The beast is gone for now, but the Moonflower is tightly closed. It requires moonlight to bloom.",
+                onEnter: (s) => { s.flags.beastAwake = false; s.flags.beastDistracted = true; },
+                choices: [
+                    { text: "Inspect the flower.", next: 'hollow_bloom' }
+                ]
+            },
+            'hollow_run': {
+                text: "You make a mad dash for the flower. The Shadow-Stalker is much faster. It swats you with a heavy paw, sending you tumbling back to the entrance of the hollow. <span class='danger-msg'>You barely escape with your life.</span>",
+                choices: [
+                    { text: "Retreat to the crossroads to recover.", next: 'crossroads' }
+                ]
+            },
+            'hollow_bloom': {
+                text: "You stand before the closed bud. Looking up, you see a small gap in the canopy, but the moonlight is hitting a rock several feet away.<br><br>You reach into your satchel and pull out a small polished silver mirror.",
+                choices: [
+                    { text: "Reflect the moonlight onto the flower.", next: 'hollow_harvest' }
+                ]
+            },
+            'hollow_harvest': {
+                text: "You tilt the mirror. A pale, silver beam strikes the tight green bud. Immediately, the petals unfurl, glowing with a soft, ethereal light. You snip the stem and tuck it away.<br><br><span class='success-msg'>Obtained: Moonflower!</span>",
+                onEnter: (s) => { s.inventory.moonflower = true; },
+                choices: [
+                    { text: "Leave the hollow quickly.", next: 'crossroads' }
+                ]
+            },
+
+            // --- ENDGAME ---
+            'cottage_return': {
+                text: (s) => (s.inventory.moonflower && s.inventory.silversap && s.inventory.emberberry)
+                    ? "You push open the heavy oak door of the cottage, breathless. Master Thorne looks at you proudly. The Moonflower, the Silver Sap, and the Ember Berry are yours."
+                    : "You look at the cottage door. You hear Master Thorne preparing something. You cannot go back yet. You must return to the woods and find all three ingredients.",
+                choices: [
+                    { text: "Begin brewing the Awakening potion.", next: 'brew_cure', condition: (s) => (s.inventory.moonflower && s.inventory.silversap && s.inventory.emberberry) },
+                    { text: "Return to the woods.", next: 'crossroads', condition: (s) => !(s.inventory.moonflower && s.inventory.silversap && s.inventory.emberberry) }
+                ]
+            },
+            'brew_cure': {
+                text: "Working quickly, you set up the cauldron. You crush the glowing Moonflower petals, letting their starlight essence coat the brass. You add the Silver Sap, which hisses and turns the mixture a pearlescent blue. Finally, you drop in the Ember Berry. <br><br>The potion erupts in a shower of golden sparks, settling into a warm, radiant amber liquid.<br><br>You see Master Thorne's eyes glowing with joy. He takes a deep, clear breath and shouts:<br><br>\"Elara\" he starts, smiling big. \"You did it! You are a true Alchemist now!\"",
+                choices: [
+                    { text: "Play Again", next: 'reset' }
+                ]
+            },
+            'reset': {
+                onEnter: (s) => {
+                    s.inventory = { moonflower: false, silversap: false, emberberry: false };
+                    s.flags = { riddleFailed: false, beastAwake: false, knowsBerryLocation: false, beastDefeated: false, beastDistracted: false };
+                },
+                text: "Game Resetting...",
+                choices: [
+                    { text: "Start over", next: 'start' }
+                ]
+            }
+        };
+
+        // --- Core Engine ---
+        const storyEl = document.getElementById('story-text');
+        const choicesEl = document.getElementById('choices-container');
+
+        function updateInventoryUI() {
+            const items = ['moonflower', 'silversap', 'emberberry'];
+            items.forEach(item => {
+                const el = document.getElementById(`inv-${item}`);
+                if (state.inventory[item]) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        function renderNode(nodeId) {
+            const node = story[nodeId];
+            
+            // Execute onEnter effects
+            if (node.onEnter) {
+                node.onEnter(state);
+            }
+
+            // Handle special reset logic automatically
+            if (nodeId === 'reset') {
+                renderNode('start');
+                return;
+            }
+
+            // Update text (handle dynamic text functions)
+            let rawText = typeof node.text === 'function' ? node.text(state) : node.text;
+            
+            // Trigger reflow for animation restart
+            storyEl.classList.remove('fade-in');
+            void storyEl.offsetWidth; 
+            
+            storyEl.innerHTML = rawText;
+            storyEl.classList.add('fade-in');
+
+            // Clear choices
+            choicesEl.innerHTML = '';
+
+            // Render choices
+            node.choices.forEach(choice => {
+                // Check condition if it exists
+                if (choice.condition && !choice.condition(state)) {
+                    return; // Skip this choice
+                }
+
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerHTML = choice.text;
+                btn.onclick = () => {
+                    state.currentNode = choice.next;
+                    renderNode(state.currentNode);
+                };
+                choicesEl.appendChild(btn);
+            });
+
+            updateInventoryUI();
+            
+            // Auto scroll to top of story text on new node
+            storyEl.scrollTop = 0;
+        }
+
+        // Initialize Game
+        renderNode('start');
+
+    </script>
+</body>
+</html>

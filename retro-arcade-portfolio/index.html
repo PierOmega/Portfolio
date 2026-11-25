@@ -6,7 +6,7 @@
   <title>PierGames // Flash Games & Statistics</title>
   <link rel="icon" type="image/png" href="assets/Pier.png">
   <link rel="apple-touch-icon" href="assets/Pier.png">
-  <link rel="stylesheet" href="styles.css?v=20261122_v5">
+  <link rel="stylesheet" href="styles.css?v=20261125_elara">
   <!-- Chart.js for Interactive Telemetry Visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -76,6 +76,13 @@
             <span class="lang-pill-engine">RStudio / Web</span>
           </div>
         </div>
+        <div class="lang-pill" data-lang="HTML" style="--lang-color: #22c55e">
+          <span class="lang-pill-icon">📜</span>
+          <div class="lang-pill-info">
+            <span class="lang-pill-name">HTML</span>
+            <span class="lang-pill-engine">Interactive Fiction</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -99,12 +106,14 @@
             <button class="quick-lang-btn" data-lang="GDScript">🤖 GODOT</button>
             <button class="quick-lang-btn" data-lang="Python">🐍 PYTHON</button>
             <button class="quick-lang-btn" data-lang="R">📊 R</button>
+            <button class="quick-lang-btn" data-lang="HTML">📜 HTML</button>
           </div>
           <select id="filter-language" class="retro-select">
             <option value="all">All Languages</option>
             <option value="GDScript">GDScript (Godot Web)</option>
             <option value="Python">Python (Pygame-CE)</option>
             <option value="R">R (RStudio / Web)</option>
+            <option value="HTML">HTML (Interactive Fiction)</option>
           </select>
 
           <select id="filter-genre" class="retro-select">
@@ -115,6 +124,7 @@
             <option value="Raycasting">3D / Raycasting</option>
             <option value="Roguelike">Roguelike</option>
             <option value="Terminal Cryptography">Terminal Cryptography</option>
+            <option value="Interactive Fiction">Interactive Fiction</option>
           </select>
 
           <select id="sort-games" class="retro-select">
@@ -127,7 +137,7 @@
 
         <div class="filter-group">
           <input type="text" id="search-games" class="retro-search-input" placeholder="🔍 Search games or engines...">
-          <span id="games-count-label" class="games-count-tag">2 TITLES</span>
+          <span id="games-count-label" class="games-count-tag">5 TITLES</span>
         </div>
       </div>
 
@@ -185,8 +195,8 @@
         </div>
         <div class="kpi-card" style="--kpi-color: var(--neon-purple)">
           <div class="kpi-title">Games In Vault</div>
-          <div class="kpi-value" id="stat-vault-titles">4 Titles</div>
-          <div class="kpi-sub">Godot, Python & R Stacks</div>
+          <div class="kpi-value" id="stat-vault-titles">5 Titles</div>
+          <div class="kpi-sub">Godot, Python, R & HTML Stacks</div>
         </div>
       </div>
 
@@ -279,6 +289,17 @@
             <canvas id="chart-outcome-cyber-cipher"></canvas>
           </div>
         </div>
+
+        <!-- 9. Elara's Alchemical Quest Outcomes -->
+        <div class="chart-panel">
+          <div class="chart-panel-header">
+            <span class="chart-panel-title">🧪 Elara's Quest // Endings Breakdown</span>
+            <span class="chart-panel-tag">HTML5 STORY</span>
+          </div>
+          <div class="chart-container-inner">
+            <canvas id="chart-outcome-elaras-quest"></canvas>
+          </div>
+        </div>
       </div>
 
       <!-- Live Telemetry Stream Terminal -->
@@ -316,10 +337,10 @@
           <div class="hero-diary-banner-text">
             <span class="hd-badge">✨ YOUTUBE SPECIAL FEATURE</span>
             <h3>THE HERO DIARY // CHARACTERS OF NARM</h3>
-            <p>Welcome adventurers from YouTube! Explore the complete lore, statistics, burst techniques, and elemental affinities of the 20 heroes of Narm Wars & Gladiators Arena.</p>
+            <p>Welcome adventurers from YouTube! Explore the complete lore, statistics, burst techniques, and elemental affinities of the 22 heroes of Narm Wars, Gladiators Arena & Elara's Alchemical Quest.</p>
           </div>
           <div class="hero-diary-banner-meta">
-            <div class="hd-stat-pill"><strong>20</strong> HEROES ARCHIVED</div>
+            <div class="hd-stat-pill"><strong>22</strong> HEROES ARCHIVED</div>
             <div class="hd-stat-pill"><strong>5</strong> ELEMENTS</div>
             <a href="https://www.youtube.com/playlist?list=PLfVZdlLto6u0" target="_blank" rel="noopener" class="hd-yt-btn">▶ NARM'S ELEMENTS PLAYLIST</a>
           </div>
@@ -328,13 +349,13 @@
         <!-- Hero Filters & Search -->
         <div class="hero-diary-controls">
           <div class="hd-filters-scroll" id="hd-element-filters">
-            <button class="hd-filter-btn active" data-filter="all">ALL (20)</button>
-            <button class="hd-filter-btn" data-filter="FIRE">🔥 FIRE (6)</button>
-            <button class="hd-filter-btn" data-filter="WATER">💧 WATER (2)</button>
+            <button class="hd-filter-btn active" data-filter="all">ALL (22)</button>
+            <button class="hd-filter-btn" data-filter="FIRE">🔥 FIRE (7)</button>
+            <button class="hd-filter-btn" data-filter="WATER">💧 WATER (3)</button>
             <button class="hd-filter-btn" data-filter="EARTH">🌿 EARTH (5)</button>
             <button class="hd-filter-btn" data-filter="LIGHT">✨ LIGHT (4)</button>
             <button class="hd-filter-btn" data-filter="DARK">🌑 DARK (3)</button>
-            <button class="hd-filter-btn" data-filter="narm-wars">⚔️ NARM WARS (10)</button>
+            <button class="hd-filter-btn" data-filter="narm-wars">⚔️ NARM WARS (12)</button>
             <button class="hd-filter-btn" data-filter="gladiator">🏟️ ARENA (11)</button>
           </div>
           <div class="hd-controls-right">
@@ -679,9 +700,9 @@
   </footer>
 
   <!-- Core Scripts -->
-  <script src="telemetry.js?v=20261124_nofps"></script>
-  <script src="analytics.js?v=20261124_nofps"></script>
-  <script src="app.js?v=20261124_nofps"></script>
+  <script src="telemetry.js?v=20261125_elara"></script>
+  <script src="analytics.js?v=20261125_elara"></script>
+  <script src="app.js?v=20261125_elara"></script>
 
   <script>
     // Initialize analytics after DOM loads

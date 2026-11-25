@@ -103,5 +103,32 @@
     },
     "color": "#2563eb",
     "icon": "assets/CyberCipher.png"
+  },
+  {
+    "id": "elaras-quest",
+    "title": "Elara's Alchemical Quest",
+    "tagline": "Gather rare ingredients in the Whispering Woods to brew the Awakening Potion!",
+    "language": "HTML",
+    "framework": "HTML5 / Tailwind CSS",
+    "genre": "Interactive Fiction",
+    "badge": "NEW RELEASE",
+    "year": 2026,
+    "rating": 5.0,
+    "ratingCount": 1,
+    "plays": 0,
+    "loc": 598,
+    "github": "https://github.com/PierOmega/Portfolio/blob/main/retro-arcade-portfolio/games/elaras-quest/index.html",
+    "path": "games/elaras-quest/index.html",
+    "description": "A text-based alchemical story set in the world of Narm. Play as Elara, apprentice to Master Thorne, and venture into the Whispering Woods to gather the Moonflower, Silver Sap, and Ember Berry needed to craft the Awakening Potion.",
+    "controls": "Mouse click to choose your path through the Whispering Woods and solve each alchemical trial.",
+    "specs": {
+      "Language": "HTML / JavaScript",
+      "Engine": "HTML5 / Tailwind CSS",
+      "Story Nodes": "16 interactive paths",
+      "Ingredients": "Moonflower, Silver Sap, Ember Berry",
+      "Telemetry": "Live quest completion logger"
+    },
+    "color": "#22c55e",
+    "icon": "games/elaras-quest/assets/elara_thorne_icon.png"
   }
 ]

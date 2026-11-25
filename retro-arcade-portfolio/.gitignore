@@ -1,0 +1,4 @@
+# Local dev artifacts
+telemetry.db
+__pycache__/
+*.pyc
