@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PierGames // Flash Games & Statistics</title>
+  <title>PierGames & Pier's Library // Games, Stories & Statistics</title>
   <link rel="icon" type="image/png" href="assets/Pier.png">
   <link rel="apple-touch-icon" href="assets/Pier.png">
-  <link rel="stylesheet" href="styles.css?v=20261125_elara">
+  <link rel="stylesheet" href="styles.css?v=20261128_sections">
   <!-- Chart.js for Interactive Telemetry Visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -15,7 +15,7 @@
   <!-- Top Retro Marquee Ticker -->
   <div class="retro-ticker-wrap">
     <div class="retro-ticker-inner">
-      🕹️ Welcome to my fun portfolio // Play to expand the dataset // Learning to develop in many languages // Check my youtube channel for more:https://www.youtube.com/@PierTube-pt🕹️
+      🕹️ Welcome to PierGames & Pier's Library // Play multi-language games, explore live telemetry & read original stories // Check out PierTube for devlogs & storytelling: https://www.youtube.com/@PierTube-pt 📚
     </div>
   </div>
 
@@ -23,35 +23,36 @@
   <header class="site-header">
     <div class="header-container">
       <div class="brand-section">
-        <a href="https://youtu.be/8SA8QgMJZuM?si=k4pjS_n1DnrkVYVI" target="_blank" rel="noopener noreferrer" class="brand-trailer-btn" id="trailer-btn" title="Watch Official PierGames Trailer on YouTube">
+        <a href="https://www.youtube.com/@PierTube-pt" target="_blank" rel="noopener noreferrer" class="brand-trailer-btn" id="trailer-btn" title="Visit PierTube Official YouTube Channel">
           <span class="trailer-play-icon">▶</span>
           <div class="trailer-label">
-            <span class="trailer-tag">TRAILER</span>
+            <span class="trailer-tag">PIERTUBE</span>
             <span class="trailer-sub">YouTube</span>
           </div>
         </a>
         <div>
           <h1 class="brand-title">PierGames</h1>
-          <div class="brand-tagline">Flash Games & Statistics</div>
+          <div class="brand-tagline">Games • Stories • Statistics</div>
         </div>
       </div>
 
       <!-- Navigation Tabs -->
       <nav class="nav-tabs">
-        <button class="nav-tab-btn active" data-tab="games">🕹️ GAMES VAULT</button>
-        <button class="nav-tab-btn" data-tab="analytics">📊 DATA</button>
-        <button class="nav-tab-btn" data-tab="analyses">📚 ARCADE LIBRARY</button>
+        <button class="nav-tab-btn active" data-tab="games"><img src="assets/sections/sec-games-vault.png" alt="" class="section-icon-nav"> GAMES VAULT</button>
+        <button class="nav-tab-btn" data-tab="library"><img src="assets/sections/sec-piers-library.png" alt="" class="section-icon-nav"> PIER'S LIBRARY</button>
+        <button class="nav-tab-btn" data-tab="analyses"><img src="assets/sections/sec-arcade-compendium.png" alt="" class="section-icon-nav"> ARCADE COMPENDIUM</button>
       </nav>
 
       <div class="header-right-actions">
+        <a href="https://youtu.be/8SA8QgMJZuM?si=k4pjS_n1DnrkVYVI" target="_blank" rel="noopener noreferrer" class="btn-sound-toggle btn-trailer-mini" title="Watch Official PierGames Trailer">🎬 Trailer</a>
         <button id="sound-toggle-btn" class="btn-sound-toggle">🔊 SFX: ON</button>
         <button id="about-btn" class="btn-sound-toggle btn-about-toggle">👤 About me</button>
       </div>
     </div>
   </header>
 
-  <!-- Programming Languages Quick-Filter Banner -->
-  <div class="languages-banner-wrap">
+  <!-- Programming Languages Quick-Filter Banner (shown in Games Vault) -->
+  <div class="languages-banner-wrap" id="languages-banner-wrap">
     <div class="languages-banner-inner">
       <span class="languages-banner-label">LANGUAGES SHOWCASE:</span>
       <div class="languages-banner-list" id="languages-banner-list">
@@ -145,188 +146,343 @@
       <div class="games-grid-container" id="games-grid">
         <!-- Cards rendered by app.js -->
       </div>
-    </section>
 
-    <!-- ================= VIEW 2: DATA ================= -->
-    <section id="view-analytics" class="view-tab-content">
-      <div class="analytics-header-banner">
-        <div class="analytics-banner-title">
-          <h2>📊 ARCADE DATA</h2>
-          <p>Real-time stats from browser game sessions.</p>
-        </div>
-      </div>
-
-      <!-- KPI Summary Cards -->
-      <div class="kpi-grid">
-        <div class="kpi-card" style="--kpi-color: var(--neon-cyan)">
-          <div class="kpi-title">Total Sessions Ingested</div>
-          <div class="kpi-value" id="stat-total-plays">0</div>
-          <div class="kpi-sub">Live telemetry sessions recorded</div>
-        </div>
-        <div class="kpi-card" style="--kpi-color: var(--neon-amber)">
-          <div class="kpi-title">Total Player Time</div>
-          <div class="kpi-value" id="stat-total-hours">0.0 hrs</div>
-          <div class="kpi-sub">Aggregate gameplay logged</div>
-        </div>
-        <div class="kpi-card" style="--kpi-color: var(--neon-magenta)">
-          <div class="kpi-title">Average Session</div>
-          <div class="kpi-value" id="stat-avg-duration">0s</div>
-          <div class="kpi-sub">Mean survival duration</div>
-        </div>
-        <div class="kpi-card" style="--kpi-color: var(--neon-orange)">
-          <div class="kpi-title">Most Played Language</div>
-          <div class="kpi-value" id="stat-top-language">GDScript</div>
-          <div class="kpi-sub">Leading play frequency</div>
-        </div>
-        <div class="kpi-card" style="--kpi-color: var(--neon-green)">
-          <div class="kpi-title">Tree Meteors Record</div>
-          <div class="kpi-value" id="stat-tree-best-survival">180s (Victory)</div>
-          <div class="kpi-sub">Best survival duration</div>
-        </div>
-        <div class="kpi-card" style="--kpi-color: var(--neon-blue)">
-          <div class="kpi-title">Longest Continuous Run</div>
-          <div class="kpi-value" id="stat-longest-session">0s</div>
-          <div class="kpi-sub">Across all arcade titles</div>
-        </div>
-        <div class="kpi-card" style="--kpi-color: #10b981">
-          <div class="kpi-title">Narm Wars Win Rate</div>
-          <div class="kpi-value" id="stat-win-rate">0%</div>
-          <div class="kpi-sub">Citadel victories vs defeats</div>
-        </div>
-        <div class="kpi-card" style="--kpi-color: var(--neon-purple)">
-          <div class="kpi-title">Games In Vault</div>
-          <div class="kpi-value" id="stat-vault-titles">5 Titles</div>
-          <div class="kpi-sub">Godot, Python, R & HTML Stacks</div>
-        </div>
-      </div>
-
-      <!-- Charts Grid -->
-      <div class="charts-grid">
-        <!-- 1. Language Breakdown -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">Session Distribution by Language</span>
-            <span class="chart-panel-tag">POPULARITY</span>
+      <!-- ═══ Compact Game Telemetry & Stats Subsection (Related to Games) ═══ -->
+      <div class="game-stats-collapsible" id="game-stats-section">
+        <div class="game-stats-bar">
+          <div class="game-stats-bar-left">
+            <span class="stats-bar-icon"><img src="assets/sections/sec-game-telemetry.png" alt="Game Telemetry" class="section-icon-bar"></span>
+            <div>
+              <div class="stats-bar-title">GAME TELEMETRY &amp; LIVE DATASET</div>
+              <div class="stats-bar-sub">Compact live metrics recorded directly from browser game sessions</div>
+            </div>
           </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-language-breakdown"></canvas>
+
+          <!-- Always-visible At-a-Glance Mini Strip -->
+          <div class="stats-mini-strip">
+            <div class="mini-stat-pill">
+              <span class="mini-stat-lbl">Sessions</span>
+              <strong id="mini-stat-plays">0</strong>
+            </div>
+            <div class="mini-stat-pill">
+              <span class="mini-stat-lbl">Playtime</span>
+              <strong id="mini-stat-hours">0.0 hrs</strong>
+            </div>
+            <div class="mini-stat-pill">
+              <span class="mini-stat-lbl">🌲 Record</span>
+              <strong id="mini-stat-tree">180s</strong>
+            </div>
+            <div class="mini-stat-pill">
+              <span class="mini-stat-lbl">Narm Win</span>
+              <strong id="mini-stat-win">0%</strong>
+            </div>
           </div>
+
+          <button class="game-stats-toggle" id="game-stats-toggle" aria-expanded="false">
+            <span class="stats-toggle-text">CHARTS &amp; LIVE LOG</span>
+            <span class="stats-toggle-arrow" id="stats-arrow">▼</span>
+          </button>
         </div>
 
-        <!-- 2. Plays by Game Title -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">Plays by Game Title</span>
-            <span class="chart-panel-tag">TITLES</span>
+        <div class="game-stats-panel" id="game-stats-panel" style="display:none;">
+          <!-- Compact KPI Row -->
+          <div class="kpi-grid compact-kpi">
+            <div class="kpi-card" style="--kpi-color: var(--neon-cyan)">
+              <div class="kpi-title">Sessions</div>
+              <div class="kpi-value" id="stat-total-plays">0</div>
+              <div class="kpi-sub">Telemetry recorded</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color: var(--neon-amber)">
+              <div class="kpi-title">Player Time</div>
+              <div class="kpi-value" id="stat-total-hours">0.0 hrs</div>
+              <div class="kpi-sub">Aggregate gameplay</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color: var(--neon-magenta)">
+              <div class="kpi-title">Avg Session</div>
+              <div class="kpi-value" id="stat-avg-duration">0s</div>
+              <div class="kpi-sub">Mean duration</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color: var(--neon-orange)">
+              <div class="kpi-title">Top Language</div>
+              <div class="kpi-value" id="stat-top-language">GDScript</div>
+              <div class="kpi-sub">Most played</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color: var(--neon-green)">
+              <div class="kpi-title">🌲 Record</div>
+              <div class="kpi-value" id="stat-tree-best-survival">180s (Victory)</div>
+              <div class="kpi-sub">Best survival</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color: var(--neon-blue)">
+              <div class="kpi-title">Longest Run</div>
+              <div class="kpi-value" id="stat-longest-session">0s</div>
+              <div class="kpi-sub">All titles</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color: #10b981">
+              <div class="kpi-title">Narm Win Rate</div>
+              <div class="kpi-value" id="stat-win-rate">0%</div>
+              <div class="kpi-sub">Victories vs defeats</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color: var(--neon-purple)">
+              <div class="kpi-title">Vault</div>
+              <div class="kpi-value" id="stat-vault-titles">5 Titles</div>
+              <div class="kpi-sub">Godot, Python, R &amp; HTML</div>
+            </div>
           </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-game-breakdown"></canvas>
-          </div>
-        </div>
 
-        <!-- 3. Player Survival & Retention Curve -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">Player Survival & Retention Curve</span>
-            <span class="chart-panel-tag">RETENTION</span>
+          <!-- Compact Charts Grid -->
+          <div class="charts-grid compact-charts">
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">Session Distribution by Language</span>
+                <span class="chart-panel-tag">POPULARITY</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-language-breakdown"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">Plays by Game Title</span>
+                <span class="chart-panel-tag">TITLES</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-game-breakdown"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">Player Survival &amp; Retention Curve</span>
+                <span class="chart-panel-tag">RETENTION</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-retention"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">🌲 Top 5 Survival Times // Tree Meteors</span>
+                <span class="chart-panel-tag">LEADERBOARD</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-tree-survival"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">🌲 Tree Meteors // Endings</span>
+                <span class="chart-panel-tag">GODOT</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-outcome-tree-meteors"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">⚔️ Narm Wars // Endings</span>
+                <span class="chart-panel-tag">PYGAME</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-outcome-narm-wars"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">🏟️ Gladiators Arena // Endings</span>
+                <span class="chart-panel-tag">PYGAME</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-outcome-gladiators-arena"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">🔒 Cyber Cipher // Endings</span>
+                <span class="chart-panel-tag">R</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-outcome-cyber-cipher"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">🧪 Elara's Quest // Endings</span>
+                <span class="chart-panel-tag">HTML5</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-outcome-elaras-quest"></canvas></div>
+            </div>
           </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-retention"></canvas>
-          </div>
-        </div>
 
-        <!-- 4. Top 5 Survival Times // Tree Meteors (Replaces Damage/Score Graph) -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">🌲 Top 5 Survival Times // Tree Meteors</span>
-            <span class="chart-panel-tag">LEADERBOARD</span>
+          <!-- Compact Live Telemetry Terminal -->
+          <div class="terminal-panel compact-terminal">
+            <div class="terminal-header">
+              <span class="terminal-title">● LIVE GAME SESSIONS FEED</span>
+              <span style="font-size:11px; color:#64748b; font-family:var(--font-retro);">STATUS: STREAMING</span>
+            </div>
+            <div class="terminal-log-content" id="telemetry-terminal-log"></div>
           </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-tree-survival"></canvas>
-          </div>
-        </div>
-
-        <!-- 5. Tree Meteors Outcomes -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">🌲 Tree Meteors // Endings Breakdown</span>
-            <span class="chart-panel-tag">GODOT WEB</span>
-          </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-outcome-tree-meteors"></canvas>
-          </div>
-        </div>
-
-        <!-- 6. Narm Wars Outcomes -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">⚔️ Narm Wars // Endings Breakdown</span>
-            <span class="chart-panel-tag">PYGAME-CE</span>
-          </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-outcome-narm-wars"></canvas>
-          </div>
-        </div>
-
-        <!-- 7. Gladiators Arena Outcomes -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">🏟️ Gladiators Arena // Endings Breakdown</span>
-            <span class="chart-panel-tag">PYGAME-CE</span>
-          </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-outcome-gladiators-arena"></canvas>
-          </div>
-        </div>
-
-        <!-- 8. Cyber Cipher Outcomes -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">🔒 Cyber Cipher // Endings Breakdown</span>
-            <span class="chart-panel-tag">RSTUDIO WEB</span>
-          </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-outcome-cyber-cipher"></canvas>
-          </div>
-        </div>
-
-        <!-- 9. Elara's Alchemical Quest Outcomes -->
-        <div class="chart-panel">
-          <div class="chart-panel-header">
-            <span class="chart-panel-title">🧪 Elara's Quest // Endings Breakdown</span>
-            <span class="chart-panel-tag">HTML5 STORY</span>
-          </div>
-          <div class="chart-container-inner">
-            <canvas id="chart-outcome-elaras-quest"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Live Telemetry Stream Terminal -->
-      <div class="terminal-panel">
-        <div class="terminal-header">
-          <span class="terminal-title">● LIVE SESSIONS</span>
-          <span style="font-size:11px; color:#64748b; font-family:var(--font-retro);">STATUS: STREAMING</span>
-        </div>
-        <div class="terminal-log-content" id="telemetry-terminal-log">
-          <!-- Live session logs appended here -->
         </div>
       </div>
     </section>
 
-    <!-- ================= VIEW 3: ARCADE LIBRARY & COMPENDIUM ================= -->
+    <!-- ================= VIEW 2: PIER'S LIBRARY (COZY READING ROOM & STORIES) ================= -->
+    <section id="view-library" class="view-tab-content">
+      <!-- Cozy Library Reading Room Hero -->
+      <div class="cozy-library-hero">
+        <div class="cozy-lamp-glow"></div>
+        <div class="library-welcome-inner">
+          <div class="library-emblem" aria-hidden="true"><img src="assets/sections/sec-piers-library.png" alt="" class="library-emblem-img"></div>
+          <div class="library-welcome-text">
+            <div class="library-heritage-tag">ARCHIVIO STANZA OMEGA • PIER'S LIBRARY (2017 – 2025)</div>
+            <h2>Pier's Library — La Stanza delle Storie</h2>
+            <p class="library-lead">
+              Benvenuti nella mia biblioteca personale, dove raccolgo tutte le storie originali scritte nel corso degli anni e le recensioni dei libri che leggo.
+            </p>
+            <blockquote class="library-author-quote">
+              «Ciao, sono Pierfrancesco e adoro le storie di qualsiasi genere. Il mio desiderio è condividere le storie con tutti per farle perpetuare nel tempo.»
+            </blockquote>
+            <div class="library-stats-row">
+              <span class="library-stat-pill"><strong id="lib-stat-stories">19</strong> Opere in Archivio</span>
+              <span class="library-stat-pill"><strong id="lib-stat-series">2</strong> Romanzi (11 Capitoli)</span>
+              <span class="library-stat-pill"><strong id="lib-stat-standalones">5</strong> Racconti Originali</span>
+              <span class="library-stat-pill"><strong id="lib-stat-reviews">3</strong> Recensioni</span>
+              <span class="library-stat-pill">📅 2017 – 2025 • 🇮🇹 Italiano</span>
+            </div>
+          </div>
+
+          <div class="library-author-card">
+            <div class="author-card-top">
+              <img src="assets/Pier.png" alt="Pierfrancesco" class="author-card-avatar">
+              <div>
+                <div class="author-card-name">Pierfrancesco</div>
+                <div class="author-card-alias">Pier Omega • @PierTube-pt</div>
+              </div>
+            </div>
+            <p class="author-card-bio">
+              Blog avviato nel 2017–2018 tra narrativa sci-fi, racconti brevi e riscoperta letteraria a fine 2025.
+            </p>
+            <div class="author-card-links">
+              <a href="https://www.youtube.com/@PierTube-pt" target="_blank" rel="noopener noreferrer" class="library-yt-btn">
+                ▶ PierTube su YouTube
+              </a>
+              <a href="https://linktr.ee/pierfrancescobriganti" target="_blank" rel="noopener noreferrer" class="library-social-btn">
+                🔗 Tutti i Social (Linktree)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PierTube Storytelling & Interactive Story Bridges -->
+      <div class="library-youtube-lounge">
+        <div class="yt-lounge-header">
+          <div>
+            <span class="yt-lounge-badge"><img src="assets/sections/sec-piertube-lounge.png" alt="" class="section-icon-xs"> PIERTUBE CONNECTION</span>
+            <h3>Storie, Lore &amp; Racconti sul Canale YouTube</h3>
+            <p>«Ho tanti hobby e una forte passione per le storie di ogni tipo.» — Guarda i video dedicati alla narrativa, all'universo di Narm o vivi le storie giocando.</p>
+          </div>
+          <a href="https://www.youtube.com/@PierTube-pt?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="yt-subscribe-pill">
+            ▶ ISCRIVITI A @PIERTUBE-PT
+          </a>
+        </div>
+
+        <div class="yt-lounge-cards">
+          <a href="https://www.youtube.com/shorts/jtFZ3DzkBZc" target="_blank" rel="noopener noreferrer" class="yt-story-card">
+            <span class="yt-card-type">YOUTUBE SHORT</span>
+            <h4>💭 L'importanza delle storie</h4>
+            <p>Perché raccontare e custodire le storie resta al centro di tutto ciò che creo — dai libri ai giochi.</p>
+            <span class="yt-card-cta">Guarda su YouTube ↗</span>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=npTUjSrSCSQ" target="_blank" rel="noopener noreferrer" class="yt-story-card">
+            <span class="yt-card-type">STORYTELLING VIDEO</span>
+            <h4>📜 The Original Story Behind Narm</h4>
+            <p>La primissima bozza narrativa scritta prima che l'intero mondo di Narm prendesse forma.</p>
+            <span class="yt-card-cta">Guarda su YouTube ↗</span>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=UkhMh_-iv8Q" target="_blank" rel="noopener noreferrer" class="yt-story-card">
+            <span class="yt-card-type">LORE TIMELINE</span>
+            <h4>🗺️ The Full Timeline of Narm Revealed</h4>
+            <p>Come si diramano le storie e le linee temporali future — molte storie aspettano ancora di essere raccontate.</p>
+            <span class="yt-card-cta">Guarda su YouTube ↗</span>
+          </a>
+
+          <button type="button" class="yt-story-card interactive-bridge-card" id="lib-launch-elara">
+            <span class="yt-card-type bridge-badge">GIOCO NARRATIVO HTML5</span>
+            <h4><img src="games/elaras-quest/assets/elara_thorne_icon.png" alt="" class="section-icon-sm"> Elara's Alchemical Quest</h4>
+            <p>Vivi una storia interattiva direttamente qui: esplora i sentieri della foresta e crea la pozione con Elara e Thorne.</p>
+            <span class="yt-card-cta">Gioca la Storia Ora ▶</span>
+          </button>
+
+          <button type="button" class="yt-story-card interactive-bridge-card" id="lib-open-diary">
+            <span class="yt-card-type bridge-badge">DIARIO DEGLI EROI</span>
+            <h4><img src="assets/sections/sec-hero-diary.png" alt="" class="section-icon-sm"> I 22 Eroi di Narm</h4>
+            <p>Sfoglia il diario multilingua con le schede, le origini e la lore illustrata di tutti i personaggi.</p>
+            <span class="yt-card-cta">Apri Diario nell'Archivio →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Library Filter, Chronology Sort & Search Bar -->
+      <div class="library-filter-bar">
+        <div class="library-filter-pills" id="library-filter-pills">
+          <button class="lib-filter-btn active" data-filter="all"><img src="assets/sections/sec-piers-library.png" alt="" class="section-icon-xs"> Tutta la Libreria (<span id="count-all">19</span>)</button>
+          <button class="lib-filter-btn" data-filter="serial"><img src="assets/sections/sec-novels-shelf.png" alt="" class="section-icon-xs"> Romanzi a Capitoli (<span id="count-serial">11</span>)</button>
+          <button class="lib-filter-btn" data-filter="standalone"><img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-xs"> Racconti (<span id="count-standalone">5</span>)</button>
+          <button class="lib-filter-btn" data-filter="review"><img src="assets/sections/sec-reviews-shelf.png" alt="" class="section-icon-xs"> Recensioni (<span id="count-review">3</span>)</button>
+        </div>
+        <div class="library-controls-right">
+          <select id="library-sort" class="library-select" title="Ordina le storie">
+            <option value="shelves">📚 Vista Scaffali (Serie &amp; Sezioni)</option>
+            <option value="oldest">🕰️ Cronologia Scritti (2017 → 2025)</option>
+            <option value="newest">🆕 Più Recenti Prima (2025 → 2017)</option>
+          </select>
+          <div class="library-search-wrap">
+            <input type="text" id="library-search" class="library-search-input" placeholder="🔍 Cerca titolo, trama, autore..." autocomplete="off">
+          </div>
+          <span id="library-count-label" class="library-count-tag">19 OPERE</span>
+        </div>
+      </div>
+
+      <!-- Cozy Library Bookshelves Container -->
+      <div class="library-shelves" id="library-shelves">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Author Info / Blog Heritage Note -->
+      <div class="library-heritage-footer">
+        <div class="heritage-note-title"><img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-sm"> Nota sulla Conservazione delle Date Originali</div>
+        <p>
+          Tutte le opere presenti in questa sezione provengono dall'archivio originale di <strong>Pier's Library (Blog Stanza Omega)</strong>. Ogni capitolo, racconto e recensione riporta fedelmente la <strong>data originale in cui è stato scritto</strong> (dal giugno 2017 al dicembre 2025), conservandone intatti dialoghi, note d'autore e fascino originale.
+        </p>
+      </div>
+
+      <!-- Cozy Reading Lamp Story Reader Overlay -->
+      <div id="story-reader-overlay" class="story-reader-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="story-reader-title">
+        <div class="story-reader-panel theme-sepia" id="story-reader-panel">
+          <div class="story-reader-header">
+            <button type="button" class="story-reader-close" id="story-reader-close">← Torna alla Libreria</button>
+            <div class="story-reader-tools">
+              <button type="button" class="reader-tool-btn" id="reader-theme-toggle" title="Cambia tema carta/notte">🌙 Notte</button>
+              <button type="button" class="reader-tool-btn" id="reader-font-dec" title="Riduci carattere">A-</button>
+              <button type="button" class="reader-tool-btn" id="reader-font-inc" title="Ingrandisci carattere">A+</button>
+            </div>
+          </div>
+          <div class="story-reader-body">
+            <div class="story-reader-meta" id="story-reader-meta"></div>
+            <h1 class="story-reader-title" id="story-reader-title"></h1>
+            <div class="story-reader-info" id="story-reader-info"></div>
+            <div class="story-reader-review-box" id="story-reader-review-box" style="display:none;"></div>
+            <div class="story-reader-content" id="story-reader-content"></div>
+            <div class="story-reader-nav" id="story-reader-nav"></div>
+            <div class="story-reader-yt-footer">
+              <span><img src="assets/sections/sec-piertube-lounge.png" alt="" class="section-icon-sm"> Ti piacciono le mie storie? Continua a seguirle anche in video!</span>
+              <a href="https://www.youtube.com/@PierTube-pt" target="_blank" rel="noopener noreferrer" class="library-yt-btn">
+                ▶ Visita PierTube (@PierTube-pt)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: ARCADE COMPENDIUM ================= -->
     <section id="view-analyses" class="view-tab-content">
       <div class="analyses-header-bar library-header-bar">
         <div class="analyses-header-title">
-          <h2>📚 ARCADE LIBRARY & COMPENDIUM</h2>
-          <p>Interactive character archives, developer utilities, and researchs.</p>
+          <h2><img src="assets/sections/sec-arcade-compendium.png" alt="" class="section-icon-lg"> ARCADE COMPENDIUM &amp; NARM LORE</h2>
+          <p>Interactive character archives, elemental battle simulator, and technical dev logs.</p>
         </div>
 
         <!-- Library Sub-Navigation Pills -->
         <div class="library-subnav-pills" id="library-subnav-pills">
-          <button class="lib-subnav-btn active" data-subtab="characters">📖 CHARACTERS OF NARM</button>
-          <button class="lib-subnav-btn" data-subtab="utilities">⚔️ TYPE ADVANTAGE SIMULATOR</button>
-          <button class="lib-subnav-btn" data-subtab="research">📝 RESEARCH & DEV LOGS</button>
+          <button class="lib-subnav-btn active" data-subtab="characters"><img src="assets/sections/sec-hero-diary.png" alt="" class="section-icon-xs"> CHARACTERS OF NARM</button>
+          <button class="lib-subnav-btn" data-subtab="utilities"><img src="assets/sections/sec-elemental-matrix.png" alt="" class="section-icon-xs"> TYPE ADVANTAGE SIMULATOR</button>
+          <button class="lib-subnav-btn" data-subtab="research"><img src="assets/sections/sec-research-logs.png" alt="" class="section-icon-xs"> RESEARCH & DEV LOGS</button>
         </div>
       </div>
 
@@ -336,7 +492,7 @@
         <div class="hero-diary-banner">
           <div class="hero-diary-banner-text">
             <span class="hd-badge">✨ YOUTUBE SPECIAL FEATURE</span>
-            <h3>THE HERO DIARY // CHARACTERS OF NARM</h3>
+            <h3><img src="assets/sections/sec-hero-diary.png" alt="" class="section-icon-md"> THE HERO DIARY // CHARACTERS OF NARM</h3>
             <p>Welcome adventurers from YouTube! Explore the complete lore, statistics, burst techniques, and elemental affinities of the 22 heroes of Narm Wars, Gladiators Arena & Elara's Alchemical Quest.</p>
           </div>
           <div class="hero-diary-banner-meta">
@@ -409,7 +565,7 @@
           <div class="utility-card featured-calculator">
             <div class="utility-card-header">
               <span class="utility-badge">OFFICIAL CALCULATOR</span>
-              <h3>⚔️ Narm Wars Pentagonal Elemental Matrix</h3>
+              <h3><img src="assets/sections/sec-elemental-matrix.png" alt="" class="section-icon-md"> Narm Wars Pentagonal Elemental Matrix</h3>
             </div>
             <p class="utility-desc">Simulate damage multipliers between attacker and defender elements based on the Narm Wars pentagonal balance system.</p>
             <div class="synergy-calc-box">
@@ -454,6 +610,7 @@
         </div>
       </div>
     </section>
+  </main>
 
   <!-- ================= FLASH GAME PLAYER MODAL ================= -->
   <div id="modal-game-player" class="modal">
@@ -539,7 +696,7 @@
     <div class="modal-backdrop"></div>
     <div class="modal-dialog" style="max-width: 860px;">
       <div class="modal-header">
-        <span class="modal-title">📖 RESEARCH LAB REPORT</span>
+        <span class="modal-title"><img src="assets/sections/sec-research-logs.png" alt="" class="section-icon-sm"> RESEARCH LAB REPORT</span>
         <button class="modal-close">&times;</button>
       </div>
       <div class="modal-body">
@@ -582,7 +739,7 @@
     <div class="modal-backdrop"></div>
     <div class="modal-dialog profile-modal-dialog" style="max-width: 640px;">
       <div class="modal-header">
-        <span class="modal-title">👾 DEVELOPER PROFILE // PIER</span>
+        <span class="modal-title">👾 PROFILE // PIERFRANCESCO (PIER OMEGA)</span>
         <button class="modal-close">&times;</button>
       </div>
       <div class="modal-body profile-modal-body">
@@ -594,12 +751,13 @@
             <span class="profile-status-dot" title="Active"></span>
           </div>
           <div class="profile-header-info">
-            <h2 class="profile-name">Pier</h2>
-            <div class="profile-role">⚡ Indie Game Developer & Multi-Language Coder</div>
+            <h2 class="profile-name">Pierfrancesco (Pier)</h2>
+            <div class="profile-role">⚡ Indie Game Dev, Storyteller &amp; Multi-Language Coder</div>
             <div class="profile-tags">
               <span class="profile-pill">🎮 Godot 4</span>
-              <span class="profile-pill">🌐 WebAssembly</span>
-              <span class="profile-pill">📊 Telemetry</span>
+              <span class="profile-pill">🐍 Python</span>
+              <span class="profile-pill">📊 R</span>
+              <span class="profile-pill">📚 Stories</span>
             </div>
           </div>
         </div>
@@ -608,13 +766,13 @@
         <div class="profile-bio-section">
           <h4 class="profile-section-title">ABOUT ME</h4>
           <p class="profile-bio-text">
-            Welcome to <strong>PierGames</strong>! I create and experiment with video games built across diverse programming languages and engines, currently featuring arcade titles developed in GDScript (Godot) and Python (Pygame-CE). My focus is on deterministic loops, web performance (WASM/WebGL), and gathering real-time telemetry from players worldwide.
+            Ciao, sono Pierfrancesco (<strong>Pier</strong>)! Welcome to <strong>PierGames &amp; Pier's Library</strong>. I love stories of every kind — whether crafting multi-language browser games in GDScript, Python, R, and HTML5, sharing original fiction &amp; book reviews written since 2017, or building the Narm universe on my YouTube channel <strong>@PierTube-pt</strong>.
           </p>
         </div>
 
-        <!-- Languages & Engine Stack -->
+        <!-- Languages & Creative Stack -->
         <div class="profile-skills-section">
-          <h4 class="profile-section-title">ACTIVE LANGUAGES & TECH STACK</h4>
+          <h4 class="profile-section-title">ACTIVE LANGUAGES &amp; CREATIVE STACK</h4>
           <div class="profile-skills-grid">
             <div class="profile-skill-badge" style="--skill-color: #a855f7">
               <span class="skill-icon">🤖</span>
@@ -624,6 +782,14 @@
               <span class="skill-icon">🐍</span>
               <span class="skill-name">Python (Pygame-CE)</span>
             </div>
+            <div class="profile-skill-badge" style="--skill-color: #2563eb">
+              <span class="skill-icon">📊</span>
+              <span class="skill-name">R (RStudio / Web)</span>
+            </div>
+            <div class="profile-skill-badge" style="--skill-color: #d4a359">
+              <span class="skill-icon">✍️</span>
+              <span class="skill-name">HTML5 &amp; Creative Writing</span>
+            </div>
           </div>
         </div>
 
@@ -631,10 +797,13 @@
         <div class="profile-links-section">
           <h4 class="profile-section-title">FIND ME ONLINE</h4>
           <div class="profile-links-grid">
-            <a href="https://www.youtube.com/@PierTube-pt" target="_blank" rel="noopener" class="profile-link-btn yt-btn">
-              <span>▶</span> YouTube Channel
+            <a href="https://www.youtube.com/@PierTube-pt" target="_blank" rel="noopener noreferrer" class="profile-link-btn yt-btn">
+              <span>▶</span> YouTube (@PierTube-pt)
             </a>
-            <a href="https://github.com/PierOmega" target="_blank" rel="noopener" class="profile-link-btn gh-btn">
+            <a href="https://linktr.ee/pierfrancescobriganti" target="_blank" rel="noopener noreferrer" class="profile-link-btn lt-btn">
+              <span>🔗</span> Linktree
+            </a>
+            <a href="https://github.com/PierOmega" target="_blank" rel="noopener noreferrer" class="profile-link-btn gh-btn">
               <span>📦</span> GitHub Profile
             </a>
           </div>
@@ -650,12 +819,13 @@
     <div class="modal-dialog profile-modal-dialog" style="max-width: 620px;">
       <div class="modal-header">
         <span class="modal-title">🔒 PRIVACY POLICY // DATA TRANSPARENCY</span>
+        <button class="modal-close">&times;</button>
       </div>
       <div class="modal-body profile-modal-body" style="font-family: var(--font-sans); line-height: 1.6; color: var(--text-main);">
         <div style="background: rgba(14, 148, 121, 0.12); border: 1px solid var(--neon-cyan); border-radius: 6px; padding: 14px 18px; margin-bottom: 18px;">
-          <h3 style="color: var(--neon-cyan); margin-bottom: 6px; font-family: var(--font-retro); font-size: 14px;">📊 100% TRANSPARENT RESEARCH DATA</h3>
+          <h3 style="color: var(--neon-cyan); margin-bottom: 6px; font-family: var(--font-retro); font-size: 14px; display:flex; align-items:center; gap:8px;"><img src="assets/sections/sec-game-telemetry.png" alt="" class="section-icon-sm"> 100% TRANSPARENT RESEARCH DATA</h3>
           <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
-            All gameplay telemetry and session metrics collected on this site are used exclusively for personal research and study. Every single aggregated data point is completely transparent and visible directly in our public <strong>DATA</strong> section.
+            All gameplay telemetry and session metrics collected on this site are used exclusively for personal research and study. Every single aggregated data point is completely transparent and visible inside the <strong>Game Telemetry &amp; Live Dataset</strong> panel in the <strong>GAMES VAULT</strong>.
           </p>
         </div>
 
@@ -670,7 +840,7 @@
           <div>
             <h4 style="color: #fff; font-family: var(--font-retro); font-size: 12px; margin-bottom: 4px;">🔬 Purpose of Data Collection</h4>
             <p style="color: var(--text-muted); margin: 0;">
-              Data is gathered solely to analyze game balance, investigate browser engine performance across programming languages, and study player retention. Findings are published directly on this website in the <strong>DATA</strong> and <strong>ARCADE LIBRARY</strong> tabs.
+              Data is gathered solely to analyze game balance, investigate browser engine performance across programming languages, and study player retention. Findings are published directly in the <strong>GAMES VAULT</strong> telemetry drawer and <strong>ARCADE COMPENDIUM</strong> tab.
             </p>
           </div>
 
@@ -687,22 +857,24 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div>PierGames // Games and Statistics</div>
+    <div>PierGames &amp; Pier's Library // Games, Stories &amp; Statistics</div>
     <div class="footer-ai-disclaimer">
       🤖 AI tools are used for support purposes (learning development and errors explanation).
     </div>
     <div class="footer-links">
-      <a href="#games" onclick="App.switchTab('games')">Arcade Vault</a>
+      <a href="#games" onclick="App.switchTab('games')">Games Vault</a>
+      <a href="#library" onclick="App.switchTab('library')">Pier's Library</a>
       <a href="#characters" onclick="App.switchTab('analyses'); if(App.switchLibSubtab) App.switchLibSubtab('characters')">Characters of Narm</a>
-      <a href="#about" onclick="App.openModal('modal-about-me')">About Developer</a>
+      <a href="https://www.youtube.com/@PierTube-pt" target="_blank" rel="noopener noreferrer">PierTube (YouTube)</a>
+      <a href="#about" onclick="App.openModal('modal-about-me')">About</a>
       <a href="#privacy" onclick="App.openModal('modal-privacy-policy')">Privacy Policy</a>
     </div>
   </footer>
 
   <!-- Core Scripts -->
-  <script src="telemetry.js?v=20261125_elara"></script>
-  <script src="analytics.js?v=20261125_elara"></script>
-  <script src="app.js?v=20261125_elara"></script>
+  <script src="telemetry.js?v=20261128_sections"></script>
+  <script src="analytics.js?v=20261128_sections"></script>
+  <script src="app.js?v=20261128_sections"></script>
 
   <script>
     // Initialize analytics after DOM loads

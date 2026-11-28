@@ -7,10 +7,18 @@ const App = {
   analyses: [],
   characters: [],
   weapons: [],
+  stories: [],
   currentHeroIndex: 0,
   activeHeroFilter: 'all',
   heroSearchQuery: '',
   activeLibSubtab: 'characters',
+  activeLibraryFilter: 'all',
+  librarySort: 'shelves',
+  librarySearchQuery: '',
+  currentStoryId: null,
+  readerDarkMode: false,
+  readerFontScale: 1.0,
+  gameStatsExpanded: false,
   activeTab: 'games',
   activeLangFilter: 'all',
   activeGenreFilter: 'all',
@@ -27,16 +35,18 @@ const App = {
     this.renderLanguagesBanner();
     this.renderFeaturedGame();
     this.renderGameGrid();
+    this.initGameStatsToggle();
     this.renderAnalysesGrid();
     this.renderLanguagesShowcase();
     this.initHeroDiary();
     this.initLibraryUtilities();
+    this.initPierLibrary();
     this.initSound();
 
-    // Check URL parameters for direct deep linking (e.g. #lab or ?game=cyber-dodge)
+    // Check URL parameters / hash for direct deep linking
     this.handleRouting();
 
-    console.log('[App] Flash Arcade & Telemetry Portal ready.');
+    console.log('[App] PierGames & Pier\'s Library ready.');
   },
 
   async loadInitialData() {
@@ -92,6 +102,17 @@ const App = {
     } catch (e) {
       console.warn('Failed to load weapons.json:', e);
       this.weapons = [];
+    }
+
+    // 6. Stories: Load from data/stories.json (Pier's Library archive)
+    try {
+      const resp = await fetch('data/stories.json?t=' + Date.now());
+      if (resp.ok) {
+        this.stories = await resp.json();
+      }
+    } catch (e) {
+      console.warn('Failed to load stories.json:', e);
+      this.stories = [];
     }
   },
 
@@ -238,9 +259,14 @@ const App = {
       });
     });
 
-    // ESC to close modal
+    // ESC to close story reader or active modal
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const storyOverlay = document.getElementById('story-reader-overlay');
+        if (storyOverlay && storyOverlay.style.display !== 'none') {
+          this.closeStoryReader();
+          return;
+        }
         const activeModal = document.querySelector('.modal.active');
         if (activeModal) this.closeModal(activeModal.id);
       }
@@ -273,6 +299,8 @@ const App = {
   },
 
   switchTab(tabName) {
+    // Fallback if legacy 'analytics' tab name is passed
+    if (tabName === 'analytics') tabName = 'games';
     this.activeTab = tabName;
 
     // Update active nav button
@@ -285,12 +313,51 @@ const App = {
       sec.classList.toggle('active', sec.id === `view-${tabName}`);
     });
 
-    // If analytics, update charts & stats
-    if (tabName === 'analytics' && window.Analytics) {
+    // Show Languages Showcase banner only on Games Vault so Pier's Library feels tranquil & bookish
+    const langBanner = document.getElementById('languages-banner-wrap');
+    if (langBanner) {
+      langBanner.style.display = (tabName === 'games') ? '' : 'none';
+    }
+
+    // Apply warm ambient theme when entering Pier's Library
+    document.body.classList.toggle('cozy-library-mode', tabName === 'library');
+
+    // Refresh stats mini-strip & charts if Games Vault is opened
+    if (tabName === 'games' && window.Analytics) {
       setTimeout(() => {
         window.Analytics.updateStatsCards();
-        window.Analytics.updateCharts();
-      }, 50);
+        if (this.gameStatsExpanded) window.Analytics.resizeCharts();
+      }, 40);
+    }
+  },
+
+  initGameStatsToggle() {
+    const toggleBtn = document.getElementById('game-stats-toggle');
+    if (!toggleBtn) return;
+    toggleBtn.addEventListener('click', () => {
+      this.toggleGameStats(!this.gameStatsExpanded);
+      this.playTone(540, 'triangle', 0.05);
+    });
+  },
+
+  toggleGameStats(expand) {
+    const panel = document.getElementById('game-stats-panel');
+    const toggleBtn = document.getElementById('game-stats-toggle');
+    const arrow = document.getElementById('stats-arrow');
+    const textSpan = toggleBtn ? toggleBtn.querySelector('.stats-toggle-text') : null;
+    if (!panel || !toggleBtn) return;
+
+    this.gameStatsExpanded = Boolean(expand);
+    panel.style.display = this.gameStatsExpanded ? 'block' : 'none';
+    toggleBtn.classList.toggle('expanded', this.gameStatsExpanded);
+    toggleBtn.setAttribute('aria-expanded', String(this.gameStatsExpanded));
+    if (arrow) arrow.textContent = this.gameStatsExpanded ? '▲' : '▼';
+    if (textSpan) textSpan.textContent = this.gameStatsExpanded ? 'HIDE CHARTS & LOG' : 'CHARTS & LIVE LOG';
+
+    if (this.gameStatsExpanded && window.Analytics) {
+      setTimeout(() => {
+        window.Analytics.resizeCharts();
+      }, 40);
     }
   },
 
@@ -1330,14 +1397,530 @@ const App = {
     }
   },
 
+  // ================= PIER'S LIBRARY CONTROLLER (STORIES & REVIEWS) =================
+  formatItalianDate(dateStr, shortMonth = false) {
+    if (!dateStr) return '';
+    const monthsFull = [
+      'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+      'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
+    ];
+    const monthsShort = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
+    const parts = String(dateStr).split('-');
+    if (parts.length !== 3) return dateStr;
+    const year = parts[0];
+    const monthIdx = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    const monthName = (shortMonth ? monthsShort[monthIdx] : monthsFull[monthIdx]) || parts[1];
+    return `${day} ${monthName} ${year}`;
+  },
+
+  escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  },
+
+  initPierLibrary() {
+    // 1. Filter pills
+    document.querySelectorAll('#library-filter-pills .lib-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#library-filter-pills .lib-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.activeLibraryFilter = btn.dataset.filter;
+        this.renderPierLibrary();
+        this.playTone(500, 'sine', 0.04);
+      });
+    });
+
+    // 2. Sort / view mode dropdown
+    const sortSelect = document.getElementById('library-sort');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        this.librarySort = e.target.value;
+        this.renderPierLibrary();
+        this.playTone(520, 'sine', 0.04);
+      });
+    }
+
+    // 3. Search input
+    const searchInput = document.getElementById('library-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        this.librarySearchQuery = e.target.value.toLowerCase().trim();
+        this.renderPierLibrary();
+      });
+    }
+
+    // 4. Story bridges to interactive story game & hero diary
+    const launchElara = document.getElementById('lib-launch-elara');
+    if (launchElara) {
+      launchElara.addEventListener('click', () => {
+        this.openGamePlayer('elaras-quest');
+      });
+    }
+    const openDiary = document.getElementById('lib-open-diary');
+    if (openDiary) {
+      openDiary.addEventListener('click', () => {
+        this.switchTab('analyses');
+        this.switchLibSubtab('characters');
+      });
+    }
+
+    // 5. Reader overlay controls
+    const closeBtn = document.getElementById('story-reader-close');
+    const overlay = document.getElementById('story-reader-overlay');
+    if (closeBtn) closeBtn.addEventListener('click', () => this.closeStoryReader());
+    if (overlay) {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) this.closeStoryReader();
+      });
+    }
+
+    const themeBtn = document.getElementById('reader-theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        this.readerDarkMode = !this.readerDarkMode;
+        this.updateReaderAppearance();
+        this.playTone(460, 'sine', 0.04);
+      });
+    }
+    const incBtn = document.getElementById('reader-font-inc');
+    const decBtn = document.getElementById('reader-font-dec');
+    if (incBtn) {
+      incBtn.addEventListener('click', () => {
+        this.readerFontScale = Math.min(1.35, Number((this.readerFontScale + 0.08).toFixed(2)));
+        this.updateReaderAppearance();
+      });
+    }
+    if (decBtn) {
+      decBtn.addEventListener('click', () => {
+        this.readerFontScale = Math.max(0.84, Number((this.readerFontScale - 0.08).toFixed(2)));
+        this.updateReaderAppearance();
+      });
+    }
+
+    this.renderPierLibrary();
+  },
+
+  updateReaderAppearance() {
+    const panel = document.getElementById('story-reader-panel');
+    const themeBtn = document.getElementById('reader-theme-toggle');
+    const contentEl = document.getElementById('story-reader-content');
+    if (panel) {
+      panel.classList.toggle('theme-night', this.readerDarkMode);
+      panel.classList.toggle('theme-sepia', !this.readerDarkMode);
+    }
+    if (themeBtn) {
+      themeBtn.textContent = this.readerDarkMode ? '🕯️ Carta Antica' : '🌙 Notte';
+    }
+    if (contentEl) {
+      contentEl.style.fontSize = `${(1.06 * this.readerFontScale).toFixed(3)}rem`;
+    }
+  },
+
+  getFilteredStories() {
+    if (!this.stories || !this.stories.length) return [];
+    return this.stories.filter(s => {
+      if (this.activeLibraryFilter !== 'all' && s.type !== this.activeLibraryFilter) {
+        return false;
+      }
+      if (this.librarySearchQuery) {
+        const q = this.librarySearchQuery;
+        const metaStr = s.reviewMeta ? `${s.reviewMeta.bookTitle || ''} ${s.reviewMeta.bookAuthor || ''} ${s.reviewMeta.bookGenre || ''}` : '';
+        const haystack = `${s.title} ${s.series || ''} ${s.writtenDate} ${s.excerpt} ${s.content} ${metaStr}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+  },
+
+  renderPierLibrary() {
+    const container = document.getElementById('library-shelves');
+    if (!container) return;
+
+    // Update top counters based on full archive
+    const allStories = this.stories || [];
+    const serialStories = allStories.filter(s => s.type === 'serial');
+    const seriesNames = [...new Set(serialStories.map(s => s.series).filter(Boolean))];
+    const standaloneStories = allStories.filter(s => s.type === 'standalone');
+    const reviewStories = allStories.filter(s => s.type === 'review');
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('lib-stat-stories', allStories.length);
+    setTxt('lib-stat-series', seriesNames.length);
+    setTxt('lib-stat-standalones', standaloneStories.length);
+    setTxt('lib-stat-reviews', reviewStories.length);
+    setTxt('count-all', allStories.length);
+    setTxt('count-serial', serialStories.length);
+    setTxt('count-standalone', standaloneStories.length);
+    setTxt('count-review', reviewStories.length);
+
+    const filtered = this.getFilteredStories();
+    setTxt('library-count-label', `${filtered.length} ${filtered.length === 1 ? 'OPERA' : 'OPERE'}`);
+
+    if (!filtered.length) {
+      container.innerHTML = `
+        <div class="library-empty-state">
+          <img src="assets/sections/sec-piers-library.png" alt="" class="library-empty-emblem">
+          <h3>Nessuna storia trovata su questo scaffale</h3>
+          <p>Prova a cercare un'altra parola chiave o torna a "Tutta la Libreria".</p>
+          <button type="button" class="cozy-btn-primary" id="lib-reset-filters"><img src="assets/sections/sec-piers-library.png" alt="" class="section-icon-xs"> Mostra tutte le opere</button>
+        </div>
+      `;
+      const resetBtn = document.getElementById('lib-reset-filters');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          this.activeLibraryFilter = 'all';
+          this.librarySearchQuery = '';
+          const si = document.getElementById('library-search');
+          if (si) si.value = '';
+          document.querySelectorAll('#library-filter-pills .lib-filter-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.filter === 'all');
+          });
+          this.renderPierLibrary();
+        });
+      }
+      return;
+    }
+
+    // Chronological View when user chooses oldest/newest sort OR is actively searching
+    if (this.librarySort === 'oldest' || this.librarySort === 'newest') {
+      const sorted = [...filtered].sort((a, b) => {
+        const cmp = (a.writtenTimestamp || a.writtenDate).localeCompare(b.writtenTimestamp || b.writtenDate);
+        if (cmp !== 0) return this.librarySort === 'newest' ? -cmp : cmp;
+        return (a.chapter || 0) - (b.chapter || 0);
+      });
+      container.innerHTML = `
+        <div class="shelf-section">
+          <div class="shelf-header">
+            <h3><img src="assets/sections/sec-piers-library.png" alt="" class="section-icon-md"> ${this.librarySort === 'oldest' ? 'Archivio Cronologico (2017 → 2025)' : 'Dal Più Recente all\'Origine (2025 → 2017)'}</h3>
+            <span class="shelf-subtitle">Ordinato fedelmente per data originale di stesura</span>
+          </div>
+          <div class="story-cards-grid">
+            ${sorted.map(s => this.renderStoryCardHtml(s)).join('')}
+          </div>
+        </div>
+      `;
+      this.bindStoryCardClicks(container);
+      return;
+    }
+
+    // Cozy Bookshelf Mode (Grouped by Serialized Novels, Short Stories, Reviews)
+    const seriesMetaInfo = {
+      'Il terzo dopoguerra': {
+        badge: 'SCI-FI POST-APOCALITTICA • 2017',
+        coverIcon: '🌆',
+        accent: '#c97b42',
+        span: 'Giugno – Dicembre 2017',
+        blurb: 'Dopo una guerra nucleare globale, tre potenze governano il mondo protette dalle montagne di Tecaridi. Marco, giovane spadaccino ribelle inseguito da Shura, unisce le forze con Sofia e Claris per accendere la ribellione.'
+      },
+      'La vendetta di Shanna': {
+        badge: 'SCI-FI DISTOPICO • ANNO 4739 • 2017–2018',
+        coverIcon: '💎',
+        accent: '#b4536f',
+        span: 'Luglio 2017 – Giugno 2018',
+        blurb: 'Nell\'anno 4739, antichi minerali conferiscono poteri sovrumani. Dopo la tragica morte di Alan per mano del Dipartimento Delta, Shanna eredita il potere della gemma e si unisce all\'organizzazione segreta Star.'
+      }
+    };
+
+    let htmlOut = '';
+
+    // SHELF 1: Serialized Novels
+    const matchingSerials = filtered.filter(s => s.type === 'serial');
+    if (matchingSerials.length) {
+      const grouped = {};
+      matchingSerials.forEach(s => {
+        const key = s.series || 'Altre Serie';
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(s);
+      });
+
+      htmlOut += `
+        <div class="shelf-section">
+          <div class="shelf-header">
+            <h3><img src="assets/sections/sec-novels-shelf.png" alt="" class="section-icon-md"> Romanzi a Capitoli</h3>
+            <span class="shelf-subtitle">Opere seriali in più capitoli — clicca un capitolo per aprire la lettura</span>
+          </div>
+          <div class="series-bookshelf-grid">
+            ${Object.entries(grouped).map(([seriesName, chapters]) => {
+              const sortedChapters = [...chapters].sort((a, b) => (a.chapter ?? 99) - (b.chapter ?? 99));
+              const meta = seriesMetaInfo[seriesName] || {
+                badge: 'SERIE ORIGINALE',
+                coverIcon: '📕',
+                accent: '#d4a359',
+                span: `${this.formatItalianDate(sortedChapters[0].writtenDate, true)}`,
+                blurb: sortedChapters[0].excerpt
+              };
+              const totalWords = sortedChapters.reduce((sum, c) => sum + (c.wordCount || 0), 0);
+              const firstChap = sortedChapters[0];
+              return `
+                <article class="series-volume-card" style="--volume-accent: ${meta.accent}">
+                  <div class="volume-header">
+                    <div class="volume-cover-badge">${meta.coverIcon}</div>
+                    <div class="volume-title-area">
+                      <span class="volume-genre-tag">${meta.badge}</span>
+                      <h4>${this.escapeHtml(seriesName)}</h4>
+                      <div class="volume-meta-line">
+                        <span>✒️ ${meta.span}</span> • <span>📑 ${sortedChapters.length} ${sortedChapters.length === 1 ? 'parte' : 'parti'}</span> • <span>~${totalWords.toLocaleString()} parole</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="volume-blurb">${meta.blurb}</p>
+                  <div class="volume-chapters-list">
+                    ${sortedChapters.map(ch => {
+                      const chLabel = ch.chapter === 0 ? 'Prologo' : `Cap. ${ch.chapter}`;
+                      return `
+                        <button type="button" class="chapter-row-btn story-open-trigger" data-story-id="${ch.id}">
+                          <span class="chapter-badge">${chLabel}</span>
+                          <span class="chapter-title">${this.escapeHtml(ch.title)}</span>
+                          <span class="chapter-date">📅 ${this.formatItalianDate(ch.writtenDate, true)}</span>
+                          <span class="chapter-readtime">${ch.readTime}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="volume-footer">
+                    <button type="button" class="cozy-btn-primary story-open-trigger" data-story-id="${firstChap.id}">
+                      <img src="assets/sections/sec-novels-shelf.png" alt="" class="section-icon-xs"> Inizia a Leggere (${firstChap.chapter === 0 ? 'Prologo' : 'Cap. ' + firstChap.chapter})
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // SHELF 2: Standalone Short Stories
+    const matchingStandalones = filtered.filter(s => s.type === 'standalone');
+    if (matchingStandalones.length) {
+      htmlOut += `
+        <div class="shelf-section">
+          <div class="shelf-header">
+            <h3><img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-md"> Racconti Originali (${matchingStandalones.length})</h3>
+            <span class="shelf-subtitle">Storie brevi autoconclusive scritte tra il 2017 e il 2018</span>
+          </div>
+          <div class="story-cards-grid">
+            ${matchingStandalones.map(s => this.renderStoryCardHtml(s)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // SHELF 3: Book Reviews
+    const matchingReviews = filtered.filter(s => s.type === 'review');
+    if (matchingReviews.length) {
+      htmlOut += `
+        <div class="shelf-section">
+          <div class="shelf-header">
+            <h3><img src="assets/sections/sec-reviews-shelf.png" alt="" class="section-icon-md"> L'Angolo delle Recensioni (${matchingReviews.length})</h3>
+            <span class="shelf-subtitle">Impressioni personali sui libri letti — Dicembre 2025</span>
+          </div>
+          <div class="story-cards-grid">
+            ${matchingReviews.map(s => this.renderStoryCardHtml(s)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = htmlOut;
+    this.bindStoryCardClicks(container);
+  },
+
+  renderStoryCardHtml(story) {
+    const writtenStr = this.formatItalianDate(story.writtenDate, false);
+    const typeInfo = story.type === 'review'
+      ? { label: 'Recensione Libro', icon: '<img src="assets/sections/sec-reviews-shelf.png" alt="" class="section-icon-xs">', cls: 'badge-review' }
+      : story.type === 'serial'
+        ? { label: `${story.series} • ${story.chapter === 0 ? 'Prologo' : 'Cap. ' + story.chapter}`, icon: '<img src="assets/sections/sec-novels-shelf.png" alt="" class="section-icon-xs">', cls: 'badge-serial' }
+        : { label: 'Racconto Originale', icon: '<img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-xs">', cls: 'badge-standalone' };
+
+    const reviewSub = story.reviewMeta
+      ? `<div class="story-review-pillrow">
+           ${story.reviewMeta.bookAuthor ? `<span>✍️ ${this.escapeHtml(story.reviewMeta.bookAuthor)}</span>` : ''}
+           ${story.reviewMeta.bookGenre ? `<span>📚 ${this.escapeHtml(story.reviewMeta.bookGenre)}</span>` : ''}
+           ${story.reviewMeta.rating ? `<span class="review-score-pill">⭐ ${this.escapeHtml(story.reviewMeta.rating)}</span>` : ''}
+         </div>`
+      : '';
+
+    const pubNote = (story.publishedDate && story.publishedDate !== story.writtenDate)
+      ? ` <span class="story-pub-note">(pub. ${this.formatItalianDate(story.publishedDate, true)})</span>`
+      : '';
+
+    return `
+      <article class="story-cozy-card story-open-trigger" data-story-id="${story.id}" tabindex="0" role="button">
+        <div class="story-card-top">
+          <span class="story-type-badge ${typeInfo.cls}">${typeInfo.icon} ${this.escapeHtml(typeInfo.label)}</span>
+          <span class="story-date-stamp" title="Data originale di stesura">✒️ ${writtenStr}</span>
+        </div>
+        <h4 class="story-card-title">${this.escapeHtml(story.title)}</h4>
+        ${reviewSub}
+        <p class="story-card-excerpt">${this.escapeHtml(story.excerpt)}</p>
+        <div class="story-card-footer">
+          <span class="story-word-meta">${story.wordCount} parole • ${story.readTime}${pubNote}</span>
+          <span class="story-read-cta">Leggi →</span>
+        </div>
+      </article>
+    `;
+  },
+
+  bindStoryCardClicks(container) {
+    container.querySelectorAll('.story-open-trigger').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.storyId;
+        if (id) this.openStoryReader(id);
+      });
+      if (el.tagName !== 'BUTTON') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const id = el.dataset.storyId;
+            if (id) this.openStoryReader(id);
+          }
+        });
+      }
+    });
+  },
+
+  openStoryReader(storyId) {
+    const story = (this.stories || []).find(s => s.id === storyId);
+    if (!story) return;
+
+    this.currentStoryId = story.id;
+    this.playTone(540, 'triangle', 0.05);
+
+    const overlay = document.getElementById('story-reader-overlay');
+    const metaEl = document.getElementById('story-reader-meta');
+    const titleEl = document.getElementById('story-reader-title');
+    const infoEl = document.getElementById('story-reader-info');
+    const reviewBox = document.getElementById('story-reader-review-box');
+    const contentEl = document.getElementById('story-reader-content');
+    const navEl = document.getElementById('story-reader-nav');
+
+    if (metaEl) {
+      if (story.series) {
+        const chTag = story.chapter === 0 ? 'Prologo' : `Capitolo ${story.chapter}`;
+        metaEl.innerHTML = `<span class="reader-series-pill"><img src="assets/sections/sec-novels-shelf.png" alt="" class="section-icon-xs"> ${this.escapeHtml(story.series)} • ${chTag}</span>`;
+      } else if (story.type === 'review') {
+        metaEl.innerHTML = `<span class="reader-series-pill"><img src="assets/sections/sec-reviews-shelf.png" alt="" class="section-icon-xs"> Recensione Letteraria</span>`;
+      } else {
+        metaEl.innerHTML = `<span class="reader-series-pill"><img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-xs"> Racconto Originale</span>`;
+      }
+    }
+
+    if (titleEl) titleEl.textContent = story.title;
+
+    if (infoEl) {
+      const writtenFull = this.formatItalianDate(story.writtenDate, false);
+      const pubDiff = story.publishedDate && story.publishedDate !== story.writtenDate
+        ? ` <span>•</span> <span>Pubblicato: ${this.formatItalianDate(story.publishedDate, false)}</span>`
+        : '';
+      infoEl.innerHTML = `
+        <span>✒️ Scritto originalmente il <strong>${writtenFull}</strong></span>${pubDiff}
+        <span>•</span> <span>⏱️ ${story.readTime} (${story.wordCount} parole)</span>
+        <span>•</span> <span>🇮🇹 Pier Omega</span>
+      `;
+    }
+
+    if (reviewBox) {
+      if (story.reviewMeta && story.reviewMeta.bookTitle) {
+        reviewBox.style.display = 'flex';
+        reviewBox.innerHTML = `
+          <div><strong>Libro:</strong> ${this.escapeHtml(story.reviewMeta.bookTitle)}</div>
+          ${story.reviewMeta.bookAuthor ? `<div><strong>Autore:</strong> ${this.escapeHtml(story.reviewMeta.bookAuthor)}</div>` : ''}
+          ${story.reviewMeta.bookGenre ? `<div><strong>Genere:</strong> ${this.escapeHtml(story.reviewMeta.bookGenre)}</div>` : ''}
+          ${story.reviewMeta.bookPages ? `<div><strong>Pagine:</strong> ${this.escapeHtml(story.reviewMeta.bookPages)}</div>` : ''}
+          ${story.reviewMeta.rating ? `<div class="review-box-rating"><strong>Voto:</strong> ⭐ ${this.escapeHtml(story.reviewMeta.rating)}</div>` : ''}
+        `;
+      } else {
+        reviewBox.style.display = 'none';
+      }
+    }
+
+    if (contentEl) {
+      if (story.contentHtml) {
+        contentEl.innerHTML = story.contentHtml;
+      } else {
+        contentEl.innerHTML = story.content.split('\n\n').map(p => `<p>${this.escapeHtml(p)}</p>`).join('');
+      }
+    }
+
+    // Prev / Next chapter or story navigation
+    if (navEl) {
+      let pool = [];
+      if (story.series) {
+        pool = this.stories
+          .filter(s => s.series === story.series)
+          .sort((a, b) => (a.chapter ?? 99) - (b.chapter ?? 99));
+      } else {
+        pool = this.stories.filter(s => s.type === story.type);
+      }
+      const idx = pool.findIndex(s => s.id === story.id);
+      const prevStory = idx > 0 ? pool[idx - 1] : null;
+      const nextStory = (idx !== -1 && idx < pool.length - 1) ? pool[idx + 1] : null;
+
+      navEl.innerHTML = `
+        ${prevStory ? `<button type="button" class="reader-nav-btn prev" data-nav-id="${prevStory.id}">← ${this.escapeHtml(prevStory.title)}</button>` : '<span></span>'}
+        ${nextStory ? `<button type="button" class="reader-nav-btn next" data-nav-id="${nextStory.id}">${this.escapeHtml(nextStory.title)} →</button>` : '<span></span>'}
+      `;
+      navEl.querySelectorAll('.reader-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          this.openStoryReader(btn.dataset.navId);
+        });
+      });
+    }
+
+    this.updateReaderAppearance();
+    if (overlay) {
+      overlay.style.display = 'flex';
+      overlay.scrollTop = 0;
+      const panel = document.getElementById('story-reader-panel');
+      if (panel) panel.scrollTop = 0;
+    }
+    document.body.style.overflow = 'hidden';
+  },
+
+  closeStoryReader() {
+    const overlay = document.getElementById('story-reader-overlay');
+    if (overlay) overlay.style.display = 'none';
+    document.body.style.overflow = '';
+    this.currentStoryId = null;
+  },
+
   handleRouting() {
+    const params = new URLSearchParams(window.location.search);
+    const storyParam = params.get('story');
+    const gameParam = params.get('game');
     const hash = window.location.hash.toLowerCase();
-    if (hash === '#analytics' || hash === '#lab') {
-      this.switchTab('analytics');
+
+    if (storyParam) {
+      this.switchTab('library');
+      this.openStoryReader(storyParam);
+      return;
+    }
+    if (gameParam) {
+      this.switchTab('games');
+      this.openGamePlayer(gameParam);
+      return;
+    }
+
+    if (hash === '#analytics' || hash === '#lab' || hash === '#data') {
+      this.switchTab('games');
+      this.toggleGameStats(true);
+      setTimeout(() => {
+        const statsEl = document.getElementById('game-stats-section');
+        if (statsEl) statsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    } else if (hash === '#library' || hash === '#stories' || hash === '#piers-library') {
+      this.switchTab('library');
     } else if (hash === '#research' || hash === '#papers') {
       this.switchTab('analyses');
       this.switchLibSubtab('research');
-    } else if (hash === '#library' || hash === '#compendium') {
+    } else if (hash === '#compendium') {
       this.switchTab('analyses');
     } else if (hash === '#characters' || hash === '#diary' || hash === '#narm') {
       this.switchTab('analyses');
@@ -1345,8 +1928,6 @@ const App = {
     } else if (hash === '#utilities' || hash === '#tools') {
       this.switchTab('analyses');
       this.switchLibSubtab('utilities');
-    } else if (hash === '#languages') {
-      this.switchTab('languages');
     } else if (hash === '#about' || hash === '#profile') {
       this.openModal('modal-about-me');
     } else if (hash === '#privacy') {

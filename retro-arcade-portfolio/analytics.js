@@ -103,6 +103,34 @@ const Analytics = {
 
     if (elWinRate) elWinRate.innerText = (stats.winRateNarm || 0) + '%';
     if (elVaultTitles) elVaultTitles.innerText = '5 Titles';
+
+    // Update always-visible Compact Mini-Strip inside Games Vault
+    const elMiniPlays = document.getElementById('mini-stat-plays');
+    const elMiniHours = document.getElementById('mini-stat-hours');
+    const elMiniTree = document.getElementById('mini-stat-tree');
+    const elMiniWin = document.getElementById('mini-stat-win');
+    if (elMiniPlays) elMiniPlays.innerText = stats.totalSessions.toLocaleString();
+    if (elMiniHours) elMiniHours.innerText = stats.totalHours + ' hrs';
+    if (elMiniTree) {
+      const best = stats.treeBestSurvival || 0;
+      elMiniTree.innerText = best >= 180 ? '180s ★' : `${best}s`;
+    }
+    if (elMiniWin) elMiniWin.innerText = (stats.winRateNarm || 0) + '%';
+  },
+
+  resizeCharts() {
+    this.updateStatsCards();
+    this.updateCharts();
+    Object.values(this.charts).forEach(chartOrMap => {
+      if (!chartOrMap) return;
+      if (typeof chartOrMap.resize === 'function') {
+        chartOrMap.resize();
+      } else if (typeof chartOrMap === 'object') {
+        Object.values(chartOrMap).forEach(c => {
+          if (c && typeof c.resize === 'function') c.resize();
+        });
+      }
+    });
   },
 
   initCharts() {
