@@ -548,23 +548,32 @@ const App = {
       <div class="analysis-card" data-article-id="${art.id}">
         <div class="analysis-card-header">
           <div class="analysis-meta">
-            <span class="analysis-badge">${art.badge}</span>
-            <span class="analysis-lang-tag">${art.featuredLanguage}</span>
-            <span class="analysis-date">${art.date} • ${art.readTime}</span>
+            <span class="analysis-badge">${this.escapeHtml(art.badge)}</span>
+            <span class="analysis-lang-tag">${this.escapeHtml(art.featuredLanguage)}</span>
+            <span class="analysis-date">${this.escapeHtml(art.date)} • ${this.escapeHtml(art.readTime)}</span>
           </div>
           <div class="analysis-stat-callout">
-            <div class="stat-highlight">${art.heroStat}</div>
-            <div class="stat-highlight-label">${art.heroStatLabel}</div>
+            <div class="stat-highlight">${this.escapeHtml(art.heroStat)}</div>
+            <div class="stat-highlight-label">${this.escapeHtml(art.heroStatLabel)}</div>
           </div>
         </div>
-        <h3 class="analysis-title">${art.title}</h3>
-        <p class="analysis-subtitle">${art.subtitle}</p>
-        <p class="analysis-abstract">${art.abstract}</p>
+        <h3 class="analysis-title">${this.escapeHtml(art.title)}</h3>
+        <p class="analysis-subtitle">${this.escapeHtml(art.subtitle)}</p>
+        <p class="analysis-abstract">${this.escapeHtml(art.abstract)}</p>
+        ${(art.dataAttribution || art.jokeDisclaimer) ? `
+          <div class="analysis-note-banner">
+            ${art.dataAttribution ? `<div><strong>📊 Source:</strong> ${this.escapeHtml(art.dataAttribution)}</div>` : ''}
+            ${art.jokeDisclaimer ? `<div><strong>😄 Origin Note:</strong> ${this.escapeHtml(art.jokeDisclaimer)}</div>` : ''}
+          </div>
+        ` : ''}
         <div class="analysis-card-footer">
           <div class="analysis-tags">
-            ${art.tags.map(t => `<span class="article-tag">#${t}</span>`).join('')}
+            ${(art.tags || []).map(t => `<span class="article-tag">#${this.escapeHtml(t)}</span>`).join('')}
           </div>
-          <button class="read-analysis-btn">READ STUDY & DATA →</button>
+          <div class="analysis-card-actions">
+            ${art.pdfUrl ? `<a href="${art.pdfUrl}" target="_blank" rel="noopener noreferrer" class="analysis-pdf-chip" onclick="event.stopPropagation()">📄 OPEN PDF</a>` : ''}
+            <button class="read-analysis-btn">READ STUDY & DATA →</button>
+          </div>
         </div>
       </div>
     `).join('');
@@ -871,36 +880,131 @@ const App = {
     document.getElementById('reader-title').innerText = art.title;
     document.getElementById('reader-subtitle').innerText = art.subtitle;
     document.getElementById('reader-meta').innerText = `Published by ${art.author} on ${art.date} • ${art.readTime} • Focus: ${art.featuredLanguage}`;
+    const kickerEl = document.getElementById('reader-hero-stat-kicker');
+    if (kickerEl) kickerEl.innerText = art.dataAttribution ? 'DATASET & TIME HORIZON' : 'PRIMARY TELEMETRY FINDING';
     document.getElementById('reader-hero-stat').innerText = art.heroStat;
     document.getElementById('reader-hero-stat-label').innerText = art.heroStatLabel;
     document.getElementById('reader-abstract').innerText = art.abstract;
+
+    // Optional ISTAT / Joke Attribution Box
+    const attrBox = document.getElementById('reader-attribution-box');
+    if (attrBox) {
+      if (art.dataAttribution || art.jokeDisclaimer) {
+        attrBox.style.display = 'block';
+        attrBox.innerHTML = `
+          ${art.dataAttribution ? `<div class="attr-row"><span class="attr-badge">📊 ISTAT DATA &amp; PERSONAL ELABORATION</span><p>${this.escapeHtml(art.dataAttribution)}</p></div>` : ''}
+          ${art.jokeDisclaimer ? `<div class="attr-row joke-row"><span class="attr-badge joke-badge">😄 FRIENDLY JOKE DISCLAIMER</span><p>${this.escapeHtml(art.jokeDisclaimer)}</p></div>` : ''}
+        `;
+      } else {
+        attrBox.style.display = 'none';
+        attrBox.innerHTML = '';
+      }
+    }
 
     // Metrics grid
     const metricsGrid = document.getElementById('reader-metrics-grid');
     if (metricsGrid && art.metrics) {
       metricsGrid.innerHTML = art.metrics.map(m => `
         <div class="reader-metric-box">
-          <div class="reader-metric-val">${m.value}</div>
-          <div class="reader-metric-lbl">${m.label}</div>
+          <div class="reader-metric-val">${this.escapeHtml(m.value)}</div>
+          <div class="reader-metric-lbl">${this.escapeHtml(m.label)}</div>
         </div>
       `).join('');
     }
 
-    // Sections
+    // Sections (with optional inline R ggplot2 figures)
     const sectionsContainer = document.getElementById('reader-sections');
     if (sectionsContainer && art.sections) {
-      sectionsContainer.innerHTML = art.sections.map(sec => `
-        <div class="reader-section">
-          <h3>${sec.heading}</h3>
-          <p>${sec.content}</p>
-        </div>
-      `).join('');
+      sectionsContainer.innerHTML = art.sections.map(sec => {
+        const figs = [];
+        if (sec.image) {
+          figs.push({ src: sec.image, caption: sec.caption || '' });
+        }
+        if (Array.isArray(sec.images)) {
+          sec.images.forEach(item => {
+            if (typeof item === 'string') figs.push({ src: item, caption: '' });
+            else if (item && item.src) figs.push(item);
+          });
+        }
+        const figsHtml = figs.map(f => `
+          <figure class="reader-figure">
+            <img src="${f.src}" alt="${this.escapeHtml(f.caption || sec.heading)}" loading="lazy">
+            ${f.caption ? `<figcaption>${this.escapeHtml(f.caption)}</figcaption>` : ''}
+          </figure>
+        `).join('');
+        return `
+          <div class="reader-section">
+            <h3>${this.escapeHtml(sec.heading)}</h3>
+            <p>${this.escapeHtml(sec.content)}</p>
+            ${figsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Optional Embedded PDF Panel
+    const pdfBox = document.getElementById('reader-pdf-box');
+    if (pdfBox) {
+      if (art.pdfUrl) {
+        pdfBox.style.display = 'block';
+        pdfBox.innerHTML = `
+          <div class="reader-pdf-header">
+            <div>
+              <span class="reader-pdf-kicker">📄 FULL ORIGINAL STUDY PDF</span>
+              <h4>${this.escapeHtml(art.pdfTitle || art.title)}</h4>
+            </div>
+            <div class="reader-pdf-actions">
+              <a href="${art.pdfUrl}" target="_blank" rel="noopener noreferrer" class="retro-btn-outline reader-pdf-btn">↗ Open PDF Tab</a>
+              <a href="${art.pdfUrl}" download class="retro-btn-outline reader-pdf-btn">⬇ Download PDF</a>
+              ${art.rCodeUrl ? `<a href="${art.rCodeUrl}" download class="retro-btn-outline reader-pdf-btn">📊 Download R Code</a>` : ''}
+            </div>
+          </div>
+          <div class="reader-pdf-frame-wrap">
+            <iframe id="reader-pdf-frame" class="reader-pdf-iframe" src="${art.pdfUrl}#view=FitH" title="${this.escapeHtml(art.title)}"></iframe>
+          </div>
+          <p class="reader-pdf-fallback-note">
+            Note: All plots above are also shown inline if your mobile browser prefers downloading PDFs directly.
+          </p>
+        `;
+      } else {
+        pdfBox.style.display = 'none';
+        pdfBox.innerHTML = '';
+      }
+    }
+
+    // Optional R Source Code Accordion
+    const codeBox = document.getElementById('reader-r-code-box');
+    if (codeBox) {
+      if (art.rCodeUrl) {
+        codeBox.style.display = 'block';
+        codeBox.innerHTML = `
+          <details class="reader-code-details">
+            <summary>📜 Inspect Original R Script (<code>Codice_pop_sole_coppiefigli.r</code> — tidyverse &amp; ggplot2)</summary>
+            <div class="reader-code-body">
+              <pre id="reader-r-code-pre">Loading R source code...</pre>
+            </div>
+          </details>
+        `;
+        fetch(art.rCodeUrl + '?t=' + Date.now())
+          .then(r => r.ok ? r.text() : Promise.reject('HTTP ' + r.status))
+          .then(codeText => {
+            const pre = document.getElementById('reader-r-code-pre');
+            if (pre) pre.textContent = codeText;
+          })
+          .catch(() => {
+            const pre = document.getElementById('reader-r-code-pre');
+            if (pre) pre.textContent = '# Unable to load R script preview inline. Use "Download R Code" above.';
+          });
+      } else {
+        codeBox.style.display = 'none';
+        codeBox.innerHTML = '';
+      }
     }
 
     // Tags
     const tagsContainer = document.getElementById('reader-tags');
     if (tagsContainer && art.tags) {
-      tagsContainer.innerHTML = art.tags.map(t => `<span class="article-tag">#${t}</span>`).join('');
+      tagsContainer.innerHTML = art.tags.map(t => `<span class="article-tag">#${this.escapeHtml(t)}</span>`).join('');
     }
 
     this.openModal('modal-read-analysis');
@@ -918,6 +1022,10 @@ const App = {
       modal.classList.remove('active');
       if (modalId === 'modal-game-player') {
         this.stopPlayer();
+      }
+      if (modalId === 'modal-read-analysis') {
+        const pdfFrame = document.getElementById('reader-pdf-frame');
+        if (pdfFrame) pdfFrame.src = 'about:blank';
       }
     }
   },

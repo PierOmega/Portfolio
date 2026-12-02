@@ -4578,3 +4578,217 @@ body.cozy-library-mode .footer-links a {
   align-items: center;
   gap: 10px;
 }
+
+/* ========================================================
+   RESEARCH PDF EMBED, ISTAT ATTRIBUTION & R SOURCE VIEWER
+   ======================================================== */
+.analysis-note-banner {
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-left: 3px solid #38bdf8;
+  border-radius: 5px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.analysis-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.analysis-pdf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(236, 72, 153, 0.14);
+  border: 1px solid rgba(236, 72, 153, 0.45);
+  color: #f9a8d4;
+  font-family: var(--font-retro);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.analysis-pdf-chip:hover {
+  background: #ec4899;
+  color: #ffffff;
+}
+
+.reader-attribution-box {
+  background: linear-gradient(135deg, rgba(14, 148, 121, 0.12), rgba(37, 99, 235, 0.1));
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.reader-attribution-box .attr-row + .attr-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.reader-attribution-box .attr-badge {
+  display: inline-block;
+  font-family: var(--font-retro);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.reader-attribution-box .attr-badge.joke-badge {
+  color: #fbbf24;
+}
+
+.reader-attribution-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.reader-figure {
+  margin: 14px 0 6px;
+  background: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.reader-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 3px;
+}
+
+.reader-figure figcaption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #334155;
+  font-style: italic;
+  text-align: center;
+}
+
+.reader-pdf-box {
+  background: #080d17;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 22px;
+}
+
+.reader-pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.reader-pdf-kicker {
+  display: block;
+  font-family: var(--font-retro);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--neon-cyan);
+  margin-bottom: 3px;
+}
+
+.reader-pdf-header h4 {
+  font-size: 14px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.reader-pdf-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reader-pdf-btn {
+  font-size: 11px !important;
+  padding: 5px 11px !important;
+  text-decoration: none;
+}
+
+.reader-pdf-frame-wrap {
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111827;
+}
+
+.reader-pdf-iframe {
+  width: 100%;
+  height: 540px;
+  border: none;
+  display: block;
+}
+
+.reader-pdf-fallback-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.reader-r-code-box {
+  margin-top: 16px;
+}
+
+.reader-code-details {
+  background: #070b13;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.reader-code-details summary {
+  cursor: pointer;
+  font-family: var(--font-retro);
+  font-size: 12px;
+  font-weight: 800;
+  color: #38bdf8;
+  user-select: none;
+}
+
+.reader-code-body {
+  margin-top: 12px;
+  max-height: 360px;
+  overflow: auto;
+  background: #04070d;
+  border: 1px solid #172033;
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.reader-code-body pre {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  white-space: pre;
+}
+
+@media (max-width: 768px) {
+  .reader-pdf-iframe {
+    height: 360px;
+  }
+}

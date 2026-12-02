@@ -6,7 +6,7 @@
   <title>PierGames & Pier's Library // Games, Stories & Statistics</title>
   <link rel="icon" type="image/png" href="assets/Pier.png">
   <link rel="apple-touch-icon" href="assets/Pier.png">
-  <link rel="stylesheet" href="styles.css?v=20261202_disclaimer">
+  <link rel="stylesheet" href="styles.css?v=20261202_research">
   <!-- Chart.js for Interactive Telemetry Visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -707,11 +707,14 @@
         <!-- Hero Stat Highlight Callout -->
         <div style="background:#0b111e; border:1px solid var(--neon-magenta); border-radius:6px; padding:16px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <div style="font-size:11px; font-family:var(--font-retro); color:var(--text-muted);">PRIMARY TELEMETRY FINDING</div>
+            <div id="reader-hero-stat-kicker" style="font-size:11px; font-family:var(--font-retro); color:var(--text-muted);">PRIMARY TELEMETRY FINDING</div>
             <div id="reader-hero-stat-label" style="font-size:13px; color:#ffffff;"></div>
           </div>
           <div id="reader-hero-stat" style="font-family:var(--font-retro); font-size:28px; font-weight:900; color:var(--neon-magenta)"></div>
         </div>
+
+        <!-- Optional ISTAT Data Attribution & Joke Context Callout -->
+        <div id="reader-attribution-box" class="reader-attribution-box" style="display:none;"></div>
 
         <div style="margin-bottom: 20px;">
           <h4 style="font-family:var(--font-retro); font-size:12px; color:var(--neon-cyan); margin-bottom:8px;">ABSTRACT</h4>
@@ -725,6 +728,12 @@
         <div id="reader-sections">
           <!-- Article sections rendered here -->
         </div>
+
+        <!-- Optional Embedded PDF Document & Actions -->
+        <div id="reader-pdf-box" class="reader-pdf-box" style="display:none;"></div>
+
+        <!-- Optional R Source Script Panel -->
+        <div id="reader-r-code-box" class="reader-r-code-box" style="display:none;"></div>
 
         <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:14px; margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
           <div id="reader-tags" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
@@ -872,9 +881,9 @@
   </footer>
 
   <!-- Core Scripts -->
-  <script src="telemetry.js?v=20261128_sections"></script>
-  <script src="analytics.js?v=20261128_sections"></script>
-  <script src="app.js?v=20261128_sections"></script>
+  <script src="telemetry.js?v=20261202_research"></script>
+  <script src="analytics.js?v=20261202_research"></script>
+  <script src="app.js?v=20261202_research"></script>
 
   <script>
     // Initialize analytics after DOM loads

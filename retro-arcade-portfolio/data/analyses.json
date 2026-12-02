@@ -1,5 +1,70 @@
 [
   {
+    "id": "niente-figli-istat-r-study",
+    "title": "Niente figli? Non sei povero ma svogliato! (ISTAT 2015–2024 R Study)",
+    "subtitle": "Statistical analysis of Italian couples with children, single households (<65), and mean incomes in R (tidyverse & ggplot2)",
+    "badge": "R STATISTICAL STUDY • PDF",
+    "featuredLanguage": "R (tidyverse / ggplot2)",
+    "date": "Dec 2, 2026",
+    "readTime": "4 min read • 4-Page PDF",
+    "author": "Pierfrancesco Briganti (Pier Omega)",
+    "heroStat": "2015 – 2024",
+    "heroStatLabel": "ISTAT 10-Year Demographic & Income Series",
+    "dataAttribution": "All underlying data was taken from ISTAT (2015–2024). All R data processing, graphs, and conclusions presented in this report are strictly the author's own personal elaboration.",
+    "jokeDisclaimer": "Context note: This entire statistical study was created purely as a joke to put an end to my friends' constant complaints about \"not having enough money to have children.\"",
+    "pdfUrl": "assets/research/niente-figli-non-sei-povero-ma-svogliato.pdf",
+    "pdfTitle": "Niente figli? Non sei povero ma svogliato! — 4-Page Study PDF",
+    "rCodeUrl": "assets/research/Codice_pop_sole_coppiefigli.r",
+    "abstract": "Inspired by friends constantly claiming \"there is no money\" to raise children, this R study analyzes ISTAT demographic and income series from 2015 to 2024. Using tidyverse reshaping, Pearson correlation checks, and ggplot2 charts, it contrasts the steady drop in couples with children and surge in single households under 65 against rising average incomes across every household category.",
+    "metrics": [
+      { "label": "Data Source", "value": "ISTAT" },
+      { "label": "Time Span", "value": "2015–2024" },
+      { "label": "R Pipeline", "value": "tidyverse + cor()" },
+      { "label": "Study Purpose", "value": "Friendly Joke" }
+    ],
+    "sections": [
+      {
+        "heading": "1. Un declino volontario: Coppie con Figli vs. Persone Sole (<65 anni)",
+        "content": "Over the 2015–2024 period, official ISTAT figures aggregated in Codice_pop_sole_coppiefigli.r (summing couples with 1, 2, and 3+ children into Coppie_Con_Figli_Totale_Migliaia and singles under 45 with ages 45–64 into Persone_Sole_Meno_65_Migliaia) reveal a continuous decline in couples with children alongside a sharp climb in under-65 single households—particularly after 2022. While friends commonly point to money as the deciding barrier, comparing these population series side-by-side invites a closer look at individual priorities and lifestyle spending.",
+        "image": "assets/research/istat_chart_1.png",
+        "caption": "Andamento Totale delle Coppie con Figli (2015–2024). Fonte: elaborazione personale su dati ISTAT."
+      },
+      {
+        "heading": "2. Sub-Group Breakdown (<65 Singles & Family Sizes)",
+        "content": "Breaking down the aggregate curves into single-age bands (<45, 45–64, 65+) and child counts (1, 2, or 3+ children) shows the overall pattern remains consistent across groups. Notably, the '3 or more children' curve (highlighted in green) is the band most exposed to direct economic pressure, yet across the ten years its trajectory stays relatively flat compared to the broader drop among 1- and 2-child couples and the jump in singles aged 45–64.",
+        "images": [
+          {
+            "src": "assets/research/istat_chart_2.png",
+            "caption": "Persone Sole con meno di 65 anni (Meno di 45 + 45–64 anni). Elaborazione personale su dati ISTAT."
+          },
+          {
+            "src": "assets/research/istat_chart_3.png",
+            "caption": "Disaggregazione per fasce d'età e numero di figli. Elaborazione personale su dati ISTAT."
+          }
+        ]
+      },
+      {
+        "heading": "3. What Happened to Mean Incomes? (2015–2024)",
+        "content": "Plotting the 2015–2024 trajectory of mean household income in euros (Reddito_Coppie_Adulti, Reddito_Coppie_Minori, Reddito_Sole_Meno_65, and Reddito_Sole_Over_65) shows nominal average income climbing across every single analyzed category—couples with minor children moving from roughly €41k toward €56k, and couples with adult children rising from ~€52k toward ~€70k—even as the total number of couples with children declined year after year.",
+        "images": [
+          {
+            "src": "assets/research/istat_chart_4.png",
+            "caption": "Scatter trajectory: Mean Family Income (EUR) vs. Total Couples with Children (Thousands), 2015–2024."
+          },
+          {
+            "src": "assets/research/istat_chart_5.png",
+            "caption": "Andamento dei Redditi Medi (2015–2024) per tipologia familiare. Elaborazione personale su dati ISTAT."
+          }
+        ]
+      },
+      {
+        "heading": "4. Scope Choices, R Pipeline & Playful Conclusions",
+        "content": "In Codice_pop_sole_coppiefigli.r, the CSV dataset (cf_ps.csv) is reshaped with tidyr::pivot_wider(), aggregated with dplyr::mutate(), evaluated with stats::cor(..., use = 'complete.obs'), and plotted with ggplot2. Methodologically, childless couples and singles aged 65+ are excluded from the fertility conclusion due to biological and age-stage factors outside economic choice. Tongue firmly in cheek (again: born purely to tease friends and stop their constant 'no money' complaints!), the essay argues that feeling financially unable to have children often stems less from stagnant income alone and more from discretionary lifestyle spending—and individual priorities."
+      }
+    ],
+    "tags": ["R", "tidyverse", "ggplot2", "ISTAT", "Demographics", "PDF", "HumorStudy"]
+  },
+  {
     "id": "tree-meteors-cascade-dynamics",
     "title": "Kinematic Trajectories & Dynamic Spawning Rates in Tree Meteors",
     "subtitle": "Deconstructing meteor acceleration curves, hydration droplet mechanics, and shield growth algorithms",
