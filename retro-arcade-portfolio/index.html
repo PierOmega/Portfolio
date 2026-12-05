@@ -6,7 +6,7 @@
   <title>PierGames & Pier's Library // Games, Stories & Statistics</title>
   <link rel="icon" type="image/png" href="assets/Pier.png">
   <link rel="apple-touch-icon" href="assets/Pier.png">
-  <link rel="stylesheet" href="styles.css?v=20261202_research">
+  <link rel="stylesheet" href="styles.css?v=20261205_gdrive_stories">
   <!-- Chart.js for Interactive Telemetry Visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -316,7 +316,7 @@
         <div class="library-welcome-inner">
           <div class="library-emblem" aria-hidden="true"><img src="assets/sections/sec-piers-library.png" alt="" class="library-emblem-img"></div>
           <div class="library-welcome-text">
-            <div class="library-heritage-tag">ARCHIVIO STANZA OMEGA • PIER'S LIBRARY (2017 – 2025)</div>
+            <div class="library-heritage-tag">ARCHIVIO STANZA OMEGA &amp; DRIVE • PIER'S LIBRARY (2017 – 2026)</div>
             <h2>Pier's Library — La Stanza delle Storie</h2>
             <p class="library-lead">
               Benvenuti nella mia biblioteca personale, dove raccolgo tutte le storie originali scritte nel corso degli anni e le recensioni dei libri che leggo.
@@ -325,11 +325,11 @@
               «Ciao, sono Pierfrancesco e adoro le storie di qualsiasi genere. Il mio desiderio è condividere le storie con tutti per farle perpetuare nel tempo.»
             </blockquote>
             <div class="library-stats-row">
-              <span class="library-stat-pill"><strong id="lib-stat-stories">19</strong> Opere in Archivio</span>
-              <span class="library-stat-pill"><strong id="lib-stat-series">2</strong> Romanzi (11 Capitoli)</span>
-              <span class="library-stat-pill"><strong id="lib-stat-standalones">5</strong> Racconti Originali</span>
+              <span class="library-stat-pill"><strong id="lib-stat-stories">25</strong> Opere in Archivio</span>
+              <span class="library-stat-pill"><strong id="lib-stat-series">3</strong> Romanzi (<span id="lib-stat-chapters">13</span> Capitoli)</span>
+              <span class="library-stat-pill"><strong id="lib-stat-standalones">9</strong> Racconti Originali</span>
               <span class="library-stat-pill"><strong id="lib-stat-reviews">3</strong> Recensioni</span>
-              <span class="library-stat-pill">📅 2017 – 2025 • 🇮🇹 Italiano</span>
+              <span class="library-stat-pill">📅 2017 – 2026 • 🇮🇹 IT / 🇬🇧 EN</span>
             </div>
           </div>
 
@@ -342,7 +342,7 @@
               </div>
             </div>
             <p class="author-card-bio">
-              Blog avviato nel 2017–2018 tra narrativa sci-fi, racconti brevi e riscoperta letteraria a fine 2025.
+              Raccolta avviata tra il 2017 e il 2020 tra narrativa sci-fi/fantasy in italiano e inglese, racconti brevi e recensioni dal 2025.
             </p>
             <div class="author-card-links">
               <a href="https://www.youtube.com/@PierTube-pt" target="_blank" rel="noopener noreferrer" class="library-yt-btn">
@@ -410,21 +410,21 @@
       <!-- Library Filter, Chronology Sort & Search Bar -->
       <div class="library-filter-bar">
         <div class="library-filter-pills" id="library-filter-pills">
-          <button class="lib-filter-btn active" data-filter="all"><img src="assets/sections/sec-piers-library.png" alt="" class="section-icon-xs"> Tutta la Libreria (<span id="count-all">19</span>)</button>
-          <button class="lib-filter-btn" data-filter="serial"><img src="assets/sections/sec-novels-shelf.png" alt="" class="section-icon-xs"> Romanzi a Capitoli (<span id="count-serial">11</span>)</button>
-          <button class="lib-filter-btn" data-filter="standalone"><img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-xs"> Racconti (<span id="count-standalone">5</span>)</button>
+          <button class="lib-filter-btn active" data-filter="all"><img src="assets/sections/sec-piers-library.png" alt="" class="section-icon-xs"> Tutta la Libreria (<span id="count-all">25</span>)</button>
+          <button class="lib-filter-btn" data-filter="serial"><img src="assets/sections/sec-novels-shelf.png" alt="" class="section-icon-xs"> Romanzi a Capitoli (<span id="count-serial">13</span>)</button>
+          <button class="lib-filter-btn" data-filter="standalone"><img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-xs"> Racconti (<span id="count-standalone">9</span>)</button>
           <button class="lib-filter-btn" data-filter="review"><img src="assets/sections/sec-reviews-shelf.png" alt="" class="section-icon-xs"> Recensioni (<span id="count-review">3</span>)</button>
         </div>
         <div class="library-controls-right">
           <select id="library-sort" class="library-select" title="Ordina le storie">
             <option value="shelves">📚 Vista Scaffali (Serie &amp; Sezioni)</option>
-            <option value="oldest">🕰️ Cronologia Scritti (2017 → 2025)</option>
-            <option value="newest">🆕 Più Recenti Prima (2025 → 2017)</option>
+            <option value="oldest">🕰️ Cronologia Scritti (2017 → 2026)</option>
+            <option value="newest">🆕 Più Recenti Prima (2026 → 2017)</option>
           </select>
           <div class="library-search-wrap">
             <input type="text" id="library-search" class="library-search-input" placeholder="🔍 Cerca titolo, trama, autore..." autocomplete="off">
           </div>
-          <span id="library-count-label" class="library-count-tag">19 OPERE</span>
+          <span id="library-count-label" class="library-count-tag">25 OPERE</span>
         </div>
       </div>
 
@@ -437,7 +437,7 @@
       <div class="library-heritage-footer">
         <div class="heritage-note-title"><img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-sm"> Nota sulla Conservazione delle Date Originali</div>
         <p>
-          Tutte le opere presenti in questa sezione provengono dall'archivio originale di <strong>Pier's Library (Blog Stanza Omega)</strong>. Ogni capitolo, racconto e recensione riporta fedelmente la <strong>data originale in cui è stato scritto</strong> (dal giugno 2017 al dicembre 2025), conservandone intatti dialoghi, note d'autore e fascino originale.
+          Tutte le opere presenti in questa sezione provengono dall'archivio originale di <strong>Pier's Library (Blog Stanza Omega)</strong> e dai manoscritti originali conservati su Google Drive. Ogni capitolo, racconto e recensione è mantenuto nella propria lingua originale (italiano o inglese) e riporta fedelmente la <strong>data originale in cui è stato scritto</strong> (dal giugno 2017 al 2026), conservandone intatti dialoghi, note d'autore e fascino originale.
         </p>
       </div>
 
@@ -881,9 +881,9 @@
   </footer>
 
   <!-- Core Scripts -->
-  <script src="telemetry.js?v=20261202_research"></script>
-  <script src="analytics.js?v=20261202_research"></script>
-  <script src="app.js?v=20261202_research"></script>
+  <script src="telemetry.js?v=20261205_gdrive_stories"></script>
+  <script src="analytics.js?v=20261205_gdrive_stories"></script>
+  <script src="app.js?v=20261205_gdrive_stories"></script>
 
   <script>
     // Initialize analytics after DOM loads

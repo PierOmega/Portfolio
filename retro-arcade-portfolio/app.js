@@ -1659,6 +1659,7 @@ const App = {
     const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     setTxt('lib-stat-stories', allStories.length);
     setTxt('lib-stat-series', seriesNames.length);
+    setTxt('lib-stat-chapters', serialStories.length);
     setTxt('lib-stat-standalones', standaloneStories.length);
     setTxt('lib-stat-reviews', reviewStories.length);
     setTxt('count-all', allStories.length);
@@ -1704,7 +1705,7 @@ const App = {
       container.innerHTML = `
         <div class="shelf-section">
           <div class="shelf-header">
-            <h3><img src="assets/sections/sec-piers-library.png" alt="" class="section-icon-md"> ${this.librarySort === 'oldest' ? 'Archivio Cronologico (2017 → 2025)' : 'Dal Più Recente all\'Origine (2025 → 2017)'}</h3>
+            <h3><img src="assets/sections/sec-piers-library.png" alt="" class="section-icon-md"> ${this.librarySort === 'oldest' ? 'Archivio Cronologico (2017 → 2026)' : 'Dal Più Recente all\'Origine (2026 → 2017)'}</h3>
             <span class="shelf-subtitle">Ordinato fedelmente per data originale di stesura</span>
           </div>
           <div class="story-cards-grid">
@@ -1731,6 +1732,13 @@ const App = {
         accent: '#b4536f',
         span: 'Luglio 2017 – Giugno 2018',
         blurb: 'Nell\'anno 4739, antichi minerali conferiscono poteri sovrumani. Dopo la tragica morte di Alan per mano del Dipartimento Delta, Shanna eredita il potere della gemma e si unisce all\'organizzazione segreta Star.'
+      },
+      'Varos': {
+        badge: 'FANTASY / ISEKAI • 2019 • 🇬🇧 EN',
+        coverIcon: '⚖️',
+        accent: '#7c98b3',
+        span: 'Gennaio – Febbraio 2019',
+        blurb: 'Hit by a truck on his way home, Mark awakens in Varos — a parallel world torn between the black-winged disciples of Astarte (Ideals) and white-winged followers of Aletheia (Truth) — fighting alongside Leo, Sophia, and Adrestia, goddess of balance.'
       }
     };
 
@@ -1810,7 +1818,7 @@ const App = {
         <div class="shelf-section">
           <div class="shelf-header">
             <h3><img src="assets/sections/sec-stories-shelf.png" alt="" class="section-icon-md"> Racconti Originali (${matchingStandalones.length})</h3>
-            <span class="shelf-subtitle">Storie brevi autoconclusive scritte tra il 2017 e il 2018</span>
+            <span class="shelf-subtitle">Storie brevi autoconclusive scritte tra il 2017 e il 2020 (lingua originale IT / EN)</span>
           </div>
           <div class="story-cards-grid">
             ${matchingStandalones.map(s => this.renderStoryCardHtml(s)).join('')}
@@ -1856,8 +1864,14 @@ const App = {
       : '';
 
     const pubNote = (story.publishedDate && story.publishedDate !== story.writtenDate)
-      ? ` <span class="story-pub-note">(pub. ${this.formatItalianDate(story.publishedDate, true)})</span>`
+      ? ` <span class="story-pub-note">(rev. ${this.formatItalianDate(story.publishedDate, true)})</span>`
       : '';
+
+    const langTag = story.language === 'en'
+      ? ' • 🇬🇧 EN'
+      : story.language === 'it-en'
+        ? ' • 🇮🇹/🇬🇧 IT & EN'
+        : '';
 
     return `
       <article class="story-cozy-card story-open-trigger" data-story-id="${story.id}" tabindex="0" role="button">
@@ -1869,7 +1883,7 @@ const App = {
         ${reviewSub}
         <p class="story-card-excerpt">${this.escapeHtml(story.excerpt)}</p>
         <div class="story-card-footer">
-          <span class="story-word-meta">${story.wordCount} parole • ${story.readTime}${pubNote}</span>
+          <span class="story-word-meta">${story.wordCount} parole • ${story.readTime}${langTag}${pubNote}</span>
           <span class="story-read-cta">Leggi →</span>
         </div>
       </article>
@@ -1925,12 +1939,17 @@ const App = {
     if (infoEl) {
       const writtenFull = this.formatItalianDate(story.writtenDate, false);
       const pubDiff = story.publishedDate && story.publishedDate !== story.writtenDate
-        ? ` <span>•</span> <span>Pubblicato: ${this.formatItalianDate(story.publishedDate, false)}</span>`
+        ? ` <span>•</span> <span>Aggiornato / Pub.: ${this.formatItalianDate(story.publishedDate, false)}</span>`
         : '';
+      const langBadge = story.language === 'en'
+        ? '🇬🇧 English • Pier Omega'
+        : story.language === 'it-en'
+          ? '🇮🇹 / 🇬🇧 Italiano & English • Pier Omega'
+          : '🇮🇹 Pier Omega';
       infoEl.innerHTML = `
         <span>✒️ Scritto originalmente il <strong>${writtenFull}</strong></span>${pubDiff}
         <span>•</span> <span>⏱️ ${story.readTime} (${story.wordCount} parole)</span>
-        <span>•</span> <span>🇮🇹 Pier Omega</span>
+        <span>•</span> <span>${langBadge}</span>
       `;
     }
 
