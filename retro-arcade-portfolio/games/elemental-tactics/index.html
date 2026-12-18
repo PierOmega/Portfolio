@@ -1,49 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elemental Tactics - Fire Emblem-style RPG</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elemental Tactics // Tactical RPG</title>
+  <link rel="stylesheet" href="css/style.css?v=2.0">
 </head>
 <body>
-    <div id="game-container">
-        <canvas id="gameCanvas" width="900" height="700" tabindex="0"></canvas>
-        <div id="controls">
-            <p><strong>Controls:</strong></p>
-            <p>Click a map to start | Click unit to select | Click tile to move | Click enemy to attack</p>
-            <p>ESC or Right-click to cancel | ENTER to end turn | B for burst ability</p>
+  <div id="app-shell">
+    <!-- Top Tactical Header -->
+    <header id="top-bar">
+      <div class="brand-cluster">
+        <span class="brand-crest">🛡️</span>
+        <div class="brand-titles">
+          <div class="game-title">ELEMENTAL TACTICS</div>
+          <div id="map-subtitle" class="map-subtitle">Select a Campaign Battlefield</div>
         </div>
-    </div>
+      </div>
 
-    <script src="data/units.js"></script>
-    <script src="data/maps.js"></script>
-    <script src="js/game.js"></script>
-    <script>
-        const canvas = document.getElementById('gameCanvas');
-        const game = new Game(canvas);
+      <div id="hud-status-cluster" class="hud-cluster hidden">
+        <div id="turn-pill" class="hud-pill">TURN 1 / 18</div>
+        <div id="phase-pill" class="phase-pill player">PLAYER PHASE</div>
+        <div id="objective-pill" class="hud-pill objective">🎯 Rout All Enemies</div>
+      </div>
 
-        canvas.addEventListener('click', (e) => {
-            canvas.focus();
-            const rect = canvas.getBoundingClientRect();
-            const scaleX = canvas.width / rect.width;
-            const scaleY = canvas.height / rect.height;
-            const x = (e.clientX - rect.left) * scaleX;
-            const y = (e.clientY - rect.top) * scaleY;
-            game.handleClick(x, y);
-        });
+      <div class="toolbar-cluster">
+        <button id="btn-danger" class="tool-btn hidden" title="Toggle Enemy Danger Zone [X]">⚠ Danger</button>
+        <button id="btn-auto-end" class="tool-btn active hidden" title="Auto-advance turn when all allies act">⚡ Auto-End</button>
+        <button id="btn-sfx" class="tool-btn active" title="Toggle Sound Effects [M]">🔊 SFX</button>
+        <button id="btn-end-turn" class="tool-btn accent hidden" title="End Player Phase [Enter]">⏭ End Turn</button>
+        <button id="btn-menu" class="tool-btn hidden" title="Return to Map Select">🏠 Maps</button>
+      </div>
+    </header>
 
-        canvas.addEventListener('contextmenu', (e) => {
-            e.preventDefault();
-            game.handleRightClick();
-        });
+    <!-- Main Stage -->
+    <main id="main-stage">
+      <!-- Battlefield Canvas Area -->
+      <section id="board-viewport">
+        <canvas id="gameCanvas" width="672" height="528" tabindex="0"></canvas>
 
-        document.addEventListener('keydown', (e) => {
-            if (['Enter', 'Escape', ' '].includes(e.key)) {
-                e.preventDefault();
-            }
-            game.handleKeyPress(e.key);
-        });
-    </script>
+        <!-- Phase Banner Overlay -->
+        <div id="phase-banner" class="phase-banner hidden">
+          <div id="phase-banner-title" class="phase-banner-title">PLAYER PHASE</div>
+          <div id="phase-banner-sub" class="phase-banner-sub">Turn 1</div>
+        </div>
+
+        <!-- Campaign Select Overlay -->
+        <div id="menu-overlay" class="overlay-screen">
+          <div class="menu-hero">
+            <div class="menu-kicker">NARM TACTICAL CHRONICLES • HTML5 CANVAS ENGINE</div>
+            <h1>Elemental Tactics</h1>
+            <p class="menu-lead">Command 15 elemental heroes across grid battlefields using terrain cover, elemental counters, and Burst gauges.</p>
+          </div>
+
+          <div id="campaign-grid" class="campaign-grid"></div>
+
+          <div class="tactical-guide-bar">
+            <div class="guide-pill">
+              <span class="guide-tag">ELEMENT TRIANGLE</span>
+              <span>🔥 Fire &gt; 🌿 Earth &gt; 💧 Water &gt; 🔥 (1.35×) &nbsp;|&nbsp; ✨ Light ↔ 🌑 Dark (1.30×)</span>
+            </div>
+            <div class="guide-pill">
+              <span class="guide-tag">TACTICS</span>
+              <span>⚡ +30 SPD = Double Attack (×2) &nbsp;•&nbsp; 🌲 Forests/Castles cut damage &nbsp;•&nbsp; 💚 Healers heal allies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Victory / Defeat Overlay -->
+        <div id="result-overlay" class="overlay-screen hidden">
+          <div class="result-card">
+            <div id="result-rank" class="result-rank">S</div>
+            <h2 id="result-title">VICTORY!</h2>
+            <p id="result-message" class="result-message"></p>
+            <div id="result-stats" class="result-stats-grid"></div>
+            <div class="result-actions">
+              <button id="btn-retry-map" class="primary-btn">🔄 Play Again</button>
+              <button id="btn-next-map" class="secondary-btn">▶ Next Chapter</button>
+              <button id="btn-result-menu" class="ghost-btn">🗺 Campaign Map</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tactical Right Sidebar -->
+      <aside id="tactical-sidebar" class="hidden">
+        <!-- Unit Inspector -->
+        <div id="unit-panel" class="side-card">
+          <div id="unit-empty" class="empty-inspector">
+            <div class="empty-icon">🧭</div>
+            <div class="empty-title">Tactical Inspector</div>
+            <p>Hover or click any hero or enemy on the grid to inspect stats, terrain cover, and Burst skills.</p>
+          </div>
+
+          <div id="unit-details" class="hidden">
+            <div class="unit-header">
+              <div class="unit-portrait-wrap">
+                <img id="insp-sprite" src="" alt="Unit">
+                <span id="insp-elem-badge" class="elem-chip">🔥</span>
+              </div>
+              <div class="unit-meta">
+                <div class="unit-name-row">
+                  <span id="insp-name" class="unit-name">Terrox</span>
+                  <span id="insp-team-tag" class="team-tag ally">ALLY</span>
+                </div>
+                <div id="insp-role" class="unit-role">🛡️ Tank • ★★</div>
+                <div id="insp-statuses" class="status-row"></div>
+              </div>
+            </div>
+
+            <div class="bars-stack">
+              <div class="bar-row">
+                <span>HP</span>
+                <div class="bar-track"><div id="insp-hp-fill" class="bar-fill hp"></div></div>
+                <strong id="insp-hp-text">620/620</strong>
+              </div>
+              <div class="bar-row">
+                <span>BURST</span>
+                <div class="bar-track"><div id="insp-gauge-fill" class="bar-fill gauge"></div></div>
+                <strong id="insp-gauge-text">0/100</strong>
+              </div>
+            </div>
+
+            <div class="stats-grid-compact">
+              <div class="stat-chip"><span>ATK</span><strong id="insp-atk">135</strong></div>
+              <div class="stat-chip"><span>DEF</span><strong id="insp-def">130</strong></div>
+              <div class="stat-chip"><span>SPD</span><strong id="insp-spd">95</strong></div>
+              <div class="stat-chip"><span>MOV/RNG</span><strong id="insp-range">3 / 1</strong></div>
+            </div>
+
+            <div id="insp-burst-box" class="burst-box">
+              <div class="burst-title-row">
+                <span id="insp-burst-name">⚡ Muro di Roccia</span>
+                <span id="insp-burst-cost" class="burst-cost">40⚡</span>
+              </div>
+              <div id="insp-burst-desc" class="burst-desc"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Action Panel -->
+        <div id="action-panel" class="side-card hidden">
+          <div class="panel-label">UNIT COMMANDS</div>
+          <div class="action-grid">
+            <button id="cmd-attack" class="cmd-btn attack">⚔️ Attack</button>
+            <button id="cmd-assist" class="cmd-btn assist">💚 Heal</button>
+            <button id="cmd-burst" class="cmd-btn burst">⚡ Burst [B]</button>
+            <button id="cmd-wait" class="cmd-btn wait">🛡️ Wait</button>
+            <button id="cmd-undo" class="cmd-btn undo">↩ Undo Move</button>
+            <button id="cmd-cancel" class="cmd-btn cancel">✖ Deselect</button>
+          </div>
+        </div>
+
+        <!-- Combat / Assist Forecast -->
+        <div id="forecast-panel" class="side-card hidden">
+          <div class="panel-label" id="forecast-header">BATTLE FORECAST</div>
+          <div class="forecast-matchup">
+            <div class="fc-side">
+              <div class="fc-name" id="fc-atk-name">Asterina</div>
+              <div class="fc-dmg" id="fc-atk-dmg">148</div>
+              <div class="fc-sub" id="fc-atk-sub">×1 • 12% CRIT</div>
+            </div>
+            <div class="fc-vs">
+              <span id="fc-elem-adv" class="adv-pill neutral">1.0×</span>
+            </div>
+            <div class="fc-side right">
+              <div class="fc-name" id="fc-def-name">Cindra</div>
+              <div class="fc-dmg counter" id="fc-def-dmg">74</div>
+              <div class="fc-sub" id="fc-def-sub">COUNTER</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terrain & Log Footer -->
+        <div id="terrain-panel" class="side-card">
+          <div class="terrain-row">
+            <span id="terr-icon" class="terr-icon">🌱</span>
+            <div class="terr-info">
+              <strong id="terr-name">Plains</strong>
+              <span id="terr-stats">Move Cost: 1 • Cover: 0%</span>
+            </div>
+          </div>
+          <div id="battle-log" class="battle-log"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="data/units.js?v=2.0"></script>
+  <script src="data/maps.js?v=2.0"></script>
+  <script src="js/audio.js?v=2.0"></script>
+  <script src="js/game.js?v=2.0"></script>
 </body>
 </html>
