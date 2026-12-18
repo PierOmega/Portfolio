@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elemental Tactics - Fire Emblem-style RPG</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="900" height="700" tabindex="0"></canvas>
+        <div id="controls">
+            <p><strong>Controls:</strong></p>
+            <p>Click a map to start | Click unit to select | Click tile to move | Click enemy to attack</p>
+            <p>ESC or Right-click to cancel | ENTER to end turn | B for burst ability</p>
+        </div>
+    </div>
+
+    <script src="data/units.js"></script>
+    <script src="data/maps.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const game = new Game(canvas);
+
+        canvas.addEventListener('click', (e) => {
+            canvas.focus();
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+            game.handleClick(x, y);
+        });
+
+        canvas.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            game.handleRightClick();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (['Enter', 'Escape', ' '].includes(e.key)) {
+                e.preventDefault();
+            }
+            game.handleKeyPress(e.key);
+        });
+    </script>
+</body>
+</html>

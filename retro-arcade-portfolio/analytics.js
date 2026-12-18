@@ -36,6 +36,12 @@ const Analytics = {
     'elaras-quest': {
       'Awakening Potion Brewed!': 16,
       'Session Complete': 4
+    },
+    'elemental-tactics': {
+      'Map Cleared (Victory)': 10,
+      'Arena Survived (Victory)': 6,
+      'Boss Defeated (Victory)': 5,
+      'Team Wiped Out (Defeat)': 4
     }
   },
 
@@ -102,7 +108,7 @@ const Analytics = {
     }
 
     if (elWinRate) elWinRate.innerText = (stats.winRateNarm || 0) + '%';
-    if (elVaultTitles) elVaultTitles.innerText = '5 Titles';
+    if (elVaultTitles) elVaultTitles.innerText = '6 Titles';
 
     // Update always-visible Compact Mini-Strip inside Games Vault
     const elMiniPlays = document.getElementById('mini-stat-plays');
@@ -207,7 +213,8 @@ const Analytics = {
       'narm-wars': 'Narm Wars (Python)',
       'gladiators-arena': 'Gladiators Arena (Python)',
       'cyber-cipher': 'Cyber Cipher (R)',
-      'elaras-quest': "Elara's Quest (HTML)"
+      'elaras-quest': "Elara's Quest (HTML)",
+      'elemental-tactics': 'Elemental Tactics (HTML)'
     };
     const rawKeys = Object.keys(stats.gameBreakdown || {});
     const labels = rawKeys.map(g => gameNames[g] || g);
@@ -216,18 +223,19 @@ const Analytics = {
     this.charts.game = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: labels.length ? labels : ['Tree Meteors', 'Narm Wars', 'Gladiators', 'Cyber Cipher', "Elara's Quest"],
+        labels: labels.length ? labels : ['Tree Meteors', 'Narm Wars', 'Gladiators', 'Cyber Cipher', "Elara's Quest", 'Elemental Tactics'],
         datasets: [{
           label: 'Total Sessions Played',
-          data: data.length ? data : [18, 14, 12, 9, 8],
+          data: data.length ? data : [18, 14, 12, 9, 8, 7],
           backgroundColor: [
             'rgba(34, 197, 94, 0.75)',
             'rgba(56, 189, 248, 0.75)',
             'rgba(249, 115, 22, 0.75)',
             'rgba(168, 85, 247, 0.75)',
-            'rgba(234, 179, 8, 0.75)'
+            'rgba(234, 179, 8, 0.75)',
+            'rgba(14, 165, 233, 0.75)'
           ],
-          borderColor: ['#22c55e', '#38bdf8', '#f97316', '#a855f7', '#eab308'],
+          borderColor: ['#22c55e', '#38bdf8', '#f97316', '#a855f7', '#eab308', '#0ea5e9'],
           borderWidth: 1.5,
           borderRadius: 4
         }]
@@ -418,6 +426,11 @@ const Analytics = {
         id: 'elaras-quest',
         canvasId: 'chart-outcome-elaras-quest',
         palette: ['#22c55e', '#00bfff', '#f97316', '#94a3b8']
+      },
+      {
+        id: 'elemental-tactics',
+        canvasId: 'chart-outcome-elemental-tactics',
+        palette: ['#22c55e', '#38bdf8', '#eab308', '#ef4444']
       }
     ];
 
@@ -511,7 +524,8 @@ const Analytics = {
         'narm-wars': 'Narm Wars (Python)',
         'gladiators-arena': 'Gladiators Arena (Python)',
         'cyber-cipher': 'Cyber Cipher (R)',
-        'elaras-quest': "Elara's Quest (HTML)"
+        'elaras-quest': "Elara's Quest (HTML)",
+        'elemental-tactics': 'Elemental Tactics (HTML)'
       };
       const rawKeys = Object.keys(stats.gameBreakdown || {});
       const gLabels = rawKeys.map(g => gameNames[g] || g);
@@ -538,10 +552,11 @@ const Analytics = {
       'narm-wars': ['#22c55e', '#ef4444', '#eab308'],
       'gladiators-arena': ['#eab308', '#ef4444', '#f97316', '#06b6d4'],
       'cyber-cipher': ['#00ffcc', '#ef4444', '#f97316', '#94a3b8'],
-      'elaras-quest': ['#22c55e', '#00bfff', '#f97316', '#94a3b8']
+      'elaras-quest': ['#22c55e', '#00bfff', '#f97316', '#94a3b8'],
+      'elemental-tactics': ['#22c55e', '#38bdf8', '#eab308', '#ef4444']
     };
 
-    ['tree-meteors', 'narm-wars', 'gladiators-arena', 'cyber-cipher', 'elaras-quest'].forEach(gameId => {
+    ['tree-meteors', 'narm-wars', 'gladiators-arena', 'cyber-cipher', 'elaras-quest', 'elemental-tactics'].forEach(gameId => {
       const chart = this.charts.outcomes && this.charts.outcomes[gameId];
       if (chart) {
         const outcomeData = (stats.outcomesByGame && Object.keys(stats.outcomesByGame[gameId] || {}).length > 0)

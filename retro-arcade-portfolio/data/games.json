@@ -130,5 +130,32 @@
     },
     "color": "#22c55e",
     "icon": "games/elaras-quest/assets/elara_thorne_icon.png"
+  },
+  {
+    "id": "elemental-tactics",
+    "title": "Elemental Tactics",
+    "tagline": "Command 15 elemental heroes across 3 tactical grid battlefields!",
+    "language": "HTML",
+    "framework": "HTML5 Canvas / Vanilla JS",
+    "genre": "Tactical RPG",
+    "badge": "NEW RELEASE",
+    "year": 2026,
+    "rating": 5.0,
+    "ratingCount": 1,
+    "plays": 0,
+    "loc": 1309,
+    "github": "https://github.com/PierOmega/Portfolio/tree/main/retro-arcade-portfolio/games/elemental-tactics",
+    "path": "games/elemental-tactics/index.html",
+    "description": "A Fire Emblem-inspired turn-based tactical RPG built with HTML5 Canvas and vanilla JavaScript. Deploy 15 elemental units across Genesis Plains, Gladiator Arena, and Elemental Stronghold using terrain bonuses, elemental advantages, and Burst gauges.",
+    "controls": "Click a map to start. Click a unit to select, cyan tiles to move, red tiles/enemies to attack. Press B for Burst ability, Enter to end turn, ESC or Right-click to cancel.",
+    "specs": {
+      "Language": "HTML / JavaScript",
+      "Engine": "HTML5 Canvas 2D",
+      "Roster": "15 Elemental Units (5 Elements)",
+      "Maps": "3 Grid Campaigns (Defeat All, Survive, Boss)",
+      "Telemetry": "Live tactical outcome & session logger"
+    },
+    "color": "#38bdf8",
+    "icon": "games/elemental-tactics/assets/units/unit_004.png"
   }
 ]

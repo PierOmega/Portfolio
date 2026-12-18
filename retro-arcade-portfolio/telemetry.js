@@ -124,7 +124,8 @@ const Telemetry = {
       'narm-wars': {},
       'gladiators-arena': {},
       'cyber-cipher': {},
-      'elaras-quest': {}
+      'elaras-quest': {},
+      'elemental-tactics': {}
     };
     let longestSec = 0;
     let narmWins = 0;

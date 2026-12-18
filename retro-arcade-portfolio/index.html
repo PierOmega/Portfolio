@@ -126,6 +126,7 @@
             <option value="Roguelike">Roguelike</option>
             <option value="Terminal Cryptography">Terminal Cryptography</option>
             <option value="Interactive Fiction">Interactive Fiction</option>
+            <option value="Tactical">Tactical Strategy / RPG</option>
           </select>
 
           <select id="sort-games" class="retro-select">
@@ -138,7 +139,7 @@
 
         <div class="filter-group">
           <input type="text" id="search-games" class="retro-search-input" placeholder="🔍 Search games or engines...">
-          <span id="games-count-label" class="games-count-tag">5 TITLES</span>
+          <span id="games-count-label" class="games-count-tag">6 TITLES</span>
         </div>
       </div>
 
@@ -224,7 +225,7 @@
             </div>
             <div class="kpi-card" style="--kpi-color: var(--neon-purple)">
               <div class="kpi-title">Vault</div>
-              <div class="kpi-value" id="stat-vault-titles">5 Titles</div>
+              <div class="kpi-value" id="stat-vault-titles">6 Titles</div>
               <div class="kpi-sub">Godot, Python, R &amp; HTML</div>
             </div>
           </div>
@@ -293,6 +294,13 @@
                 <span class="chart-panel-tag">HTML5</span>
               </div>
               <div class="chart-container-inner"><canvas id="chart-outcome-elaras-quest"></canvas></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-header">
+                <span class="chart-panel-title">🛡️ Elemental Tactics // Endings</span>
+                <span class="chart-panel-tag">HTML5</span>
+              </div>
+              <div class="chart-container-inner"><canvas id="chart-outcome-elemental-tactics"></canvas></div>
             </div>
           </div>
 
@@ -881,9 +889,9 @@
   </footer>
 
   <!-- Core Scripts -->
-  <script src="telemetry.js?v=20261218_ghpages"></script>
-  <script src="analytics.js?v=20261205_gdrive_stories"></script>
-  <script src="app.js?v=20261205_gdrive_stories"></script>
+  <script src="telemetry.js?v=20261218_elemental_tactics"></script>
+  <script src="analytics.js?v=20261218_elemental_tactics"></script>
+  <script src="app.js?v=20261218_elemental_tactics"></script>
 
   <script>
     // Initialize analytics after DOM loads
