@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elemental Tactics // Tactical RPG</title>
-  <link rel="stylesheet" href="css/style.css?v=2.0">
+  <link rel="stylesheet" href="css/style.css?v=2.1">
 </head>
 <body>
   <div id="app-shell">
@@ -26,10 +26,10 @@
 
       <div class="toolbar-cluster">
         <button id="btn-danger" class="tool-btn hidden" title="Toggle Enemy Danger Zone [X]">⚠ Danger</button>
-        <button id="btn-auto-end" class="tool-btn active hidden" title="Auto-advance turn when all allies act">⚡ Auto-End</button>
-        <button id="btn-sfx" class="tool-btn active" title="Toggle Sound Effects [M]">🔊 SFX</button>
+        <button id="btn-auto-end" class="tool-btn active hidden" title="Auto-advance turn when all allies act">⚡ Auto</button>
+        <button id="btn-sfx" class="tool-btn active" title="Toggle Sound Effects [M]">🔊</button>
         <button id="btn-end-turn" class="tool-btn accent hidden" title="End Player Phase [Enter]">⏭ End Turn</button>
-        <button id="btn-menu" class="tool-btn hidden" title="Return to Map Select">🏠 Maps</button>
+        <button id="btn-menu" class="tool-btn hidden" title="Return to Map Select">🏠</button>
       </div>
     </header>
 
@@ -37,7 +37,7 @@
     <main id="main-stage">
       <!-- Battlefield Canvas Area -->
       <section id="board-viewport">
-        <canvas id="gameCanvas" width="672" height="528" tabindex="0"></canvas>
+        <canvas id="gameCanvas" width="600" height="512" tabindex="0"></canvas>
 
         <!-- Phase Banner Overlay -->
         <div id="phase-banner" class="phase-banner hidden">
@@ -187,9 +187,9 @@
     </main>
   </div>
 
-  <script src="data/units.js?v=2.0"></script>
-  <script src="data/maps.js?v=2.0"></script>
-  <script src="js/audio.js?v=2.0"></script>
-  <script src="js/game.js?v=2.0"></script>
+  <script src="data/units.js?v=2.1"></script>
+  <script src="data/maps.js?v=2.1"></script>
+  <script src="js/audio.js?v=2.1"></script>
+  <script src="js/game.js?v=2.1"></script>
 </body>
 </html>

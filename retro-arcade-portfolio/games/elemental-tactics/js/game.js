@@ -144,7 +144,7 @@ class Game {
     this.dom.btnSfx.addEventListener('click', () => {
       SoundFX.enabled = !SoundFX.enabled;
       this.dom.btnSfx.classList.toggle('active', SoundFX.enabled);
-      this.dom.btnSfx.textContent = SoundFX.enabled ? '🔊 SFX' : '🔇 Muted';
+      this.dom.btnSfx.textContent = SoundFX.enabled ? '🔊' : '🔇';
       if (SoundFX.enabled) SoundFX.select();
     });
     this.dom.btnEndTurn.addEventListener('click', () => {
@@ -320,10 +320,10 @@ class Game {
     this.battleLog = [];
     this.stats = { damageDealt: 0, healingDone: 0, burstsUsed: 0, enemiesDefeated: 0 };
 
-    const pad = 16;
+    const pad = 8;
     const maxTileW = Math.floor((this.canvas.width - pad * 2) / this.currentMap.width);
     const maxTileH = Math.floor((this.canvas.height - pad * 2) / this.currentMap.height);
-    this.tileSize = Math.min(54, maxTileW, maxTileH);
+    this.tileSize = Math.min(48, maxTileW, maxTileH);
     this.offsetX = Math.floor((this.canvas.width - this.currentMap.width * this.tileSize) / 2);
     this.offsetY = Math.floor((this.canvas.height - this.currentMap.height * this.tileSize) / 2);
 
