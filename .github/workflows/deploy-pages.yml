@@ -1,0 +1,64 @@
+name: Deploy Portfolio to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'retro-arcade-portfolio/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage static site artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -r retro-arcade-portfolio/. _site/
+          touch _site/.nojekyll
+          rm -rf _site/server.py \
+                 _site/Procfile \
+                 _site/requirements.txt \
+                 _site/analyze_telemetry.py \
+                 _site/run.bat \
+                 _site/telemetry.db \
+                 _site/.gitignore \
+                 _site/__pycache__ \
+                 _site/games/__pycache__ \
+                 _site/games/narm-wars/__pycache__ \
+                 _site/assets/PierGamesTrailer.mp4 \
+                 _site/games/Tree_Meteors.zip
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

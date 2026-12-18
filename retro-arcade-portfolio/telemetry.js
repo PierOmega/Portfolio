@@ -79,8 +79,15 @@ const Telemetry = {
   },
 
   async syncToServer(session) {
+    const isLocalHost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    const endpoint =
+      window.ARCADE_TELEMETRY_ENDPOINT || (isLocalHost ? '/api/telemetry' : '');
+    if (!endpoint) return;
+
     try {
-      await fetch('/api/telemetry', {
+      await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(session)

@@ -51,12 +51,16 @@ A retro 2000s Flash game portal portfolio template designed to showcase the diff
 
 ## 🚀 Quick Start
 
-### Option A: Quick Launch with Python Backend (Recommended)
+### Option A: Live Deployment on GitHub Pages (Always Active, Static)
+Pushes to `main` automatically deploy `retro-arcade-portfolio/` to GitHub Pages via [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml).
+- Telemetry runs cleanly in browser `localStorage` without backend cold starts or sleep windows.
+
+### Option B: Quick Launch with Python Backend (Local Development)
 You have Python 3.14 with `starlette`, `uvicorn`, `pandas`, and `matplotlib` ready.
 
 1. Double-click **`run.bat`** (or open a terminal and run):
    ```powershell
-   cd C:\Users\pier1\.gemini\antigravity\scratch\retro-arcade-portfolio
+   cd retro-arcade-portfolio
    python server.py
    ```
 2. Open your browser at:
@@ -64,11 +68,11 @@ You have Python 3.14 with `starlette`, `uvicorn`, `pandas`, and `matplotlib` rea
    http://localhost:8000
    ```
 
-### Option B: Standalone Static Mode (Zero Server Dependency)
+### Option C: Standalone Static Mode (Zero Server Dependency)
 The portfolio is designed to function completely offline without any backend:
-- Open `index.html` directly in any browser (Chrome, Edge, Firefox).
+- Open `index.html` directly in any browser (Chrome, Edge, Firefox) or serve statically.
 - Telemetry will persist in browser `localStorage`.
-- All interactive charts, games, and publishing features work out of the box!
+- All interactive charts, games, and research studies work out of the box!
 
 ---
 
