@@ -1151,8 +1151,50 @@ const App = {
     });
 
     // Initial render
+    this.updateHeroDiaryCounts();
     this.renderHeroRibbon();
     this.renderHeroDiary();
+  },
+
+  updateHeroDiaryCounts() {
+    const heroes = this.characters || [];
+    const totalEl = document.getElementById('hd-total-count');
+    if (totalEl) totalEl.innerText = heroes.length;
+
+    const counts = {
+      all: heroes.length,
+      FIRE: heroes.filter(h => h.element === 'FIRE').length,
+      WATER: heroes.filter(h => h.element === 'WATER').length,
+      EARTH: heroes.filter(h => h.element === 'EARTH').length,
+      LIGHT: heroes.filter(h => h.element === 'LIGHT').length,
+      DARK: heroes.filter(h => h.element === 'DARK').length,
+      'narm-wars': heroes.filter(h => h.faction === 'player' || h.faction === 'enemy').length,
+      gladiator: heroes.filter(h =>
+        h.faction === 'gladiator' ||
+        (typeof h.lore === 'object' && (h.lore.it?.includes('gladiatori') || h.lore.en?.includes('gladiator'))) ||
+        (typeof h.lore === 'string' && h.lore.includes('gladiatori'))
+      ).length,
+      'elemental-tactics': heroes.filter(h => h.faction === 'tactics').length
+    };
+
+    const labels = {
+      all: 'ALL',
+      FIRE: '🔥 FIRE',
+      WATER: '💧 WATER',
+      EARTH: '🌿 EARTH',
+      LIGHT: '✨ LIGHT',
+      DARK: '🌑 DARK',
+      'narm-wars': '⚔️ NARM WARS',
+      gladiator: '🏟️ ARENA',
+      'elemental-tactics': '🛡️ TACTICS'
+    };
+
+    document.querySelectorAll('#hd-element-filters .hd-filter-btn').forEach(btn => {
+      const f = btn.dataset.filter;
+      if (counts[f] !== undefined && labels[f]) {
+        btn.innerText = `${labels[f]} (${counts[f]})`;
+      }
+    });
   },
 
   getFilteredHeroes() {
@@ -1166,6 +1208,8 @@ const App = {
           if (hero.faction !== 'player') return false;
         } else if (this.activeHeroFilter === 'enemy') {
           if (hero.faction !== 'enemy') return false;
+        } else if (this.activeHeroFilter === 'elemental-tactics' || this.activeHeroFilter === 'tactics') {
+          if (hero.faction !== 'tactics') return false;
         } else if (this.activeHeroFilter === 'gladiator' || this.activeHeroFilter === 'arena') {
           const isGlad = hero.faction === 'gladiator' ||
             (typeof hero.lore === 'object' && (hero.lore.it?.includes('gladiatori') || hero.lore.en?.includes('gladiator'))) ||

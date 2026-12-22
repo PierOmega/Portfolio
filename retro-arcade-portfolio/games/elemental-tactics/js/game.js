@@ -571,16 +571,13 @@ class Game {
   }
 
   // ── Combat Math & Forecasts ──
+  // Pentagonal system matching Narm Wars: Earth > Water > Fire > Light > Dark > Earth
   getElementAdvantage(atkElem, defElem) {
-    if (atkElem === 'fire' && defElem === 'earth') return 1.35;
-    if (atkElem === 'earth' && defElem === 'water') return 1.35;
-    if (atkElem === 'water' && defElem === 'fire') return 1.35;
-    if (atkElem === 'earth' && defElem === 'fire') return 0.75;
-    if (atkElem === 'water' && defElem === 'earth') return 0.75;
-    if (atkElem === 'fire' && defElem === 'water') return 0.75;
-    if ((atkElem === 'light' && defElem === 'dark') || (atkElem === 'dark' && defElem === 'light')) {
-      return 1.30;
-    }
+    if (!atkElem || !defElem) return 1.0;
+    const atkMeta = ELEMENT_META[atkElem];
+    const defMeta = ELEMENT_META[defElem];
+    if (atkMeta && atkMeta.beats === defElem) return 1.3;
+    if (defMeta && defMeta.beats === atkElem) return 0.8;
     return 1.0;
   }
 
@@ -1140,6 +1137,7 @@ class Game {
             let score = fc.totalDamage - fc.totalCounter * 0.45;
             if (fc.totalDamage >= p.currentHp) score += 500;
             if (fc.elemMult > 1) score += 45;
+            else if (fc.elemMult < 1) score -= 25;
             if (score > bestScore) {
               bestScore = score;
               bestAttack = { pos, target: p };
@@ -1489,7 +1487,7 @@ class Game {
       this.dom.fcAtkDmg.textContent = fc.atkHits > 1 ? `${fc.perHit}×2` : `${fc.perHit}`;
       this.dom.fcAtkSub.textContent = `${fc.critChance}% CRIT`;
 
-      this.dom.fcElemAdv.textContent = `${fc.elemMult.toFixed(2).replace(/\.00$/, '.0')}×`;
+      this.dom.fcElemAdv.textContent = `${fc.elemMult.toFixed(1)}×`;
       this.dom.fcElemAdv.className = `adv-pill ${fc.elemMult > 1 ? 'good' : fc.elemMult < 1 ? 'bad' : 'neutral'}`;
 
       this.dom.fcDefName.textContent = target.name;

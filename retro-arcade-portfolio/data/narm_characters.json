@@ -988,5 +988,680 @@
       "gaugeCost": 35
     },
     "defaultWeapon": "Spada di Legno"
+  },
+  {
+    "id": "unit_003",
+    "displayNo": "003",
+    "name": "Terrox",
+    "fullName": "Terrox",
+    "element": "EARTH",
+    "stars": 2,
+    "role": {
+      "en": "TANK",
+      "it": "DIFENSORE",
+      "fr": "PROTECTEUR",
+      "de": "VERTEIDIGER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_003.png",
+    "baseStats": {
+      "hp": 2400,
+      "attack": 160,
+      "defense": 350,
+      "speed": 90
+    },
+    "lore": {
+      "en": "A stone colossus who has never yielded a single step in battle.",
+      "it": "Un colosso di pietra che non ha mai ceduto un passo in battaglia.",
+      "fr": "Un colosse de pierre qui n'a jamais cédé un seul pas au combat.",
+      "de": "Ein Steinkoloss, der im Kampf noch keinen einzigen Schritt zurückgewichen ist."
+    },
+    "burst": {
+      "name": {
+        "en": "Rock Wall",
+        "it": "Muro di Roccia",
+        "fr": "Mur de Roche",
+        "de": "Felswall"
+      },
+      "description": {
+        "en": "Transforms into a living bastion, raising defense.",
+        "it": "Si trasforma in un bastione, aumentando la difesa.",
+        "fr": "Devient un bastion vivant et augmente sa défense.",
+        "de": "Wird zur lebenden Bastion und steigert Abwehr."
+      },
+      "damageMultiplier": 1.4,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Egida di Gaia"
+  },
+  {
+    "id": "unit_004",
+    "displayNo": "004",
+    "name": "Luminara",
+    "fullName": "Luminara",
+    "element": "LIGHT",
+    "stars": 5,
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_004.png",
+    "baseStats": {
+      "hp": 1600,
+      "attack": 240,
+      "defense": 240,
+      "speed": 220
+    },
+    "lore": {
+      "en": "It is said that Luminara's celestial blessing can reshape the fate of entire kingdoms.",
+      "it": "La benedizione di Luminara si dice possa cambiare il destino di interi regni.",
+      "fr": "On dit que la bénédiction de Luminara peut changer le destin de royaumes entiers.",
+      "de": "Luminaras Segen soll das Schicksal ganzer Königreiche wenden können."
+    },
+    "burst": {
+      "name": {
+        "en": "Divine Light",
+        "it": "Luce Divina",
+        "fr": "Lumière Divine",
+        "de": "Göttliches Licht"
+      },
+      "description": {
+        "en": "Amplifies allied powers and deals sacred damage.",
+        "it": "Amplifica i poteri alleati e infligge danno sacro.",
+        "fr": "Amplifie les forces alliées et inflige des dégâts sacrés.",
+        "de": "Stärkt Verbündete und verursacht heiligen Schaden."
+      },
+      "damageMultiplier": 2.8,
+      "gaugeCost": 55
+    },
+    "defaultWeapon": "Scettro Radiante"
+  },
+  {
+    "id": "unit_009",
+    "displayNo": "009",
+    "name": "Solace",
+    "fullName": "Solace",
+    "element": "LIGHT",
+    "stars": 2,
+    "role": {
+      "en": "HEALER",
+      "it": "GUARITORE",
+      "fr": "SOIGNEUR",
+      "de": "HEILER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_009.png",
+    "baseStats": {
+      "hp": 1100,
+      "attack": 130,
+      "defense": 190,
+      "speed": 170
+    },
+    "lore": {
+      "en": "A wandering monk who mends the wounded with sacred herbs and quiet prayers.",
+      "it": "Un monaco errante che cura i feriti con erbe sacre e preghiere.",
+      "fr": "Un moine errant qui soigne les blessés avec des herbes sacrées et des prières.",
+      "de": "Ein wandernder Mönch, der Verwundete mit heiligen Kräutern und Gebeten heilt."
+    },
+    "burst": {
+      "name": {
+        "en": "Sacred Grace",
+        "it": "Grazia Sacra",
+        "fr": "Grâce Sacrée",
+        "de": "Heilige Gnade"
+      },
+      "description": {
+        "en": "Heals the party and cleanses an altered status.",
+        "it": "Cura il party e rimuove uno stato alterato.",
+        "fr": "Soigne le groupe et dissipe une altération d'état.",
+        "de": "Heilt die Gruppe und entfernt einen Statuseffekt."
+      },
+      "damageMultiplier": 1.0,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Diadema della Saggezza"
+  },
+  {
+    "id": "unit_011",
+    "displayNo": "011",
+    "name": "Cindra",
+    "fullName": "Cindra",
+    "element": "FIRE",
+    "stars": 4,
+    "role": {
+      "en": "DEBUFFER",
+      "it": "DEBUFFER",
+      "fr": "DEBUFFER",
+      "de": "DEBUFFER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_011.png",
+    "baseStats": {
+      "hp": 1300,
+      "attack": 300,
+      "defense": 150,
+      "speed": 230
+    },
+    "lore": {
+      "en": "A fiery dancer who mesmerizes her foes right before setting them ablaze.",
+      "it": "Una danzatrice del fuoco che affascina i nemici prima di bruciarli.",
+      "fr": "Une danseuse de feu qui fascine ses ennemis avant de les embraser.",
+      "de": "Eine Feuertänzerin, die ihre Gegner verzaubert, bevor sie sie verbrennt."
+    },
+    "burst": {
+      "name": {
+        "en": "Ember Dance",
+        "it": "Danza della Brace",
+        "fr": "Danse des Braises",
+        "de": "Gluttanz"
+      },
+      "description": {
+        "en": "Lowers enemy attack and inflicts burning embers.",
+        "it": "Riduce l'attacco nemico e infligge bruciatura.",
+        "fr": "Réduit l'attaque ennemie et inflige brûlure.",
+        "de": "Senkt gegnerischen Angriff und fügt Brand zu."
+      },
+      "damageMultiplier": 2.4,
+      "gaugeCost": 50
+    },
+    "defaultWeapon": "Bastone del Fuoco"
+  },
+  {
+    "id": "unit_015",
+    "displayNo": "015",
+    "name": "Nima",
+    "fullName": "Nima",
+    "element": "WATER",
+    "stars": 1,
+    "role": {
+      "en": "HEALER",
+      "it": "GUARITRICE",
+      "fr": "SOIGNEUSE",
+      "de": "HEILERIN"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_015.png",
+    "baseStats": {
+      "hp": 800,
+      "attack": 110,
+      "defense": 120,
+      "speed": 140
+    },
+    "lore": {
+      "en": "Younger sister of Aquanis, a harbor healer apprentice who dreams of matching her sister's mastery.",
+      "it": "Sorella minore di Acquanis, apprendista guaritrice dei porti che sogna di diventare come sua sorella.",
+      "fr": "Petite sœur d'Aquanis, apprentie guérisseuse des ports rêvant d'égaler sa sœur.",
+      "de": "Jüngere Schwester von Aquanis, eine Hafenheiler-Lehrling mit großen Träumen."
+    },
+    "burst": {
+      "name": {
+        "en": "Gentle Healing Breeze",
+        "it": "Lieve Brezza Curativa",
+        "fr": "Douce Brise Curative",
+        "de": "Sanfte Heilbrise"
+      },
+      "description": {
+        "en": "Heals the ally with the lowest remaining HP.",
+        "it": "Cura l'unità con gli HP più bassi del party.",
+        "fr": "Soigne l'allié ayant le moins de PV restants.",
+        "de": "Heilt den Verbündeten mit den niedrigsten LP."
+      },
+      "damageMultiplier": 1.0,
+      "gaugeCost": 35
+    },
+    "defaultWeapon": "Talismano dell'Acqua"
+  },
+  {
+    "id": "unit_019",
+    "displayNo": "019",
+    "name": "Seren",
+    "fullName": "Seren",
+    "element": "LIGHT",
+    "stars": 1,
+    "role": {
+      "en": "DEBUFFER",
+      "it": "DEBUFFER",
+      "fr": "DEBUFFER",
+      "de": "DEBUFFER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_019.png",
+    "baseStats": {
+      "hp": 750,
+      "attack": 130,
+      "defense": 120,
+      "speed": 150
+    },
+    "lore": {
+      "en": "A young temple novice who has just learned to channel blinding radiance.",
+      "it": "Giovane novizia del tempio che ha appena imparato a incanalare la luce accecante.",
+      "fr": "Jeune novice du temple qui vient d'apprendre à canaliser une lumière aveuglante.",
+      "de": "Junge Tempelnovizin, die gerade erst lernt, blendendes Licht zu bündeln."
+    },
+    "burst": {
+      "name": {
+        "en": "Blinding Glare",
+        "it": "Bagliore Accecante",
+        "fr": "Éclat Aveuglant",
+        "de": "Blendender Glanz"
+      },
+      "description": {
+        "en": "Emits a flash of light that temporarily blinds foes.",
+        "it": "Emette un bagliore che acceca temporaneamente i nemici.",
+        "fr": "Émet un éclat qui aveugle temporairement l'ennemi.",
+        "de": "Entfesselt einen Lichtblitz, der Gegner blendet."
+      },
+      "damageMultiplier": 1.2,
+      "gaugeCost": 35
+    },
+    "defaultWeapon": "Pugnale Luminescente"
+  },
+  {
+    "id": "unit_022",
+    "displayNo": "022",
+    "name": "Auren",
+    "fullName": "Auren",
+    "element": "LIGHT",
+    "stars": 3,
+    "role": {
+      "en": "DEBUFFER",
+      "it": "DEBUFFER",
+      "fr": "DEBUFFER",
+      "de": "DEBUFFER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_022.png",
+    "baseStats": {
+      "hp": 1200,
+      "attack": 190,
+      "defense": 170,
+      "speed": 190
+    },
+    "lore": {
+      "en": "A radiant priestess who binds adversaries in beams of pure light.",
+      "it": "Sacerdotessa che imprigiona i nemici in fasci di luce pura.",
+      "fr": "Prêtresse qui emprisonne ses adversaires dans des faisceaux de lumière pure.",
+      "de": "Priesterin, die ihre Feinde in Strahlen aus reinem Licht gefangen nimmt."
+    },
+    "burst": {
+      "name": {
+        "en": "Chains of Light",
+        "it": "Catene di Luce",
+        "fr": "Chaînes de Lumière",
+        "de": "Lichtketten"
+      },
+      "description": {
+        "en": "Traps enemies in radiant chains, lowering speed.",
+        "it": "Intrappola il nemico in catene, riducendone la velocità.",
+        "fr": "Piège l'ennemi dans des chaînes de lumière, réduisant sa vitesse.",
+        "de": "Fesselt den Gegner in Lichtketten und senkt Tempo."
+      },
+      "damageMultiplier": 1.8,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Ali di Luce"
+  },
+  {
+    "id": "unit_028",
+    "displayNo": "028",
+    "name": "Liora",
+    "fullName": "Liora",
+    "element": "LIGHT",
+    "stars": 3,
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_028.png",
+    "baseStats": {
+      "hp": 1300,
+      "attack": 170,
+      "defense": 190,
+      "speed": 200
+    },
+    "lore": {
+      "en": "A traveling storyteller whose luminous tales inspire courage in every companion.",
+      "it": "Cantastorie itinerante le cui parole risplendono di una luce che ispira i compagni.",
+      "fr": "Conteuse itinérante dont les récits rayonnent d'une lumière inspirant ses alliés.",
+      "de": "Eine wandernde Geschichtenerzählerin, deren leuchtende Worte ihre Gefährten beflügeln."
+    },
+    "burst": {
+      "name": {
+        "en": "Solar Blessing",
+        "it": "Benedizione Solare",
+        "fr": "Bénédiction Solaire",
+        "de": "Sonnensegen"
+      },
+      "description": {
+        "en": "Grants light healing and boosts the party's attack.",
+        "it": "Dona una leggera cura e potenzia l'attacco del party.",
+        "fr": "Soigne légèrement le groupe et augmente son attaque.",
+        "de": "Gewährt leichte Heilung und erhöht Gruppenangriff."
+      },
+      "damageMultiplier": 1.5,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Amuleto del Vento"
+  },
+  {
+    "id": "unit_031",
+    "displayNo": "031",
+    "name": "Nyro",
+    "fullName": "Nyro",
+    "element": "DARK",
+    "stars": 2,
+    "role": {
+      "en": "HEALER",
+      "it": "GUARITORE",
+      "fr": "SOIGNEUR",
+      "de": "HEILER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_031.png",
+    "baseStats": {
+      "hp": 800,
+      "attack": 110,
+      "defense": 120,
+      "speed": 140
+    },
+    "lore": {
+      "en": "A skeletal necromancer who mends allies by siphoning small fragments of life.",
+      "it": "Necromante scheletro, cura rubando poca vita.",
+      "fr": "Nécromancien squelette qui soigne en dérobant un peu d'énergie vitale.",
+      "de": "Ein Skelett-Nekromant, der Verbündete durch den Entzug von Lebenskraft heilt."
+    },
+    "burst": {
+      "name": {
+        "en": "Minor Extraction",
+        "it": "Piccola estrazione",
+        "fr": "Petite Extraction",
+        "de": "Kleiner Entzug"
+      },
+      "description": {
+        "en": "Shrouds the foe in darkness to drain vital energy.",
+        "it": "Avvolge il nemico nell'oscurità rubando energia vitale.",
+        "fr": "Enveloppe l'ennemi de ténèbres pour drainer sa vitalité.",
+        "de": "Hüllt den Feind in Dunkelheit und stiehlt Lebenskraft."
+      },
+      "damageMultiplier": 1.1,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Tomo Arcano"
+  },
+  {
+    "id": "unit_035",
+    "displayNo": "035",
+    "name": "Moss",
+    "fullName": "Moss",
+    "element": "EARTH",
+    "stars": 2,
+    "role": {
+      "en": "HEALER",
+      "it": "GUARITORE",
+      "fr": "SOIGNEUR",
+      "de": "HEILER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_035.png",
+    "baseStats": {
+      "hp": 1200,
+      "attack": 110,
+      "defense": 170,
+      "speed": 130
+    },
+    "lore": {
+      "en": "A silent forest druid who shares the vital sap of ancient woods with those in need.",
+      "it": "Druido silenzioso che dona la linfa vitale della foresta a chi ne ha bisogno.",
+      "fr": "Druide silencieux qui offre la sève vitale de la forêt à ceux qui en ont besoin.",
+      "de": "Ein stiller Walddruide, der den heilenden Lebenssaft des Waldes an Bedürftige weitergibt."
+    },
+    "burst": {
+      "name": {
+        "en": "Vital Sap",
+        "it": "Linfa Vitale",
+        "fr": "Sève Vitale",
+        "de": "Lebenssaft"
+      },
+      "description": {
+        "en": "Restores allies with forest sap and cures poison.",
+        "it": "Dona linfa vitale agli alleati, curandoli e purificandoli.",
+        "fr": "Soigne les alliés avec de la sève et dissipe le poison.",
+        "de": "Heilt Verbündete mit Lebenssaft und entfernt Gift."
+      },
+      "damageMultiplier": 1.0,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Anello Vitale"
+  },
+  {
+    "id": "unit_037",
+    "displayNo": "037",
+    "name": "Malachi",
+    "fullName": "Malachi",
+    "element": "DARK",
+    "stars": 3,
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_037.png",
+    "baseStats": {
+      "hp": 1300,
+      "attack": 170,
+      "defense": 170,
+      "speed": 200
+    },
+    "lore": {
+      "en": "A shadow warlock who bargains with darkness to grant power to his vanguard.",
+      "it": "Stregone che scambia ombre per potere.",
+      "fr": "Sorcier qui marchande avec les ombres pour accroître la puissance des siens.",
+      "de": "Ein Hexenmeister, der Schatten gegen kampfentscheidende Macht eintauscht."
+    },
+    "burst": {
+      "name": {
+        "en": "Shadow Surge",
+        "it": "AccresciOmbra",
+        "fr": "Essor d'Ombre",
+        "de": "Schattenwoge"
+      },
+      "description": {
+        "en": "Gathers shadows to raise allied attack and defense.",
+        "it": "Cattura le ombre per potenziare attacco e difesa alleati.",
+        "fr": "Concentre les ombres pour renforcer attaque et défense alliées.",
+        "de": "Sammelt Schatten und stärkt Angriff sowie Abwehr."
+      },
+      "damageMultiplier": 1.8,
+      "gaugeCost": 50
+    },
+    "defaultWeapon": "Manto delle Tenebre"
+  },
+  {
+    "id": "unit_039",
+    "displayNo": "039",
+    "name": "Undros",
+    "fullName": "Undros",
+    "element": "WATER",
+    "stars": 3,
+    "role": {
+      "en": "TANK",
+      "it": "DIFENSORE",
+      "fr": "PROTECTEUR",
+      "de": "VERTEIDIGER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_039.png",
+    "baseStats": {
+      "hp": 2200,
+      "attack": 180,
+      "defense": 340,
+      "speed": 110
+    },
+    "lore": {
+      "en": "An abyssal sentinel who raises towering walls of water to shield everyone behind him.",
+      "it": "Guardiano abissale che solleva muraglie d'acqua per proteggere chi gli sta alle spalle.",
+      "fr": "Gardien abyssal qui érige des murailles d'eau pour protéger ceux derrière lui.",
+      "de": "Abgrundwächter, der gewaltige Wasserwälle zur Deckung seiner Gefährten aufrichtet."
+    },
+    "burst": {
+      "name": {
+        "en": "Tidal Bastion",
+        "it": "Muraglia Marina",
+        "fr": "Muraille Marine",
+        "de": "Meereswall"
+      },
+      "description": {
+        "en": "Raises a wall of water that absorbs incoming hits.",
+        "it": "Solleva una muraglia d'acqua che assorbe i danni.",
+        "fr": "Érige un mur d'eau qui absorbe une partie des dégâts.",
+        "de": "Errichtet eine Wasserwand, die Schaden abfängt."
+      },
+      "damageMultiplier": 1.5,
+      "gaugeCost": 50
+    },
+    "defaultWeapon": "Tridente degli Abissi"
+  },
+  {
+    "id": "unit_041",
+    "displayNo": "041",
+    "name": "Naida",
+    "fullName": "Naida",
+    "element": "WATER",
+    "stars": 2,
+    "role": {
+      "en": "DEBUFFER",
+      "it": "DEBUFFER",
+      "fr": "DEBUFFER",
+      "de": "DEBUFFER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_041.png",
+    "baseStats": {
+      "hp": 950,
+      "attack": 170,
+      "defense": 140,
+      "speed": 180
+    },
+    "lore": {
+      "en": "A playful water spirit who conjures swirling currents to disorient enemies.",
+      "it": "Piccolo spirito acquatico che crea vortici capaci di confondere i nemici.",
+      "fr": "Petit esprit aquatique créant des tourbillons capables de désorienter l'ennemi.",
+      "de": "Ein kleiner Wassergeist, der verwirrende Strudel gegen seine Feinde entfesselt."
+    },
+    "burst": {
+      "name": {
+        "en": "Bewildering Vortex",
+        "it": "Vortice Confusionario",
+        "fr": "Vortex Troublant",
+        "de": "Verwirrungsstrudel"
+      },
+      "description": {
+        "en": "Summons a spinning water vortex that confuses foes.",
+        "it": "Crea un vortice d'acqua che confonde il nemico.",
+        "fr": "Crée un tourbillon d'eau qui désoriente l'ennemi.",
+        "de": "Erschafft einen Wasserstrudel, der Gegner verwirrt."
+      },
+      "damageMultiplier": 1.5,
+      "gaugeCost": 40
+    },
+    "defaultWeapon": "Talismano dell'Acqua"
+  },
+  {
+    "id": "unit_044",
+    "displayNo": "044",
+    "name": "Asterina",
+    "fullName": "Asterina",
+    "element": "WATER",
+    "stars": 2,
+    "role": {
+      "en": "ATTACKER",
+      "it": "ATTACCANTE",
+      "fr": "ATTAQUANT",
+      "de": "ANGREIFER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_044.png",
+    "baseStats": {
+      "hp": 1000,
+      "attack": 200,
+      "defense": 120,
+      "speed": 160
+    },
+    "lore": {
+      "en": "A humanoid sea-star mage who launches radiant starlight volleys from her wand.",
+      "it": "Stella marina umanoide che attacca con magie dalla sua bacchetta.",
+      "fr": "Étoile de mer humanoïde attaquant avec les sortilèges de sa baguette.",
+      "de": "Humanoide Seestern-Magierin, die funkelnde Zauber aus ihrem Stab schleudert."
+    },
+    "burst": {
+      "name": {
+        "en": "Starlight Magic",
+        "it": "Magia Stellare",
+        "fr": "Magie Stellaire",
+        "de": "Sternenmagie"
+      },
+      "description": {
+        "en": "Fires a barrage of enchanted sea stars from her wand.",
+        "it": "Lancia una raffica di stelle marine dalla bacchetta.",
+        "fr": "Projette une salve d'étoiles marines depuis sa baguette.",
+        "de": "Feuert eine Salve magischer Seesterne aus ihrem Stab."
+      },
+      "damageMultiplier": 1.6,
+      "gaugeCost": 45
+    },
+    "defaultWeapon": "Lancia Glaciale"
+  },
+  {
+    "id": "unit_048",
+    "displayNo": "048",
+    "name": "Sylvareine",
+    "fullName": "Sylvareine",
+    "element": "EARTH",
+    "stars": 5,
+    "role": {
+      "en": "SUPPORT",
+      "it": "SUPPORTO",
+      "fr": "SOUTIEN",
+      "de": "UNTERSTÜTZER"
+    },
+    "faction": "tactics",
+    "spriteUrl": "games/elemental-tactics/assets/units/unit_048.png",
+    "baseStats": {
+      "hp": 1600,
+      "attack": 210,
+      "defense": 230,
+      "speed": 210
+    },
+    "lore": {
+      "en": "Spirit of the ancient woods endowed with the power to bend nature itself to her will.",
+      "it": "Spirito dei boschi, ha il potere capace di piegare la natura stessa a proprio piacimento.",
+      "fr": "Esprit des bois capable de plier la nature elle-même à sa propre volonté.",
+      "de": "Waldgeist mit der Macht, die Natur selbst nach ihrem Willen zu formen."
+    },
+    "burst": {
+      "name": {
+        "en": "Crown of Vigor",
+        "it": "Corona di Vigore",
+        "fr": "Couronne de Vigueur",
+        "de": "Krone der Kraft"
+      },
+      "description": {
+        "en": "Grants the forest blessing, raising party ATK and SPD.",
+        "it": "Dona la benedizione dei boschi: +ATK e +SPD al party.",
+        "fr": "Bénédiction des bois augmentant attaque et vitesse.",
+        "de": "Segen des Waldes: erhöht Gruppen-ANG und -TEM."
+      },
+      "damageMultiplier": 1.4,
+      "gaugeCost": 50
+    },
+    "defaultWeapon": "Reliquia degli Elementi"
   }
 ]

@@ -308,11 +308,11 @@ const UNIT_DB = {
 };
 
 const ELEMENT_META = {
-  fire: { label: "Fire", color: "#fb7185", badgeBg: "rgba(251, 113, 133, 0.2)", icon: "🔥", beats: "earth" },
+  fire: { label: "Fire", color: "#fb7185", badgeBg: "rgba(251, 113, 133, 0.2)", icon: "🔥", beats: "light" },
   water: { label: "Water", color: "#38bdf8", badgeBg: "rgba(56, 189, 248, 0.2)", icon: "💧", beats: "fire" },
   earth: { label: "Earth", color: "#a3e635", badgeBg: "rgba(163, 230, 53, 0.2)", icon: "🌿", beats: "water" },
   light: { label: "Light", color: "#fde047", badgeBg: "rgba(253, 224, 71, 0.2)", icon: "✨", beats: "dark" },
-  dark: { label: "Dark", color: "#c084fc", badgeBg: "rgba(192, 132, 252, 0.2)", icon: "🌑", beats: "light" }
+  dark: { label: "Dark", color: "#c084fc", badgeBg: "rgba(192, 132, 252, 0.2)", icon: "🌑", beats: "earth" }
 };
 
 const ELEMENT_COLORS = {
